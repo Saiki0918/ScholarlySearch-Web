@@ -1,0 +1,7 @@
+# 提升 vue 相关依赖到顶层（类似 npm 行为）用于pnpm下载包
+public-hoist-pattern[]=vue
+public-hoist-pattern[]=*@vue/*
+hoist-pattern[]=vue
+hoist-pattern[]=*@vue/*
+
+public-hoist-pattern[]=*

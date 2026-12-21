@@ -1,0 +1,6 @@
+{
+  "key": "pubmed_api",
+  "url": "https://www.ncbi.nlm.nih.gov/home/develop/api/",
+  "checked_at_utc": "2026-11-05T07:05:19.541791+00:00",
+  "error": "ReadTimeout"
+}

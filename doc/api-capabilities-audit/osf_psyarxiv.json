@@ -1,0 +1,152 @@
+{
+  "key": "osf_psyarxiv",
+  "url": "https://api.osf.io/v2/providers/preprints/psyarxiv/",
+  "checked_at_utc": "2026-11-05T07:05:20.809352+00:00",
+  "status": 200,
+  "final_url": "https://api.osf.io/v2/providers/preprints/psyarxiv/",
+  "content_type": "application/vnd.api+json; charset=utf-8",
+  "data": {
+    "data": {
+      "id": "psyarxiv",
+      "type": "preprint-providers",
+      "attributes": {
+        "name": "PsyArXiv",
+        "description": "A free preprint service for the psychological sciences maintained by <a href=\"http://improvingpsych.org/\"><span class=\"s2\">The Society for the Improvement of Psychological Science</span></a><br>All submissions are moderated before appearing publicly on PsyArXiv. Please read the <a href=\"https://blog.psyarxiv.com/about-psyarxiv/#requirements\"><span class=\"s2\">moderation policies</span></a> and make sure your paper meets all of the requirements before submitting.",
+        "advisory_board": "<div class=\"text-white\">\n<div class=\"preprint-advisory-header\">\n<h2 class=\"text-white\">Steering Committee</h2>\n</div>\n<div class=\"preprint-advisory-list\">\n<div class=\"preprint-advisory-list-column\">\n<ul>\n<li>Dermot Lynott, Maynooth University, Scientific Advisory Board chair</li>\n<li>Melanie Gainey, Carnegie Mellon University, Member Advisory Board chair</li>\n<li>Matti Vuorre, Tilburg University, Outreach and Engagement chair</li>\n<li>Olivia Kirtley, KU Leuven, Moderation chair</li>\n</ul>\n</div>\n<div class=\"preprint-advisory-list-column\">\n<ul>\n<li>Kailey Lawson, Rhodes College, Fundraising chair</li>\n<li>Pooya Razavi, Apple, Member</li>\n<li>Chris Holden, Appalachian State University, Member</li>\n<li>Helena Paterson, University of Glasgow, Member</li>\n</ul>\n</div>\n</div>\n<div class=\"preprint-advisory-header\">\n<h2 class=\"text-white\">Member Institutions</h2>\n</div>\n<div class=\"preprint-advisory-list\">\n<div class=\"preprint-advisory-list-column\">\n<ul>\n<li>Bryn Mawr College</li>\n<li>Carnegie Mellon University</li>\n<li>Eindhoven University of Technology</li>\n<li>Erasmus University Rotterdam</li>\n<li>Iowa State University</li>\n<li>Maastricht University</li>\n<li>Max Planck Institute for Human Development</li>\n<li>New York University</li>\n<li>Oregon State University</li>\n<li>Rice University</li>\n<li>Temple University</li>\n<li>Tilburg University</li>\n<li>Tufts University</li>\n</ul>\n</div>\n<div class=\"preprint-advisory-list-column\">\n<ul>\n<li>University College London</li>\n<li>University of Arizona</li>\n<li>University of Bern</li>\n<li>University of Groningen</li>\n<li>University of Leiden</li>\n<li>University of Melbourne</li>\n<li>University of Minnesota</li>\n<li>University of Oregon</li>\n<li>University of Oxford</li>\n<li>University of Sheffield</li>\n<li>University of Twente</li>\n<li>University of Victoria</li>\n<li>Utrecht University</li>\n</ul>\n</div>\n</div>\n</div>",
+        "example": "q73h6",
+        "domain": "https://psyarxiv.com/",
+        "domain_redirect_enabled": false,
+        "footer_links": "<p><span>For journal preprint policies, see <a href=\"http://www.sherpa.ac.uk/romeo/search.php\">SHeRPa</a></span></p>\n<p><span>PsyArXiv: <a href=\"http://blog.psyarxiv.com/psyarxiv/about-psyarxiv/\" target=\"_blank\">About</a> | </span><a href=\"mailto:support+psyarxiv@osf.io\">Support</a> <span>| </span><a href=\"mailto:contact+psyarxiv@osf.io\">Contact</a> <span>| </span><a title=\"PsyArXiv on Twitter \" href=\"https://twitter.com/psyarxiv\" target=\"_blank\"><span class=\"fa-sm fa-x-twitter fab\" style=\"vertical-align: middle;\"> </span></a><span> </span><a title=\"PsyArXiv on Facebook \" href=\"https://www.facebook.com/PsyArXiv/\" target=\"_blank\"><span class=\"fa-facebook-f fa-sm fab\" style=\"vertical-align: middle;\"> </span></a><span> </span><a title=\"PsyArXiv on Instagram\" href=\"https://www.instagram.com/psyarxiv/\" target=\"_blank\"><span class=\"fa-sm fa-instagram fab\" style=\"vertical-align: middle;\"> </span></a></p>\n<p><span>arXiv is a trademark of Cornell University, used under license.</span></p>\n<p> </p>",
+        "email_support": "psyarxiv@improvingpsych.org",
+        "facebook_app_id": 171222733666315,
+        "allow_submissions": true,
+        "allow_commenting": true,
+        "assets": {
+          "favicon": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/psyarxiv_topnav_logo_3.png",
+          "wide_white": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/wide_white_21.png",
+          "wide_color": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/square_color_no_transparent-19.png",
+          "style": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/000035.png",
+          "wide_black": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/PAX_Logo_wide_wborder_blacktxt.png",
+          "square_color_no_transparent": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/PsyArchive_main_mYOyQQS.png"
+        },
+        "share_source": "",
+        "share_publish_type": "Preprint",
+        "permissions": [],
+        "preprint_word": "preprint",
+        "additional_providers": [],
+        "assertions_enabled": true,
+        "advertise_on_discover_page": true,
+        "reviews_workflow": "pre-moderation",
+        "reviews_comments_private": false,
+        "reviews_comments_anonymous": true
+      },
+      "relationships": {
+        "subjects": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/subjects/",
+              "meta": {}
+            }
+          }
+        },
+        "highlighted_subjects": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/subjects/highlighted/",
+              "meta": {
+                "has_highlighted_subjects": true
+              }
+            }
+          }
+        },
+        "taxonomies": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/taxonomies/",
+              "meta": {}
+            }
+          }
+        },
+        "highlighted_taxonomies": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/taxonomies/highlighted/",
+              "meta": {
+                "has_highlighted_subjects": true
+              }
+            }
+          }
+        },
+        "licenses_acceptable": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/licenses/",
+              "meta": {}
+            }
+          }
+        },
+        "schemas": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/registrations/psyarxiv/schemas/",
+              "meta": {}
+            }
+          }
+        },
+        "preprints": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/preprints/",
+              "meta": {}
+            }
+          }
+        },
+        "citation_styles": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/citation_styles/",
+              "meta": {}
+            }
+          }
+        },
+        "moderators": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/moderators/",
+              "meta": {}
+            }
+          }
+        },
+        "subscriptions": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/psyarxiv/subscriptions/",
+              "meta": {}
+            }
+          }
+        },
+        "brand": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/brands/12/",
+              "meta": {}
+            }
+          },
+          "data": {
+            "id": "12",
+            "type": "brands"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.osf.io/v2/providers/preprints/psyarxiv/",
+        "preprints": "https://api.osf.io/v2/providers/preprints/psyarxiv/preprints/",
+        "external_url": "http://psyarxiv.org",
+        "iri": "https://osf.io/preprints/psyarxiv"
+      }
+    },
+    "meta": {
+      "version": "2.0"
+    }
+  }
+}

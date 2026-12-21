@@ -1,0 +1,9 @@
+{
+  "key": "chemrxiv",
+  "url": "https://chemrxiv.org/engage/chemrxiv/public-api/v1",
+  "checked_at_utc": "2026-11-05T06:58:16.168769+00:00",
+  "status": 403,
+  "final_url": "https://chemrxiv.org/engage/chemrxiv/public-api/v1",
+  "content_type": "text/html; charset=UTF-8",
+  "error": "HTTPError"
+}

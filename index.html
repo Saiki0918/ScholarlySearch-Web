@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="icon" href="./src/assets/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="<%= keywords %>" />
+    <meta name="description" content="<%= description %>" />
+    <style>
+
+      html,
+      body,
+      #app {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      #app {
+        height: 100%;
+        width: 100%;
+      }
+
+      :root {
+        color: #303133;
+        font-family: Inter, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+        background: #f5f7fb;
+      }
+
+      .loading-screen {
+        position: relative;
+        display: grid;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        place-items: center;
+        background:
+          radial-gradient(circle at 12% 88%, rgb(31 122 103 / 10%), transparent 32%),
+          radial-gradient(circle at 88% 12%, rgb(16 185 129 / 6%), transparent 30%), #f5f7fb;
+      }
+
+      .loading-screen::before {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(78 148 255 / 7%), transparent 68%);
+        content: '';
+        animation: ambient-pulse 4s ease-in-out infinite;
+      }
+
+      .loading-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 340px;
+        transform: translateY(-3vh);
+      }
+
+      .loader-orbit {
+        position: relative;
+        display: grid;
+        width: 184px;
+        height: 184px;
+        place-items: center;
+      }
+
+      .loader-orbit::before {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgb(76 104 148 / 10%);
+        border-radius: 50%;
+        content: '';
+      }
+
+      .loader-orbit::after {
+        position: absolute;
+        inset: 10px;
+        border: 1px dashed rgb(76 104 148 / 12%);
+        border-radius: 50%;
+        content: '';
+        animation: orbit-reverse 14s linear infinite;
+      }
+
+      .scan-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 20deg,
+          transparent 0deg,
+          transparent 252deg,
+          rgb(68 124 255 / 8%) 280deg,
+          #4e8fff 322deg,
+          #38c6a2 347deg,
+          transparent 360deg
+        );
+        animation: scan-rotate 2.8s linear infinite;
+        mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+      }
+
+      .scan-ring::after {
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #38c6a2;
+        box-shadow:
+          0 0 8px #38c6a2,
+          0 0 18px rgb(56 198 162 / 55%);
+        content: '';
+        transform: translateX(-50%);
+      }
+
+      .particle-orbit {
+        position: absolute;
+        inset: 18px;
+        border-radius: 50%;
+        animation: orbit-rotate 4.5s linear infinite;
+      }
+
+      .particle-orbit--second {
+        inset: 31px;
+        animation-duration: 6.5s;
+        animation-direction: reverse;
+      }
+
+      .particle-orbit--third {
+        inset: 8px;
+        animation-duration: 8s;
+        animation-delay: -3s;
+      }
+
+      .particle {
+        position: absolute;
+        top: -3px;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        border: 2px solid #f5f7fb;
+        border-radius: 50%;
+        background: #4e8fff;
+        box-shadow: 0 0 9px rgb(78 143 255 / 55%);
+        transform: translateX(-50%);
+      }
+
+      .particle-orbit--second .particle {
+        width: 5px;
+        height: 5px;
+        background: #38b892;
+        box-shadow: 0 0 8px rgb(56 184 146 / 50%);
+      }
+
+      .particle-orbit--third .particle {
+        width: 4px;
+        height: 4px;
+        background: #f2b81b;
+        box-shadow: 0 0 8px rgb(242 184 27 / 50%);
+      }
+
+      .logo-core {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        width: 92px;
+        height: 92px;
+        border: 1px solid rgb(255 255 255 / 90%);
+        border-radius: 28px;
+        background: rgb(255 255 255 / 78%);
+        box-shadow:
+          0 18px 42px rgb(45 70 110 / 12%),
+          inset 0 1px 0 #fff;
+        place-items: center;
+        backdrop-filter: blur(10px);
+        animation: logo-pulse 2.4s ease-in-out infinite;
+      }
+
+      .logo-core::before {
+        position: absolute;
+        inset: -13px;
+        border: 1px solid rgb(78 143 255 / 10%);
+        border-radius: 36px;
+        content: '';
+      }
+
+      .logo-core img {
+        width: 62px;
+        height: 62px;
+        filter: drop-shadow(0 8px 14px rgb(242 184 27 / 18%));
+      }
+
+      .loading-title {
+        margin-top: 28px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      .loading-status {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 9px;
+        color: #7d8798;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+
+      .loading-dots {
+        display: inline-flex;
+        gap: 3px;
+      }
+
+      .loading-dots i {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #7d8798;
+        animation: dot-pulse 1.2s ease-in-out infinite;
+      }
+
+      .loading-dots i:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+
+      .loading-dots i:nth-child(3) {
+        animation-delay: 0.32s;
+      }
+
+      .loading-progress {
+        position: relative;
+        width: 210px;
+        height: 3px;
+        margin-top: 28px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: rgb(78 105 145 / 10%);
+        box-shadow: inset 0 1px 2px rgb(45 70 110 / 5%);
+      }
+
+      .loading-progress::before {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgb(78 143 255 / 12%), transparent);
+        content: '';
+      }
+
+      .loading-progress::after {
+        position: absolute;
+        top: 0;
+        left: -42%;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent, #4e8fff 45%, #38c6a2 78%, transparent);
+        box-shadow: 0 0 12px rgb(78 143 255 / 45%);
+        content: '';
+        animation: progress-scan 1.65s ease-in-out infinite;
+      }
+
+      .loading-label {
+        margin-top: 13px;
+        color: #a0a8b5;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+      }
+
+      @keyframes scan-rotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes orbit-rotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes orbit-reverse {
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+
+      @keyframes ambient-pulse {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: scale(0.94);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes logo-pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 18px 42px rgb(45 70 110 / 11%),
+            inset 0 1px 0 #fff;
+          transform: scale(0.98);
+        }
+
+        50% {
+          box-shadow:
+            0 22px 48px rgb(45 70 110 / 15%),
+            0 0 28px rgb(78 143 255 / 8%),
+            inset 0 1px 0 #fff;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes dot-pulse {
+        0%,
+        70%,
+        100% {
+          opacity: 0.3;
+          transform: translateY(0);
+        }
+
+        35% {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+      }
+
+      @keyframes progress-scan {
+        from {
+          left: -42%;
+        }
+
+        to {
+          left: 105%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loading-screen::before,
+        .scan-ring,
+        .loader-orbit::after,
+        .particle-orbit,
+        .logo-core,
+        .loading-dots i,
+        .loading-progress::after {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="loading-screen" role="status" aria-live="polite">
+        <section class="loading-content">
+          <div class="loader-orbit" aria-hidden="true">
+            <div class="scan-ring"></div>
+            <div class="particle-orbit"><i class="particle"></i></div>
+            <div class="particle-orbit particle-orbit--second"><i class="particle"></i></div>
+            <div class="particle-orbit particle-orbit--third"><i class="particle"></i></div>
+            <div class="logo-core">
+              <img src="./src/assets/svg/logo.svg" alt="" />
+            </div>
+          </div>
+
+          <h1 class="loading-title"><%= title %></h1>
+          <div class="loading-status">
+            <span>&#31995;&#32479;&#36164;&#28304;&#21152;&#36733;&#20013;</span>
+            <span class="loading-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+          </div>
+          <div class="loading-progress"></div>
+          <div class="loading-label">INITIALIZING APPLICATION</div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

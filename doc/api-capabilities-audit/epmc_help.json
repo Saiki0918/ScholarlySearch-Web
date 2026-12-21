@@ -1,0 +1,9 @@
+{
+  "key": "epmc_help",
+  "url": "https://europepmc.org/Help",
+  "checked_at_utc": "2026-11-05T06:58:10.728735+00:00",
+  "status": 403,
+  "final_url": "https://europepmc.org/Help",
+  "content_type": "text/html; charset=UTF-8",
+  "error": "HTTPError"
+}

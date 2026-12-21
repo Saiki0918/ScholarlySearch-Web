@@ -1,0 +1,1180 @@
+{
+  "key": "zenodo_types",
+  "url": "https://zenodo.org/api/vocabularies/resourcetypes?size=100",
+  "checked_at_utc": "2026-11-05T07:02:03.644179+00:00",
+  "status": 200,
+  "final_url": "https://zenodo.org/api/vocabularies/resourcetypes?size=100",
+  "content_type": "application/json",
+  "data": {
+    "hits": {
+      "hits": [
+        {
+          "id": "publication-annotationcollection",
+          "created": "2023-10-12T17:27:34.667159+00:00",
+          "updated": "2023-10-12T17:27:34.682980+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-annotationcollection"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Anmerkungssammlung",
+            "en": "Annotation collection"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "report",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/technicalDocumentation",
+            "subtype": "publication-annotationcollection",
+            "schema.org": "https://schema.org/Collection",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Collection",
+            "openaire_resourceType": "0009"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-book",
+          "created": "2023-10-12T17:27:34.552903+00:00",
+          "updated": "2023-10-12T17:27:34.681075+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-book"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Buch",
+            "en": "Book"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "book",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/book",
+            "subtype": "publication-book",
+            "schema.org": "https://schema.org/Book",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Book",
+            "openaire_resourceType": "0002"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-section",
+          "created": "2023-10-12T17:27:34.568724+00:00",
+          "updated": "2023-10-12T17:27:34.680978+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-section"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Buchkapitel",
+            "en": "Book chapter"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "chapter",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/bookPart",
+            "subtype": "publication-section",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "BookChapter",
+            "openaire_resourceType": "0013"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "software-computationalnotebook",
+          "created": "2023-10-12T17:27:35.052112+00:00",
+          "updated": "2026-04-14T12:26:10.049419+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/software-computationalnotebook"
+          },
+          "revision_id": 2,
+          "title": {
+            "de": "Computational Notebook",
+            "en": "Computational notebook"
+          },
+          "icon": "code",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "software",
+            "type": "software",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "software-computationalnotebook",
+            "schema.org": "https://schema.org/SoftwareSourceCode",
+            "datacite_type": "",
+            "openaire_type": "software",
+            "datacite_general": "ComputationalNotebook",
+            "openaire_resourceType": "0040"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-conferencepaper",
+          "created": "2023-10-12T17:27:34.697186+00:00",
+          "updated": "2023-10-12T17:27:34.718230+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-conferencepaper"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Konferenzbeitrag",
+            "en": "Conference paper"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "paper-conference",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/conferencePaper",
+            "subtype": "publication-conferencepaper",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "ConferencePaper",
+            "openaire_resourceType": "0004"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-conferenceproceeding",
+          "created": "2023-10-12T17:27:34.697848+00:00",
+          "updated": "2023-10-12T17:27:34.706919+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-conferenceproceeding"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Tagungsband",
+            "en": "Conference proceeding"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "paper-conference",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/conferenceProceedings",
+            "subtype": "publication-conferenceproceeding",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "ConferenceProceeding",
+            "openaire_resourceType": "0004"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-datapaper",
+          "created": "2023-10-12T17:27:34.875177+00:00",
+          "updated": "2023-10-12T17:27:34.883959+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-datapaper"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Datenpapier",
+            "en": "Data paper"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/workingPaper",
+            "subtype": "publication-datapaper",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "Data paper",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0031"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "dataset",
+          "created": "2023-10-12T17:27:34.924195+00:00",
+          "updated": "2023-10-12T17:27:34.932933+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/dataset"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Datensatz",
+            "en": "Dataset"
+          },
+          "icon": "table",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "dataset",
+            "type": "dataset",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/Dataset",
+            "datacite_type": "",
+            "openaire_type": "dataset",
+            "datacite_general": "Dataset",
+            "openaire_resourceType": "0021"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image-diagram",
+          "created": "2023-10-12T17:27:34.974830+00:00",
+          "updated": "2023-10-12T17:27:34.983947+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image-diagram"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Diagramm",
+            "en": "Diagram"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "figure",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "image-diagram",
+            "schema.org": "https://schema.org/ImageObject",
+            "datacite_type": "Diagram",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image-drawing",
+          "created": "2023-10-12T17:27:34.975121+00:00",
+          "updated": "2023-10-12T17:27:34.999229+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image-drawing"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Zeichnung",
+            "en": "Drawing"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "graphic",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "image-drawing",
+            "schema.org": "https://schema.org/ImageObject",
+            "datacite_type": "Drawing",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "event",
+          "created": "2023-10-12T17:27:34.948274+00:00",
+          "updated": "2023-10-12T17:27:34.957596+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/event"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Veranstaltung",
+            "en": "Event"
+          },
+          "icon": "calendar alternate outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "event",
+            "type": "event",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/event",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Event",
+            "openaire_resourceType": "0023"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image-figure",
+          "created": "2023-10-12T17:27:34.946923+00:00",
+          "updated": "2023-10-12T17:27:34.969428+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image-figure"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Abbildung",
+            "en": "Figure"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "figure",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "image-figure",
+            "schema.org": "https://schema.org/ImageObject",
+            "datacite_type": "Figure",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image",
+          "created": "2023-10-12T17:27:34.935316+00:00",
+          "updated": "2023-10-12T17:27:34.957622+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Bild",
+            "en": "Image"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "figure",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/ImageObject",
+            "datacite_type": "",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-journal",
+          "created": "2023-10-12T17:27:34.737100+00:00",
+          "updated": "2023-10-12T17:27:34.756791+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-journal"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Zeitschrift",
+            "en": "Journal"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "journal",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/article",
+            "subtype": "publication-journal",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Journal",
+            "openaire_resourceType": "0043"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-article",
+          "created": "2023-10-12T17:27:34.701794+00:00",
+          "updated": "2023-10-12T17:27:34.725569+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-article"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Zeitschriftenartikel",
+            "en": "Journal article"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article-journal",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/article",
+            "subtype": "publication-article",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "JournalArticle",
+            "openaire_resourceType": "0001"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "lesson",
+          "created": "2023-10-12T17:27:35.052132+00:00",
+          "updated": "2023-10-12T17:27:35.071493+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/lesson"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Unterrichtseinheit",
+            "en": "Lesson"
+          },
+          "icon": "graduation",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "speech",
+            "type": "lesson",
+            "eurepo": "info:eu-repo/semantics/lecture",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Interactive resource",
+            "openaire_type": "other",
+            "datacite_general": "InteractiveResource",
+            "openaire_resourceType": "0010"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "model",
+          "created": "2023-10-12T17:27:34.999948+00:00",
+          "updated": "2023-10-12T17:27:35.030174+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/model"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Modell",
+            "en": "Model"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "figure",
+            "type": "model",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "",
+            "openaire_type": "dataset",
+            "datacite_general": "Model",
+            "openaire_resourceType": "0027"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image-other",
+          "created": "2023-10-12T17:27:34.985555+00:00",
+          "updated": "2023-10-12T17:27:35.006362+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image-other"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Sonstiges",
+            "en": "Other"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "graphic",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "image-other",
+            "schema.org": "https://schema.org/ImageObject",
+            "datacite_type": "Other",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "other",
+          "created": "2023-10-12T17:27:35.045215+00:00",
+          "updated": "2023-10-12T17:27:35.079017+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/other"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Sonstige",
+            "en": "Other"
+          },
+          "icon": "asterisk",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "other",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "",
+            "openaire_type": "other",
+            "datacite_general": "Other",
+            "openaire_resourceType": "0020"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-other",
+          "created": "2023-10-12T17:27:34.900097+00:00",
+          "updated": "2023-10-12T17:27:34.908921+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-other"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Sonstige",
+            "en": "Other"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "publication-other",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Other",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0020"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-datamanagementplan",
+          "created": "2023-10-12T17:27:34.722359+00:00",
+          "updated": "2023-10-12T17:27:34.731776+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-datamanagementplan"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Outputmanagementplan",
+            "en": "Output management plan"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "report",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/technicalDocumentation",
+            "subtype": "publication-datamanagementplan",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "OutputManagementPlan",
+            "openaire_resourceType": "0045"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-patent",
+          "created": "2023-10-12T17:27:34.747626+00:00",
+          "updated": "2023-10-12T17:27:34.762287+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-patent"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Patent",
+            "en": "Patent"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "patent",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/patent",
+            "subtype": "publication-patent",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Patent",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0019"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-peerreview",
+          "created": "2023-10-12T17:27:34.744244+00:00",
+          "updated": "2023-10-12T17:27:34.815929+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-peerreview"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Peer Review",
+            "en": "Peer review"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/review",
+            "subtype": "publication-peerreview",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "PeerReview",
+            "openaire_resourceType": "0015"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image-photo",
+          "created": "2023-10-12T17:27:35.011119+00:00",
+          "updated": "2023-10-12T17:27:35.034519+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image-photo"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Foto",
+            "en": "Photo"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "graphic",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "image-photo",
+            "schema.org": "https://schema.org/Photograph",
+            "datacite_type": "Photo",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "physicalobject",
+          "created": "2023-10-12T17:27:35.046792+00:00",
+          "updated": "2023-10-12T17:27:35.064862+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/physicalobject"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Physikalisches Objekt",
+            "en": "Physical object"
+          },
+          "icon": "cube",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "graphic",
+            "type": "physicalobject",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "",
+            "openaire_type": "other",
+            "datacite_general": "PhysicalObject",
+            "openaire_resourceType": "0010"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "image-plot",
+          "created": "2023-10-12T17:27:34.970351+00:00",
+          "updated": "2023-10-12T17:27:34.992866+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/image-plot"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Plot",
+            "en": "Plot"
+          },
+          "icon": "chart bar outline",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "figure",
+            "type": "image",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "image-plot",
+            "schema.org": "https://schema.org/ImageObject",
+            "datacite_type": "Plot",
+            "openaire_type": "dataset",
+            "datacite_general": "Image",
+            "openaire_resourceType": "0025"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "poster",
+          "created": "2023-10-12T17:27:34.934184+00:00",
+          "updated": "2023-10-12T17:27:34.952872+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/poster"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Poster",
+            "en": "Poster"
+          },
+          "icon": "columns",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "graphic",
+            "type": "poster",
+            "eurepo": "info:eu-repo/semantics/conferencePoster",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Poster",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0004"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-preprint",
+          "created": "2023-10-12T17:27:34.772899+00:00",
+          "updated": "2023-10-12T17:27:34.782232+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-preprint"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Preprint",
+            "en": "Preprint"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/preprint",
+            "subtype": "publication-preprint",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Preprint",
+            "openaire_resourceType": "0016"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "presentation",
+          "created": "2023-10-12T17:27:34.911603+00:00",
+          "updated": "2023-10-12T17:27:34.920682+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/presentation"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Präsentation",
+            "en": "Presentation"
+          },
+          "icon": "group",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "speech",
+            "type": "presentation",
+            "eurepo": "info:eu-repo/semantics/lecture",
+            "subtype": "",
+            "schema.org": "https://schema.org/PresentationDigitalDocument",
+            "datacite_type": "Presentation",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0004"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-deliverable",
+          "created": "2023-10-12T17:27:34.778072+00:00",
+          "updated": "2023-10-12T17:27:34.865013+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-deliverable"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Projektergebnis",
+            "en": "Project deliverable"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "report",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/report",
+            "subtype": "publication-deliverable",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Project deliverable",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0034"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-milestone",
+          "created": "2023-10-12T17:27:34.762540+00:00",
+          "updated": "2023-10-12T17:27:34.808345+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-milestone"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Projektmeilenstein",
+            "en": "Project milestone"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "report",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/report",
+            "subtype": "publication-milestone",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Project milestone",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0035"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-proposal",
+          "created": "2023-10-12T17:27:34.827784+00:00",
+          "updated": "2023-10-12T17:27:34.848867+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-proposal"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Antrag",
+            "en": "Proposal"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/researchProposal",
+            "subtype": "publication-proposal",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Proposal",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0036"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication",
+          "created": "2023-10-12T17:27:34.655649+00:00",
+          "updated": "2023-10-12T17:27:34.740868+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Publikation",
+            "en": "Publication"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "report",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0017"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-report",
+          "created": "2023-10-12T17:27:34.797986+00:00",
+          "updated": "2023-10-12T17:27:34.823222+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-report"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Bericht",
+            "en": "Report"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/report",
+            "subtype": "publication-report",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Report",
+            "openaire_resourceType": "0017"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "software",
+          "created": "2023-10-12T17:27:35.022355+00:00",
+          "updated": "2023-10-12T17:27:35.030051+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/software"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Software",
+            "en": "Software"
+          },
+          "icon": "code",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "software",
+            "type": "software",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/SoftwareSourceCode",
+            "datacite_type": "",
+            "openaire_type": "software",
+            "datacite_general": "Software",
+            "openaire_resourceType": "0029"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-softwaredocumentation",
+          "created": "2023-10-12T17:27:34.834648+00:00",
+          "updated": "2023-10-12T17:27:34.865425+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-softwaredocumentation"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Softwaredokumentation",
+            "en": "Software documentation"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/technicalDocumentation",
+            "subtype": "publication-softwaredocumentation",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "Software documentation",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0009"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-standard",
+          "created": "2023-10-12T17:27:34.881215+00:00",
+          "updated": "2023-10-12T17:27:34.895537+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-standard"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Standard",
+            "en": "Standard"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "publication-standard",
+            "schema.org": "https://schema.org/other",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Standard",
+            "openaire_resourceType": "0038"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-taxonomictreatment",
+          "created": "2023-10-12T17:27:34.866883+00:00",
+          "updated": "2023-10-12T17:27:34.890019+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-taxonomictreatment"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Taxonomische Behandlung",
+            "en": "Taxonomic treatment"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "publication-taxonomictreatment",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "Taxonomic treatment",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0020"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-technicalnote",
+          "created": "2023-10-12T17:27:34.884357+00:00",
+          "updated": "2023-10-12T17:27:34.894301+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-technicalnote"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Technical Note",
+            "en": "Technical note"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/technicalDocumentation",
+            "subtype": "publication-technicalnote",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "Technical note",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0009"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-dissertation",
+          "created": "2023-10-12T17:27:34.912135+00:00",
+          "updated": "2026-04-22T15:20:00.150612+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-dissertation"
+          },
+          "revision_id": 2,
+          "title": {
+            "en": "Thesis"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "publication-dissertation",
+            "schema.org": "https://schema.org/thesis",
+            "datacite_type": "",
+            "openaire_type": "publication",
+            "datacite_general": "Dissertation",
+            "openaire_resourceType": "0044"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "video",
+          "created": "2023-10-12T17:27:35.017187+00:00",
+          "updated": "2023-10-12T17:27:35.033673+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/video"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Video/Audio",
+            "en": "Video/Audio"
+          },
+          "icon": "film",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "motion_picture",
+            "type": "video",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/MediaObject",
+            "datacite_type": "",
+            "openaire_type": "dataset",
+            "datacite_general": "Audiovisual",
+            "openaire_resourceType": "0033"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "workflow",
+          "created": "2023-10-12T17:27:35.089695+00:00",
+          "updated": "2023-10-12T17:27:35.099696+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/workflow"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Workflow",
+            "en": "Workflow"
+          },
+          "icon": "code fork",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "software",
+            "type": "workflow",
+            "eurepo": "info:eu-repo/semantics/other",
+            "subtype": "",
+            "schema.org": "https://schema.org/CreativeWork",
+            "datacite_type": "",
+            "openaire_type": "other",
+            "datacite_general": "Workflow",
+            "openaire_resourceType": "0020"
+          },
+          "type": "resourcetypes"
+        },
+        {
+          "id": "publication-workingpaper",
+          "created": "2023-10-12T17:27:34.838798+00:00",
+          "updated": "2023-10-12T17:27:34.858732+00:00",
+          "links": {
+            "self": "https://zenodo.org/api/vocabularies/resourcetypes/publication-workingpaper"
+          },
+          "revision_id": 1,
+          "title": {
+            "de": "Arbeitspapier",
+            "en": "Working paper"
+          },
+          "icon": "file alternate",
+          "tags": ["depositable", "linkable"],
+          "props": {
+            "csl": "article",
+            "type": "publication",
+            "eurepo": "info:eu-repo/semantics/workingPaper",
+            "subtype": "publication-workingpaper",
+            "schema.org": "https://schema.org/ScholarlyArticle",
+            "datacite_type": "Working paper",
+            "openaire_type": "publication",
+            "datacite_general": "Text",
+            "openaire_resourceType": "0014"
+          },
+          "type": "resourcetypes"
+        }
+      ],
+      "total": 43
+    },
+    "sortBy": "title",
+    "page": 1,
+    "links": {
+      "self": "https://zenodo.org/api/vocabularies/resourcetypes?page=1&size=100&sort=title"
+    }
+  }
+}

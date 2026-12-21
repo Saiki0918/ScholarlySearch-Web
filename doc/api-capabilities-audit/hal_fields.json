@@ -1,0 +1,2104 @@
+{
+  "key": "hal_fields",
+  "url": "https://api.archives-ouvertes.fr/docs/search/?schema=fields#fields",
+  "checked_at_utc": "2026-11-05T07:00:09.517828+00:00",
+  "status": 200,
+  "final_url": "https://api.archives-ouvertes.fr/docs/search/?schema=fields#fields",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "API HAL | API Archive Ouverte HAL",
+  "text": "API HAL | API Archive Ouverte HAL\nToggle navigation\nAPI HAL\nAPI de recherche HAL\nDocumentation\nAPI HAL\nAccès  API HAL\nPoint d'entrée\nTypes de champs\nChamps\nChamps dynamiques\nRequêtes\nOpérateurs\nFormats de réponse\nChamps à retourner\nFiltres\nNombre de résultats\nTri des résultats\nFacettes\nGrouper des résultats\nTypes de champ\nNom\nDescription\nSuffixe de champ\nPour affichage\nPour facette\nPour recherche\nPour Tri\nalphaOnlySort\nTri lexicographique\n_sort\nnon\nnon\nnon\noui\nboolean\nBooléen (true ou false)\n_bool\noui\noui\noui\noui\ndouble\nNombre en virgule flottante (double-precision 64-bit IEEE 754 floating point)\n_i\noui\noui\noui\noui\nfacetString\nTexte pour générer des facettes\n_fs\noui\noui\nnon\nnon\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\n_id\nnon\nnon\noui\nnon\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\n_i\noui\noui\noui\noui\nlocation\nCoordonnées géographiques)\n0_coordinate (latitude) et 1_coordinate(longitude)\noui\noui\noui\nnon\nlong\nNombre entier (-2\n63\nà 2\n63\n-1)\n_i\noui\noui\noui\noui\nstring\nTexte pour affichage, facettes ou recherche exacte\n_s\noui\noui\nnon\noui\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\n_sci\noui\noui\noui\noui\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\n_tdate\noui\nnon\noui\noui\ntext\nTexte pour recherche, insensible à la casse et aux accents\n_t\nnon\nnon\noui\nnon\ntextStopWords\nTexte pour une recherche sans mots-vides\n_st\nnon\nnon\noui\nnon\ntext_autocomplete\nTexte pour une recherche de type auto-complétion\n_autocomplete\nnon\nnon\noui\nnon\nChamps\nNom\nDescription\nExemple\nType\nIndexé\nStocké\nMulti-valué\nabstract_s\nRésumé\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nabstract_t\nRésumé\nContient une copie de ce champ :\n*_abstract_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nacm2012_s\nClassification ACM 2012\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nacm_s\nClassification ACM\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectAcronym_s\nProjet ANR : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectAcronym_sci\nProjet ANR : Acronyme\nContient une copie de ce champ :\nanrProjectAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nanrProjectAcronym_t\nProjet ANR : Acronyme\nContient une copie de ce champ :\nanrProjectAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nanrProjectCallAcronym_s\nhal_anrProjectCallAcronym_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectCallAcronym_t\nhal_anrProjectCallAcronym_t\nContient une copie de ce champ :\nanrProjectCallAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nanrProjectCallTitle_s\nhal_anrProjectCallTitle_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectCallTitle_t\nhal_anrProjectCallTitle_t\nContient une copie de ce champ :\nanrProjectCallTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nanrProjectIdTitle_fs\nProjet ANR : Identifiant interne + _FacetSep_ + nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nanrProjectId_i\nProjet ANR : Identifiant interne\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nanrProjectReference_s\nProjet ANR : Code décision (référence)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectReference_t\nProjet ANR : Code décision (référence)\nContient une copie de ce champ :\nanrProjectReference_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nanrProjectTitleId_fs\nProjet ANR : Nom + _FacetSep_ + Identifiant interne\nfacetString\nTexte pour générer des facettes\nOui\nOui\nanrProjectTitle_s\nProjet ANR : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectTitle_t\nProjet ANR : Nom\nContient une copie de ce champ :\nanrProjectTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nanrProjectValid_s\nProjet ANR : État dans le référentiel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectYearDate_s\nProjet ANR : Année (AAAA)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nanrProjectYearDate_tdate\nProjet ANR : date (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nOui\nanrProject_t\nProjets ANR (multicritères)\nPermet de chercher en même temps dans les champs :\nanrProjectAcronym_s\nanrProjectCallTitle_s\nanrProjectReference_s\nanrProjectTitle_s\nanrProjectYearDate_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\narxivId_id\nIdentifiant arXiv\nContient une copie de ce champ :\narxivId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\narxivId_s\nIdentifiant arXiv\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\naudience_s\nAudience\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\naudience_t\nAudience\nContient une copie de ce champ :\naudience_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthAlphaLastNameFirstNameIdHal_fs\nAuteur : 1ère lettre nom de famille + _AlphaSep_ + Nom de famille Prénom + _FacetSep_ + IdHAL de l'auteur s'il existe\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthAlphaLastNameFirstNameId_fs\nAuteur : 1ère lettre nom de famille + _AlphaSep_ + Nom de famille Prénom + _FacetSep_ + Identifiant interne de l'auteur\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthEmailDomain_s\nAuteur : Domaine de l'adresse de courriel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthEmail_s\nAuteur : Empreinte MD5 de l'adresse de courriel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthFirstName_s\nAuteur : Prénom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthFirstName_sci\nAuteur : Prénom\nContient une copie de ce champ :\nauthFirstName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nauthFirstName_t\nAuteur : Prénom\nContient une copie de ce champ :\nauthFirstName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthFullNameFormIDPersonIDIDHal_fs\nhal_authFullNameFormIDPersonIDIDHal_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthFullNameIdFormPerson_fs\nhal_authFullNameIdFormPerson_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthFullNameIdHal_fs\nAuteur : Nom complet + _FacetSep_ + IdHal\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthFullNameId_fs\nAuteur : Nom complet + _FacetSep_ + Identifiant interne\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthFullNamePersonIDIDHal_fs\nAuteur : nom complet (par defaut si auteur identifié) + _FacetSep_ + personID + _FacetSep_ + IdHal (pour la facette de recherche auteur)\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthFullName_s\nAuteur : Nom complet\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthFullName_sci\nAuteur : Nom complet\nContient une copie de ce champ :\nauthFullName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nauthFullName_t\nAuteur : Nom complet\nContient une copie de ce champ :\nauthFullName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthIdFormPerson_s\nAuteur : FormID-PersonID\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthIdForm_i\nhal_authIdForm_i\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nauthIdFullName_fs\nAuteur : Identifiant interne + _FacetSep_ + Nom complet\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthIdHalFullName_fs\nDéprécié\nAuteur : IdHal + _FacetSep_ + Nom complet\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthIdHal_i\nAuteur : personID (entier)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nauthIdHal_s\nAuteur : IdHal (chaîne de caractères)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthIdHasPrimaryStructure_fs\nIdentifiant interne + _FacetSep_ + Nom complet + _JoinSep_ + Identifiant HAL de structure primaire + _FacetSep_ + Nom de la structure primaire\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthIdHasStructure_fs\nIdentifiant interne + _FacetSep_ + Nom complet + _JoinSep_ + Identifiant HAL de structure + _FacetSep_ + Nom de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthIdLastNameFirstName_fs\nIdentifiant interne + _FacetSep_ + Nom de famille Prénom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthIdPerson_i\nhal_authIdPerson_i\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nauthId_i\nhal_authId_i\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nauthLastNameFirstNameIdHalPersonid_fs\nhal_authLastNameFirstNameIdHalPersonid_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nauthLastNameFirstName_s\nAuteur : Nom de famille, Prénom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthLastName_s\nAuteur : Nom de famille\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthLastName_sci\nAuteur : Nom de famille\nContient une copie de ce champ :\nauthLastName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nauthLastName_t\nAuteur : Nom de famille\nContient une copie de ce champ :\nauthLastName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthMiddleName_s\nAuteur : Complément de nom, deuxième prénom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthMiddleName_sci\nAuteur : Complément de nom, deuxième prénom\nContient une copie de ce champ :\nauthMiddleName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nauthMiddleName_t\nAuteur : Complément de nom, deuxième prénom\nContient une copie de ce champ :\nauthMiddleName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthOrganismId_i\nAuteur : Identifiant de l'organisme payeur\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nauthOrganism_s\nAuteur : Organisme payeur\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthOrganism_t\nAuteur : Organisme payeur\nContient une copie de ce champ :\nauthOrganism_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthQuality_s\nAuteur : Fonction\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthStructId_i\nAuteur : Identifiant de la structure\nContient une copie de ce champ :\nauthOrganismId_i\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nauthUrl_s\nAuteur : URL\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nauth_autocomplete\nContient une copie de ce champ :\nauthFullName_s\ntext_autocomplete\nTexte pour une recherche de type auto-complétion\nOui\nOui\nauth_sort\nChamp pour trier par auteur, contient le nom de famille du premier auteur\nalphaOnlySort\nTri lexicographique\nOui\nauth_t\nAuteur (multicritères)\nPermet de chercher en même temps dans les champs :\nauthFullName_s\nauthMiddleName_s\nauthOrganism_s\nauthQuality_s\n*IdExt_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nauthorityInstitution_s\nOrganisme de délivrance pour les thèses\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nauthorityInstitution_t\nOrganisme de délivrance pour les thèses\nContient une copie de ce champ :\nauthorityInstitution_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nbaseMap_s\nFond de carte\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nbaseMap_t\nFond de carte\nContient une copie de ce champ :\nbaseMap_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nbookTitle_s\nTitre de l'ouvrage\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nbookTitle_t\nTitre de l'ouvrage\nContient une copie de ce champ :\nbookTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\ncampusaar_context_t\nhal_campusaar_context_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncampusaar_genre_t\nhal_campusaar_genre_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncitationFull_s\nCitation complète\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\ncitationRef_s\nCitation abrégée\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\ncity_s\nVille\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ncity_t\nVille\nContient une copie de ce champ :\ncity_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nclassification_s\nClassification\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nclassification_t\nClassification\nContient une copie de ce champ :\nclassification_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncollCategoryCodeName_fs\nCollection HAL Catégorie de la collection + _JoinSep_  + code de la collection + _FacetSep_ + Nom de la collection\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollCategory_s\nCollection HAL : catégorie\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ncollCodeName_fs\nCollection HAL : Code + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollCode_s\nCollection HAL : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ncollIdName_fs\nCollection HAL : Identifiant interne + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollId_i\nCollection HAL : Identifiant interne\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\ncollIsChildOfColl_fs\nCollection HAL : Identifiant interne de la collection enfant + _FacetSep_ + Nom de la collection enfant + _JoinSep_ + Identifiant interne de la collection parente + _FacetSep_ + Nom de la collection parente\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollIsParentOfCategoryColl_fs\nCollection : Collection parente + _FacetSep_ + type collection parente +  _JoinSep_ + Code de la collection  + _FacetSep_ + Nom de la collection\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollIsParentOfColl_fs\nCollection HAL : Identifiant interne de la collection parente + _FacetSep_ + Nom de la collection parente + _JoinSep_ + Identifiant interne de la collection enfant + _FacetSep_ + Nom de la collection enfant\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollNameCode_fs\nCollection HAL : Nom + _FacetSep_ + Code\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollNameId_fs\nCollection HAL : Nom + _FacetSep_ + indentifiant interne\nfacetString\nTexte pour générer des facettes\nOui\nOui\ncollName_s\nCollection HAL : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ncollName_t\nCollection HAL : Nom\nContient une copie de ce champ :\ncollName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncollaboration_s\nCollaborations\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ncollaboration_sci\nCollaborations\nContient une copie de ce champ :\ncollaboration_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ncollaboration_t\nCollaborations\nContient une copie de ce champ :\ncollaboration_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncollection_t\nCollection HAL (multicritères)\nPermet de chercher en même temps dans les champs :\ncollCategory_s\ncollCode_s\ncollName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncomment_s\nCommentaire\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ncomment_t\nCommentaire\nContient une copie de ce champ :\ncomment_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\ncommittee_s\nMembre du jury de thèse\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ncommittee_t\nMembre du jury de thèse\nContient une copie de ce champ :\ncommittee_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nconferenceEndDateD_i\nColloque : date de fin (Jour)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nconferenceEndDateM_i\nColloque : date de fin (Mois)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nconferenceEndDateY_i\nColloque : date de fin (Année)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nconferenceEndDate_s\nColloque : Date de fin\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nconferenceEndDate_tdate\nColloque : Date de fin (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nconferenceOrganizer_s\nColloque : Organisateur\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nconferenceOrganizer_t\nColloque : Organisateur\nContient une copie de ce champ :\nconferenceOrganizer_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nconferenceStartDateD_i\nColloque : date de début (Jour)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nconferenceStartDateM_i\nColloque : date de début (Mois)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nconferenceStartDateY_i\nColloque : date de début (Année)\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nconferenceStartDate_s\nColloque : Date de début\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nconferenceStartDate_tdate\nColloque : Date de début (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nconferenceTitle_s\nColloque : Titre\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nconferenceTitle_sci\nColloque : Titre\nContient une copie de ce champ :\nconferenceTitle_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nconferenceTitle_t\nColloque : Titre\nContient une copie de ce champ :\nconferenceTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nconference_t\nColloque (multicritères)\nPermet de chercher en même temps dans les champs :\nconferenceEndDate_s\nconferenceOrganizer_s\nconferenceStartDate_s\nconferenceTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncontributorFullNameId_fs\nNom complet du contributeur/déposant + _FacetSep_ + identifiant interne du contributeur/déposant\nfacetString\nTexte pour générer des facettes\nOui\ncontributorFullName_s\nNom complet du contributeur/déposant\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ncontributorFullName_t\nNom complet du contributeur/déposant\nContient une copie de ce champ :\ncontributorFullName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\ncontributorIdFullName_fs\nIdentifiant interne du contributeur/déposant + _FacetSep_ + Nom complet du contributeur/déposant\nfacetString\nTexte pour générer des facettes\nOui\ncontributorId_i\nIdentifiant interne du contributeur/déposant\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\ncoordinates_s\nCoordonnées GPS\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ncountry_s\nPays (Code ISO 3166)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ncountry_t\nPays (Texte)\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ncredit_s\nCrédits\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ncredit_t\nCrédits\nContient une copie de ce champ :\ncredit_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ndateLastIndexed_tdate\nDate de la dernière indexation du document (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\ndefenseDateD_i\nDate de soutenance : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\ndefenseDateM_i\nDate de soutenance : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\ndefenseDateY_i\nDate de soutenance : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\ndefenseDate_s\nDate de soutenance\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ndefenseDate_tdate\nDate de soutenance (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\ndegreeType_s\nType de diplôme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ndegreeType_t\nType de diplôme\nContient une copie de ce champ :\ndegreeType_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ndeptStructAcronym_s\nStructure/regroupement d'équipes : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndeptStructAcronym_sci\nStructure/regroupement d'équipes : Acronyme\nContient une copie de ce champ :\ndeptStructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ndeptStructAcronym_t\nStructure/regroupement d'équipes : Acronyme\nContient une copie de ce champ :\ndeptStructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ndeptStructAddress_s\nStructure/regroupement d'équipes : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ndeptStructCode_s\nStructure/regroupement d'équipes : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndeptStructCode_sci\nStructure/regroupement d'équipes : Code\nContient une copie de ce champ :\ndeptStructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ndeptStructCode_t\nStructure/regroupement d'équipes : Code\nContient une copie de ce champ :\ndeptStructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ndeptStructCountry_s\nStructure/regroupement d'équipes : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndeptStructIdName_fs\nStructure/regroupement d'équipes : Identifiant HAL de la structure + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\ndeptStructId_i\nStructure/regroupement d'équipes : Identifiant HAL de la structure\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\ndeptStructIsChildOf_fs\nStructure/regroupement d'équipes : Identifiant structure enfant + _ + Nom structure enfant + _JoinSep_ + Identifiant structure parente + _ + Nom structure parente\nfacetString\nTexte pour générer des facettes\nOui\nOui\ndeptStructIsParentOf_fs\nStructure/regroupement d'équipes : Identifiant structure parente  + _JoinSep_ +  1\nère\nlettre du Nom de structure enfant  + _AlphaSep_ +  Identifiant structure enfant + _FacetSep_ + Nom structure enfant\nfacetString\nTexte pour générer des facettes\nOui\nOui\ndeptStructNameId_fs\nNom de la structure + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\ndeptStructName_fs\nStructure/regroupement d'équipes : 1\nère\nlettre du Nom + _AlphaSep_ + Nom de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\ndeptStructName_s\nStructure/regroupement d'équipes : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndeptStructName_sci\nStructure/regroupement d'équipes : Nom\nContient une copie de ce champ :\ndeptStructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ndeptStructName_t\nStructure/regroupement d'équipes : Nom\nContient une copie de ce champ :\ndeptStructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ndeptStructType_s\nStructure/regroupement d'équipes : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndeptStructValid_s\nStructure/regroupement d'équipes : État\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndescription_s\nDescription\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\ndirector_s\nDirecteur de thèse\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndirector_t\nDirecteur de thèse\nContient une copie de ce champ :\ndirector_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ndocSubType_s\nSous-type de document\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ndocType_s\nType de document\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ndocid\nNon vide\nIdentifiant unique interne du document\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ndoiId_id\nIdentifiant DOI\nContient une copie de ce champ :\ndoiId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\ndoiId_s\nIdentifiant DOI\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\ndomainAllCode_s\nTous les codes domaines du document\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndomain_s\nCodes domaines du document\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ndomain_t\nDomaines\nContient une copie de ce champ :\ndomain_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nePublicationDateD_i\nDate de publication électronique : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nePublicationDateM_i\nDate de publication électronique : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nePublicationDateY_i\nDate de publication électronique : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nePublicationDate_s\nDate de publication électronique\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nePublicationDate_tdate\nDate de publication électronique (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nensamId_id\nIdentifiant ENSAM\nContient une copie de ce champ :\nensamId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nensamId_s\nIdentifiant ENSAM\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\neuropeanProjectAcronym_s\nProjet européen : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectAcronym_sci\nProjet européen : Acronyme\nContient une copie de ce champ :\neuropeanProjectAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\neuropeanProjectAcronym_t\nProjet européen : Acronyme\nContient une copie de ce champ :\neuropeanProjectAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\neuropeanProjectCallId_s\nProjet européen : Identifiant de l'appel à projet\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectCallId_t\nProjet européen : Identifiant de l'appel à projet\nContient une copie de ce champ :\neuropeanProjectCallId_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\neuropeanProjectEndDate_s\nProjet européen : Date de fin\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectFinancing_s\nProjet européen : Financement\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectIdTitle_fs\nIdentifiant interne de projet européen + _FacetSep_ + Nom du projet européen\nfacetString\nTexte pour générer des facettes\nOui\nOui\neuropeanProjectId_i\nProjet européen : Identifiant interne\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\neuropeanProjectReference_s\nProjet européen : Référence\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectReference_t\nProjet européen : Référence\nContient une copie de ce champ :\neuropeanProjectReference_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\neuropeanProjectStartDate_s\nProjet européen : Date de début\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectTitleId_fs\nNom du projet européen + _FacetSep_ + Identifiant interne de projet européen\nfacetString\nTexte pour générer des facettes\nOui\nOui\neuropeanProjectTitle_s\nProjet européen : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProjectTitle_t\nProjet européen : Nom\nContient une copie de ce champ :\neuropeanProjectTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\neuropeanProjectValid_s\nProjet européen : État dans le référentiel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\neuropeanProject_t\nProjets européens (multicritères)\nPermet de chercher en même temps dans les champs :\neuropeanProjectAcronym_s\neuropeanProjectCallId_s\neuropeanProjectEndDate_s\neuropeanProjectReference_s\neuropeanProjectStartDate_s\neuropeanProjectTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfileAnnexeLicenses_s\nhal_fileAnnexeLicenses_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nfileAnnexesAudio_s\nAnnexe de type Audio\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nfileAnnexesFigure_s\nAnnexe de type Figure\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nfileAnnexesVideo_s\nAnnexe de type Vidéo\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nfileAnnexes_s\nURL des annexes\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nfileLicenses_s\nLicence du fichier\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nfileMainAnnex_s\nURL de l'annexe principale\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nfileMain_s\nURL du fichier principal\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nfileType_s\nType de fichier\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nfiles_s\nURL des fichiers\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nfulltext_t\nTexte intégral indexé des documents PDF\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nfunding_acronym_t\nhal_funding_acronym_t\nContient une copie de ce champ :\n*_funding_acronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfunding_call_acronym_t\nhal_funding_call_acronym_t\nContient une copie de ce champ :\n*_funding_call_acronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfunding_call_reference_t\nhal_funding_call_reference_t\nContient une copie de ce champ :\n*_funding_call_reference_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfunding_funders_fs\nhal_funding_funders_fs\nExemples...\nfacetString\nTexte pour générer des facettes\nOui\nOui\nOui\nfunding_funding_t\nhal_funding_funding_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfunding_reference_t\nhal_funding_reference_t\nContient une copie de ce champ :\n*_funding_reference_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfunding_s\nFinancement\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nfunding_t\nFinancement\nContient une copie de ce champ :\nfunding_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nfunding_title_t\nhal_funding_title_t\nContient une copie de ce champ :\n*_funding_title_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nhalIdSameAs_s\nAnciens identifiants HAL supprimés\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nhalId_id\nIdentifiant HAL du dépôt\nContient une copie de ce champ :\nhalId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nhalId_s\nNon vide\nIdentifiant HAL du dépôt\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nhec_ranking_s\nClassement HEC\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nhec_ranking_t\nClassement HEC\nContient une copie de ce champ :\nhec_ranking_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nhistoricalPeriod_s\nPériode historique\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nhistoricalPeriod_t\nPériode historique\nContient une copie de ce champ :\nhistoricalPeriod_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nidentifiers_id\nTous les identifiants du document\nPermet de chercher en même temps dans les champs :\nnumber_s\n*Id_s\n*_id\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nOui\nimageType_s\nType d'image (codes numériques)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nimageType_t\nType d'image (codes + valeurs textes)\nContient une copie de ce champ :\nimageType_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ninPress_bool\nÀ paraître (true ou false)\nExemples...\nboolean\nBooléen (true ou false)\nOui\nOui\ninputType_s\nhal_inputType_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ninraeThesaurusAltLabel_local_s\nhal_inraeThesaurusAltLabel_local_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninraeThesaurusCode_local_s\nhal_inraeThesaurusCode_local_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninraeThesaurusPrefLabel_local_s\nhal_inraeThesaurusPrefLabel_local_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstStructAcronym_s\nStructure/institution : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstStructAcronym_sci\nStructure/institution : Acronyme\nContient une copie de ce champ :\ninstStructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ninstStructAcronym_t\nStructure/institution : Acronyme\nContient une copie de ce champ :\ninstStructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ninstStructAddress_s\nStructure/institution : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ninstStructCode_s\nStructure/institution : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstStructCode_sci\nStructure/institution : Code\nContient une copie de ce champ :\ninstStructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ninstStructCode_t\nStructure/institution : Code\nContient une copie de ce champ :\ninstStructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ninstStructCountry_s\nStructure/institution : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstStructIdName_fs\nStructure/institution : Identifiant HAL de la structure + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\ninstStructId_i\nStructure/institution : Identifiant HAL de la structure\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\ninstStructIsChildOf_fs\nStructure/institution : Identifiant structure enfant + _ + Nom structure enfant + _JoinSep_ + Identifiant structure parente + _ + Nom structure parente\nfacetString\nTexte pour générer des facettes\nOui\nOui\ninstStructIsParentOf_fs\nStructure/institution : Identifiant structure parente  + _JoinSep_ +  1\nère\nlettre du Nom de structure enfant  + _AlphaSep_ +  Identifiant structure enfant + _FacetSep_ + Nom structure enfant\nfacetString\nTexte pour générer des facettes\nOui\nOui\ninstStructNameId_fs\nStructure/institution : Nom + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\ninstStructName_fs\nStructure/institution : 1\nère\nlettre du Nom + _AlphaSep_ + Nom de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\ninstStructName_s\nStructure/institution : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstStructName_sci\nStructure/institution : Nom\nContient une copie de ce champ :\ninstStructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\ninstStructName_t\nStructure/institution : Nom\nContient une copie de ce champ :\ninstStructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ninstStructType_s\nStructure/institution : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstStructValid_s\nStructure/institution : État\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ninstance_s\nInstance HAL\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ninvitedCommunication_s\nConférence invitée (0/1)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ninvitedCommunication_t\nConférence invitée (oui/non)\nContient une copie de ce champ :\ninvitedCommunication_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nirThesaurusAcronym_s\nhal_irThesaurusAcronym_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nirThesaurusDoi_s\nhal_irThesaurusDoi_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nirThesaurusId_s\nhal_irThesaurusId_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nirThesaurusName_s\nhal_irThesaurusName_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nirThesaurusName_t\nhal_irThesaurusName_t\nContient une copie de ce champ :\nirThesaurusName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nirThesaurus_t\nhal_irThesaurus_t\nPermet de chercher en même temps dans les champs :\nirThesaurusAcronym_s\nirThesaurusDoi_s\nirThesaurusId_s\nirThesaurusName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nirdId_id\nIdentifiant IRD\nContient une copie de ce champ :\nirdId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nirdId_s\nIdentifiant IRD\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nirsteaId_id\nIdentifiant IRSTEA\nContient une copie de ce champ :\nirsteaId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nirsteaId_s\nIdentifiant IRSTEA\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nisDoublon_bool\nhal_isDoublon_bool\nExemples...\nboolean\nBooléen (true ou false)\nOui\nOui\nisbn_id\nISBN\nContient une copie de ce champ :\nisbn_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nisbn_s\nISBN\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nissue_s\nNuméro de revue\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\njel_s\nClassification\nJEL\n(codes)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\njel_t\nClassification\nJEL\n(codes + valeurs textes)\nContient une copie de ce champ :\njel_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\njournalDate_s\nRevue : Date de début de publication\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalDoiRoot_s\nRevue : Racine DOI\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalEissn_s\nRevue : ISSN électronique\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalIdTitle_fs\nfacetString\nTexte pour générer des facettes\nOui\njournalId_i\nRevue : Identifiant interne\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\njournalIssn_s\nRevue : ISSN\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalPublisher_s\nRevue : Éditeur\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalPublisher_t\nRevue : Éditeur\nContient une copie de ce champ :\njournalPublisher_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\njournalSherpaColor_s\nRevue : Couleur dans SHERPA/RoMEO\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalSherpaCondition_s\nRevue : Détail des conditions dans SHERPA/RoMEO\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\njournalSherpaDate_s\nRevue : Date de mise à jour des infos SHERPA dans le référentiel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalSherpaPostPrint_s\nRevue : Autorisation des\npostprints\nselon SHERPA/RoMEO\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalSherpaPostRest_s\nRevue : Restriction\npostprint\nselon SHERPA/RoMEO\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalSherpaPrePrint_s\nRevue : Autorisation des\npreprints\nselon SHERPA/RoMEO\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalSherpaPreRest_s\nRevue : Restriction\npreprints\nselon SHERPA/RoMEO\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalTitleAbbr_s\nRevue : Titre abrégé\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalTitleAbbr_sci\nRevue : Titre abrégé\nContient une copie de ce champ :\njournalTitleAbbr_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\njournalTitleAbbr_t\nRevue : Titre abrégé\nContient une copie de ce champ :\njournalTitleAbbr_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\njournalTitleId_fs\nTitre de la revue + _FacetSep_ + Identifiant HAL de la revue\nfacetString\nTexte pour générer des facettes\nOui\njournalTitle_s\nRevue : Titre\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournalTitle_t\nRevue : Titre\nContient une copie de ce champ :\njournalTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\njournalUrl_s\nRevue : URL\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\njournalValid_s\nRevue : État dans le référentiel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\njournal_t\nRevues (multicritères)\nPermet de chercher en même temps dans les champs :\njournalEissn_s\njournalIssn_s\njournalPublisher_s\njournalTitleAbbr_s\njournalTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nkeyword_autocomplete\nChamp pour auto-complétion sur les mots-clés\nContient une copie de ce champ :\n*_keyword_s\ntext_autocomplete\nTexte pour une recherche de type auto-complétion\nOui\nOui\nkeyword_s\nMots-clés\nContient une copie de ce champ :\n*_keyword_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nkeyword_sci\nMots-clés\nContient une copie de ce champ :\n*_keyword_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nkeyword_t\nMots-clés\nContient une copie de ce champ :\n*_keyword_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlaas_directorEmail_s\nhal_laas_directorEmail_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlaas_renatech_s\nhal_laas_renatech_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nlaas_renatech_t\nhal_laas_renatech_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlabStructAcronym_s\nStructure/laboratoire : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlabStructAcronym_sci\nStructure/laboratoire : Acronyme\nContient une copie de ce champ :\nlabStructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nlabStructAcronym_t\nStructure/laboratoire : Acronyme\nContient une copie de ce champ :\nlabStructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlabStructAddress_s\nStructure/laboratoire : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nlabStructCode_s\nStructure/laboratoire : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlabStructCode_sci\nStructure/laboratoire : Code\nContient une copie de ce champ :\nlabStructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nlabStructCode_t\nhal_labStructCode_t\nContient une copie de ce champ :\nlabStructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlabStructCountry_s\nStructure/laboratoire : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlabStructIdName_fs\nIdentifiant HAL de la structure + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nlabStructId_i\nStructure/laboratoire : Identifiant HAL de la structure\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nlabStructIsChildOf_fs\nStructure/laboratoire : Identifiant structure enfant + _ + Nom structure enfant + _JoinSep_ + Identifiant structure parente + _ + Nom structure parente\nfacetString\nTexte pour générer des facettes\nOui\nOui\nlabStructIsParentOf_fs\nStructure/laboratoire : Identifiant structure parente  + _JoinSep_ +  1\nère\nlettre du Nom de structure enfant  + _AlphaSep_ +  Identifiant structure enfant + _FacetSep_ + Nom structure enfant\nfacetString\nTexte pour générer des facettes\nOui\nOui\nlabStructNameId_fs\nStructure/laboratoire : Nom + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nlabStructName_fs\nStructure/laboratoire : 1\nère\nlettre du Nom + _AlphaSep_ + Nom de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nlabStructName_s\nStructure/laboratoire : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlabStructName_sci\nStructure/laboratoire : Nom\nContient une copie de ce champ :\nlabStructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nlabStructName_t\nStructure/laboratoire : Nom\nContient une copie de ce champ :\nlabStructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlabStructType_s\nStructure/laboratoire : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlabStructValid_s\nStructure/laboratoire : État\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlabel_bibtex\nNon vide\nRéférence bibliographique du document (format BibTeX )\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlabel_coins\nNon vide\nRéférence bibliographique du document (format\nCOinS\n)\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlabel_endnote\nNon vide\nRéférence bibliographique du document (format endnote)\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlabel_s\nNon vide\nRéférence bibliographique du document\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlabel_xml\nNon vide\nVersion TEI des métadonnées du document\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlanguage_s\nLangue du document (code ISO 639-1 (alpha-2))\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlanguage_t\nLangue du document (texte)\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlectureName_s\nNom du cours\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nlectureType_s\nNiveau du cours\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nlectureType_t\nNiveau du cours\nContient une copie de ce champ :\nlectureType_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlength_i\nhal_length_i\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nlicence_s\nDroit d'auteur associé au document\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nlicence_t\nDroit d'auteur associé au document\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlinkExtId_s\nIdentifiant Externe : type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nlinkExtUrl_s\nIdentifiant Externe : URL\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nlocalReference_s\nRéférence interne\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nlocalReference_t\nRéférence interne\nContient une copie de ce champ :\nlocalReference_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nlocation\nCoordonnées géographiques\nExemples...\nlocation\nCoordonnées géographiques)\nOui\nOui\nlocation_0_coordinate\nCoordonnées géographiques (latitude)\ndouble\nNombre en virgule flottante (double-precision 64-bit IEEE 754 floating point)\nlocation_1_coordinate\nCoordonnées géographiques (longitude)\ndouble\nNombre en virgule flottante (double-precision 64-bit IEEE 754 floating point)\nmesh_s\nClassification\nMeSH\n(codes)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nmesh_t\nClassification\nMeSH\n(codes + valeurs textes)\nContient une copie de ce champ :\nmesh_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nmodifiedDateD_i\nDate de modification du dépôt : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nmodifiedDateM_i\nDate de modification du dépôt : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nmodifiedDateY_i\nDate de modification du dépôt : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nmodifiedDate_s\nDate de modification du dépôt\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nmodifiedDate_tdate\nDate de modification du dépôt (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nnntId_id\nNuméro National des Thèses\nContient une copie de ce champ :\nnntId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nnntId_s\nNuméro National des Thèses\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nnumber_id\nNuméro - référence\nContient une copie de ce champ :\nnumber_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nOui\nnumber_s\nNuméro - référence\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\noataoId_id\nhal_oataoId_id\nContient une copie de ce champ :\noataoId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\noataoId_s\nhal_oataoId_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\noldDocType_s\nhal_oldDocType_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nopenAccess_bool\nDisponible en libre accès sur HAL ou un autre serveur\nExemples...\nboolean\nBooléen (true ou false)\nOui\nOui\notherType_s\nAutre type de publication\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\noverlayService_s\nhal_overlayService_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nowners_i\nPropriétaires du dépôt\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\npactolsAltLabel_s\nhal_pactolsAltLabel_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\npactolsArk_s\nhal_pactolsArk_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\npactolsPrefLabel_s\nhal_pactolsPrefLabel_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\npage_s\nPagination\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\npeerReviewing_s\nComité de lecture - code (1 ou 0)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\npeerReviewing_t\nComité de lecture - texte (oui ou non)\nContient une copie de ce champ :\npeerReviewing_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\npopularLevel_s\nVulgarisation\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\npopularLevel_t\nVulgarisation\nContient une copie de ce champ :\npopularLevel_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nprimaryDomain_s\nDomaine primaire\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nproceedings_s\nActes de colloque\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nproceedings_t\nActes de colloque\nContient une copie de ce champ :\nproceedings_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nproducedDateD_i\nDate de production : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nproducedDateM_i\nDate de production : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nproducedDateY_i\nDate de production : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nproducedDate_s\nDate de production\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nproducedDate_tdate\nNon vide\nDate de production (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\npublicationDateD_i\nDate de publication : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\npublicationDateM_i\nDate de publication : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\npublicationDateY_i\nDate de publication : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\npublicationDate_s\nDate de publication\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\npublicationDate_tdate\nDate de publication (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\npublicationLocation_s\nLieu de publication\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\npublicationLocation_t\nLieu de publication\nContient une copie de ce champ :\npublicationLocation_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\npublisherLink_s\nLien Éditeur\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\npublisher_s\nÉditeur\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\npublisher_t\nÉditeur\nContient une copie de ce champ :\npublisher_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\npubmedId_id\nIdentifiant PubMed\nContient une copie de ce champ :\npubmedId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\npubmedId_s\nIdentifiant PubMed\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nrelatedData_s\nhal_relatedData_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrelatedPublication_s\nhal_relatedPublication_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrelatedSoftware_s\nhal_relatedSoftware_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nreleasedDateD_i\nDate de mise en ligne : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nreleasedDateM_i\nDate de mise en ligne : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nreleasedDateY_i\nDate de mise en ligne : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nreleasedDate_s\nDate de mise en ligne\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nreleasedDate_tdate\nDate de mise en ligne (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nreportType_s\nType de rapport\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nreportType_t\nType de rapport\nContient une copie de ce champ :\nreportType_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpInstStructAcronym_s\nStructure/regroupement d'institutions : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpInstStructAcronym_sci\nStructure/regroupement d'institutions : Acronyme\nContient une copie de ce champ :\nrgrpInstStructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrgrpInstStructAcronym_t\nStructure/regroupement d'institutions : Acronyme\nContient une copie de ce champ :\nrgrpInstStructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpInstStructAddress_s\nStructure/regroupement d'institutions : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nrgrpInstStructCode_s\nStructure/regroupement d'institutions : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpInstStructCode_sci\nStructure/regroupement d'institutions : Code\nContient une copie de ce champ :\nrgrpInstStructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrgrpInstStructCode_t\nStructure/regroupement d'institutions : Code\nContient une copie de ce champ :\nrgrpInstStructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpInstStructCountry_s\nStructure/regroupement d'institutions : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpInstStructIdName_fs\nStructure/regroupement d'institutions : Identifiant HAL de la structure/regroupement + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpInstStructId_i\nStructure/regroupement d'institutions : Identifiant HAL\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nrgrpInstStructIsChildOf_fs\nStructure/regroupement d'institutions : Identifiant structure/regroupement enfant + _ + Nom structure/regroupement enfant + _JoinSep_ + Identifiant structure/regroupement parente + _ + Nom structure/regroupement parente\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpInstStructIsParentOf_fs\nStructure/regroupement d'institutions :  Identifiant structure/regroupement parente  + _JoinSep_ +  1\nère\nlettre du Nom de structure/regroupement enfant  + _AlphaSep_ +  Identifiant structure/regroupement enfant + _FacetSep_ + Nom structure/regroupement enfant\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpInstStructNameId_fs\nStructure/regroupement d'institutions : Nom + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpInstStructName_fs\nStructure/regroupement d'institutions : Nom + _FacetSep_ + Identifiant HAL de la structure/regroupement\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpInstStructName_s\nStructure/regroupement d'institutions : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpInstStructName_sci\nStructure/regroupement d'institutions : Nom\nContient une copie de ce champ :\nrgrpInstStructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrgrpInstStructName_t\nStructure/regroupement d'institutions : Nom\nContient une copie de ce champ :\nrgrpInstStructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpInstStructType_s\nStructure/regroupement d'institutions : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpInstStructValid_s\nStructure/regroupement d'institutions : État\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpLabStructAcronym_s\nStructure/regroupement de laboratoires : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpLabStructAcronym_sci\nStructure/regroupement de laboratoires : Acronyme\nContient une copie de ce champ :\nrgrpLabStructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrgrpLabStructAcronym_t\nStructure/regroupement de laboratoires : Acronyme\nContient une copie de ce champ :\nrgrpLabStructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpLabStructAddress_s\nStructure/regroupement de laboratoires : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nrgrpLabStructCode_s\nStructure/regroupement de laboratoires : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpLabStructCode_sci\nStructure/regroupement de laboratoires : Code\nContient une copie de ce champ :\nrgrpLabStructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrgrpLabStructCode_t\nStructure/regroupement de laboratoires : Code\nContient une copie de ce champ :\nrgrpLabStructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpLabStructCountry_s\nStructure/regroupement de laboratoires : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpLabStructIdName_fs\nStructure/regroupement de laboratoires : Identifiant HAL de la structure/regroupement + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpLabStructId_i\nStructure/regroupement de laboratoires : Identifiant HAL\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nrgrpLabStructIsChildOf_fs\nStructure/regroupement de laboratoires : Identifiant structure/regroupement enfant + _ + Nom structure/regroupement enfant + _JoinSep_ + Identifiant structure/regroupement parente + _ + Nom structure/regroupement parente\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpLabStructIsParentOf_fs\nStructure/regroupement de laboratoires :  Identifiant structure/regroupement parente  + _JoinSep_ +  1\nère\nlettre du Nom de structure/regroupement enfant  + _AlphaSep_ +  Identifiant structure/regroupement enfant + _FacetSep_ + Nom structure/regroupement enfant\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpLabStructNameId_fs\nStructure/regroupement de laboratoires : Nom + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpLabStructName_fs\nStructure/regroupement de laboratoires : Nom + _FacetSep_ + Identifiant HAL de la structure/regroupement\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrgrpLabStructName_s\nStructure/regroupement de laboratoires : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpLabStructName_sci\nStructure/regroupement de laboratoires : Nom\nContient une copie de ce champ :\nrgrpLabStructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrgrpLabStructName_t\nStructure/regroupement de laboratoires : Nom\nContient une copie de ce champ :\nrgrpLabStructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrgrpLabStructType_s\nStructure/regroupement de laboratoires : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrgrpLabStructValid_s\nStructure/regroupement de laboratoires : État\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrteamStructAcronym_s\nStructure/équipe de recherche : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrteamStructAcronym_sci\nStructure/équipe de recherche : Acronyme\nContient une copie de ce champ :\nrteamStructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrteamStructAcronym_t\nStructure/équipe de recherche : Acronyme\nContient une copie de ce champ :\nrteamStructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrteamStructAddress_s\nStructure/équipe de recherche : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nrteamStructCode_s\nStructure/équipe de recherche : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrteamStructCode_sci\nStructure/équipe de recherche : Code\nContient une copie de ce champ :\nrteamStructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrteamStructCode_t\nhal_rteamStructCode_t\nContient une copie de ce champ :\nrteamStructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrteamStructCountry_s\nStructure/équipe de recherche : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrteamStructIdName_fs\nStructure/équipe de recherche : Identifiant HAL de la structure + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrteamStructId_i\nStructure/équipe de recherche : Identifiant HAL de la structure\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nrteamStructIsChildOf_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrteamStructIsParentOf_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrteamStructNameId_fs\nStructure/équipe de recherche : Nom + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrteamStructName_fs\nhal_rteamStructName_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nrteamStructName_s\nStructure/équipe de recherche : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrteamStructName_sci\nStructure/équipe de recherche : Nom\nContient une copie de ce champ :\nrteamStructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nrteamStructName_t\nStructure/équipe de recherche : Nom\nContient une copie de ce champ :\nrteamStructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nrteamStructType_s\nStructure/équipe de recherche : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nrteamStructValid_s\nStructure/équipe de recherche : État\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nscale_s\nÉchelle\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nscale_t\nÉchelle\nContient une copie de ce champ :\nscale_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsciencespoId_id\nIdentifiant Sciences Po\nContient une copie de ce champ :\nsciencespoId_s\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nsciencespoId_s\nIdentifiant Sciences Po\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nscientificEditor_s\nÉditeur scientifique\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nscientificEditor_t\nÉditeur scientifique\nContient une copie de ce champ :\nscientificEditor_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nseeAlso_s\nVoir aussi\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nselfArchiving_bool\nDépôt en auto-archivage\nExemples...\nboolean\nBooléen (true ou false)\nOui\nOui\nserie_s\nTitre du volume (Série)\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nserie_t\nTitre du volume (Série)\nContient une copie de ce champ :\nserie_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nseriesEditor_s\nÉditeur de la série\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nseriesEditor_t\nÉditeur de la série\nContient une copie de ce champ :\nseriesEditor_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsid_i\nPortail de dépôt : identifiant numérique interne\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nsoftCodeRepository_s\n(Logiciel) Entrepôt de code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsoftCodeRepository_t\n(Logiciel) Entrepôt de code\nContient une copie de ce champ :\nsoftCodeRepository_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsoftDevelopmentStatus_s\n(Logiciel) État du dévelopement\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsoftDevelopmentStatus_t\n(Logiciel) État du dévelopement\nContient une copie de ce champ :\nsoftDevelopmentStatus_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsoftPlatform_s\n(Logiciel) Plateforme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsoftPlatform_t\n(Logiciel) Plateforme\nContient une copie de ce champ :\nsoftPlatform_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsoftProgrammingLanguage_s\n(Logiciel) Langage de programmation\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsoftProgrammingLanguage_t\n(Logiciel) Langage de programmation\nContient une copie de ce champ :\nsoftProgrammingLanguage_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsoftRuntimePlatform_s\n(Logiciel) Plateforme d'execution\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsoftRuntimePlatform_t\n(Logiciel) Plateforme d'execution\nContient une copie de ce champ :\nsoftRuntimePlatform_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsoftVersion_s\n(Logiciel) Version\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsoftVersion_t\n(Logiciel) Version\nContient une copie de ce champ :\nsoftVersion_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsource_s\nSource\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nstatus_i\nStatut du document\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nstructAcronym_s\nStructure : Acronyme\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nstructAcronym_sci\nStructure : Acronyme\nContient une copie de ce champ :\nstructAcronym_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nstructAcronym_t\nStructure : Acronyme\nContient une copie de ce champ :\nstructAcronym_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nstructAddress_s\nStructure : Adresse\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nstructCode_s\nStructure : Code\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nstructCode_sci\nStructure : Code\nContient une copie de ce champ :\nstructCode_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nstructCode_t\nStructure : Code\nContient une copie de ce champ :\nstructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nstructCountry_s\nStructure : Pays\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nstructCountry_t\nStructure : Pays\nContient une copie de ce champ :\nstructCountry_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nstructHasAlphaAuthIdHalPersonid_fs\nhal_structHasAlphaAuthIdHalPersonid_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructHasAlphaAuthIdHal_fs\nhal_structHasAlphaAuthIdHal_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructHasAlphaAuthId_fs\n1\nère\nlettre Nom auteur + _AlphaSep_ + Identifiant de structure + _FacetSep_ + Nom structure + _JoinSep_ + Identifiant Auteur + _FacetSep_ + Nom auteur\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructHasAuthIdHalPersonid_s\nhal_structHasAuthIdHalPersonid_s\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructHasAuthIdHal_fs\nhal_structHasAuthIdHal_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructHasAuthId_fs\nIdentifiant de structure + _FacetSep_ + Nom structure + _JoinSep_ + Identifiant Auteur + _FacetSep_ + Nom auteur\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructIdName_fs\nStructure : Identifiant HAL de la structure + _FacetSep_ + Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructId_i\nStructure : Identifiant HAL de la structure\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nOui\nstructIsChildOf_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructIsParentOfType_fs\nhal_structIsParentOfType_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructIsParentOf_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructNameId_fs\nStructure : 1\nère\nlettre du Nom + _AlphaSep_ + Nom  + _FacetSep_ + Identifiant HAL de la structure\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructName_fs\nStructure : Nom\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructName_s\nStructure : Nom\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nstructName_sci\nStructure : Nom\nContient une copie de ce champ :\nstructName_s\nstringCaseInsensitive\nTexte pour recherche exacte mais insensible à la casse/accents\nOui\nOui\nstructName_t\nStructure : Nom\nContient une copie de ce champ :\nstructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nstructPrimaryHasAlphaAuthIdHalPersonid_fs\nhal_structPrimaryHasAlphaAuthIdHalPersonid_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructPrimaryHasAlphaAuthIdHal_fs\nhal_structPrimaryHasAlphaAuthIdHal_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructPrimaryHasAlphaAuthId_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructPrimaryHasAuthIdHal_fs\nhal_structPrimaryHasAuthIdHal_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructPrimaryHasAuthId_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\nstructType_s\nStructure : Type\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nstructValid_s\nStructure : État dans le référentiel\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nstructure_t\nStructure (multicritères)\nPermet de chercher en même temps dans les champs :\nstructAcronym_s\nstructCode_s\nstructId_i\nstructName_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsubTitle_s\nSous-titre\nContient une copie de ce champ :\n*_subTitle_s\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nsubTitle_t\nSous-titre\nContient une copie de ce champ :\n*_subTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nsubmitType_s\nType de dépôt\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nsubmittedDateD_i\nDate de dépôt : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nsubmittedDateM_i\nDate de dépôt : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nsubmittedDateY_i\nDate de dépôt : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nsubmittedDate_s\nDate de dépôt\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nsubmittedDate_tdate\nDate de dépôt (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\ntext\nChamp de recherche par défaut (multicritères)\nPermet de chercher en même temps dans les champs :\nanrProjectAcronym_s\nanrProjectReference_s\nanrProjectTitle_s\nauthFullName_s\nbookTitle_s\nconferenceTitle_s\ndocid\neuropeanProjectAcronym_s\neuropeanProjectTitle_s\nhalIdSameAs_s\nhceres_dom_local_s\nhceres_domsci_local_s\nhceres_domsform_local_s\nhceres_entityAcademy_s\nhceres_entityAliasName_s\nhceres_entityCity_s\nhceres_entityCodeAccredit_s\nhceres_entityCodeRnsr_s\nhceres_entityCodeUai_s\nhceres_entityCommonName_s\nhceres_entityCountry_t\nhceres_entityEtabType_s\nhceres_entityFormationType_s\nhceres_entityName_s\nhceres_entityRechercheType_s\nhceres_entityRegion_s\nhceres_entityType_s\nhceres_erc_local_s\nhceres_etabAcademy_s\nhceres_etabAliasName_s\nhceres_etabCity_s\nhceres_etabCodeAccredit_s\nhceres_etabCodeRnsr_s\nhceres_etabCodeUai_s\nhceres_etabCommonName_s\nhceres_etabCountry_t\nhceres_etabEtabType_s\nhceres_etabFormationType_s\nhceres_etabName_s\nhceres_etabRechercheType_s\nhceres_etabRegion_s\nhceres_etabType_s\nhceres_formeval_local_s\nhceres_formprop_local_s\nhceres_labo_local_s\nhceres_specialities_local_s\nhceres_team_local_s\ninraeThesaurusAltLabel_local_s\ninraeThesaurusPrefLabel_local_s\nisbn_s\njournalEissn_s\njournalIssn_s\njournalTitle_s\nnumber_s\npactolsAltLabel_s\npactolsArk_s\npactolsPrefLabel_s\nproducedDateY_i\ntitle_s\n*_abstract_s\n*_subTitle_s\n*_keyword_s\n*Id_s\n*IdExt_s\n*_id\n*tructName_s\n*tructAcronym_s\n*tructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ntext_fulltext\nChamp de recherche par défaut (multicritères) + texte intégral des PDF\nPermet de chercher en même temps dans les champs :\nanrProjectAcronym_s\nanrProjectReference_s\nanrProjectTitle_s\nauthFullName_s\nauthIdFormPerson_s\nbookTitle_s\nconferenceTitle_s\ndocid\neuropeanProjectAcronym_s\neuropeanProjectTitle_s\nfulltext_t\nhalIdSameAs_s\nisbn_s\njournalEissn_s\njournalIssn_s\njournalTitle_s\nnumber_s\nproducedDateY_i\ntitle_s\n*_abstract_s\n*_subTitle_s\n*_keyword_s\n*Id_s\n*IdExt_s\n*_id\n*tructName_s\n*tructAcronym_s\n*tructCode_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nthesisSchool_s\nÉcole doctorale\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\nthesisSchool_t\nÉcole doctorale\nContient une copie de ce champ :\nthesisSchool_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nthumbId_i\nIdentifiant de l'image miniature du document principal ou de l'annexe principale\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\ntitle_autocomplete\nChamp pour une recherche de type auto-complétion sur les titres\nPermet de chercher en même temps dans les champs :\nbookTitle_s\nconferenceTitle_s\njournalTitle_s\n*_title_s\n*_subTitle_s\ntext_autocomplete\nTexte pour une recherche de type auto-complétion\nOui\nOui\ntitle_s\nTitres\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\ntitle_sort\nChamp pour le tri par titre\nalphaOnlySort\nTri lexicographique\nOui\ntitle_st\nTitres (sans les mots vides)\nPermet de chercher en même temps dans les champs :\ntitle_s\ntitle_s\ntextStopWords\nTexte pour une recherche sans mots-vides\nOui\nOui\ntitle_t\nTitres\nPermet de chercher en même temps dans les champs :\ntitle_s\ntitle_s\n*_subTitle_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ntypeAnnex_s\nType d'annexe\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ntypeAnnex_t\nType d'annexe\nContient une copie de ce champ :\ntypeAnnex_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\ntype_s\nType\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\ntype_t\nType\nContient une copie de ce champ :\ntype_s\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nuri_s\nURI\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nurlFulltextEsr_s\nhal_urlFulltextEsr_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nversion_i\nVersion du document\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nvolume_s\nVolume\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nwritingDateD_i\nDate d'écriture : jour\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nwritingDateM_i\nDate d'écriture : mois\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nwritingDateY_i\nDate d'écriture : année\nint\nNombre entier (-2\n31\nà 2\n31\n-1)\nwritingDate_s\nDate d'écriture\nExemples...\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nwritingDate_tdate\nDate d'écriture (ISO 8601)\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nChamps dynamiques\nNom\nDescription\nExemple\nType\nIndexé\nStocké\nMulti-valué\n*_funding_call_reference_s\nGénère ces noms de champs :\nademe_funding_call_reference_s\ninca_funding_call_reference_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_funding_call_date_tdate\nGénère ces noms de champs :\nademe_funding_call_date_tdate\nanses_funding_call_date_tdate\ninca_funding_call_date_tdate\ntdate\nDate ISO 8601 (eg 2013-01-31T23:12:01Z)\nOui\n*_funding_call_acronym_s\nGénère ces noms de champs :\nademe_funding_call_acronym_s\nanses_funding_call_acronym_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*domainAllCodeLabel_fs\nGénère ces noms de champs :\nen_domainAllCodeLabel_fs\nes_domainAllCodeLabel_fs\neu_domainAllCodeLabel_fs\nfr_domainAllCodeLabel_fs\nfacetString\nTexte pour générer des facettes\nOui\nOui\n*_funding_call_title_s\nGénère ce nom de champ :\nademe_funding_call_title_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_funding_reference_s\nGénère ces noms de champs :\nademe_funding_reference_s\nanses_funding_reference_s\ninca_funding_reference_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_funding_call_date_y\nGénère ces noms de champs :\nademe_funding_call_date_y\nanses_funding_call_date_y\ninca_funding_call_date_y\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeSpeciality_s\nGénère ce nom de champ :\ndumas_degreeSpeciality_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeSpeciality_t\nGénère ce nom de champ :\ndumas_degreeSpeciality_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_degreeReference_s\nGénère ce nom de champ :\ndumas_degreeReference_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_lectureCategory_s\nGénère ce nom de champ :\nsfo_lectureCategory_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeReference_t\nGénère ce nom de champ :\ndumas_degreeReference_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_lectureCategory_t\nGénère ce nom de champ :\nsfo_lectureCategory_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_funding_acronym_s\nGénère ces noms de champs :\nademe_funding_acronym_s\nanses_funding_acronym_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_bookCollection_s\nGénère ce nom de champ :\nunivmlv_bookCollection_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_lectureContext_s\nGénère ce nom de champ :\nsfo_lectureContext_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_bookCollection_t\nGénère ce nom de champ :\nunivmlv_bookCollection_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_lectureContext_t\nGénère ce nom de champ :\nsfo_lectureContext_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_degreeSubject_s\nGénère ce nom de champ :\ndumas_degreeSubject_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_levelTraining_s\nGénère ce nom de champ :\ntematice_levelTraining_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeSubject_t\nGénère ce nom de champ :\ndumas_degreeSubject_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_levelTraining_t\nGénère ce nom de champ :\ntematice_levelTraining_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_funding_title_s\nGénère ces noms de champs :\nademe_funding_title_s\nanses_funding_title_s\ninca_funding_title_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeCareer_s\nGénère ce nom de champ :\ndumas_degreeCareer_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeOption_s\nGénère ce nom de champ :\ndumas_degreeOption_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_presConfType_s\nGénère ce nom de champ :\ninria_presConfType_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeCareer_t\nGénère ce nom de champ :\ndumas_degreeCareer_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_degreeOption_t\nGénère ce nom de champ :\ndumas_degreeOption_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_presConfType_t\nGénère ce nom de champ :\ninria_presConfType_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_degreeGrade_s\nGénère ce nom de champ :\ndumas_degreeGrade_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeGrade_t\nGénère ce nom de champ :\ndumas_degreeGrade_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_degreeType_s\nGénère ces noms de champs :\nafrique_degreeType_s\nafssa_degreeType_s\ndemocrite_degreeType_s\ndumas_degreeType_s\ninria_degreeType_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_discipline_s\nGénère ce nom de champ :\ntematice_discipline_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_thematique_s\nGénère ces noms de champs :\nafssa_thematique_s\nhcl_thematique_s\npastel_thematique_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_degreeType_t\nGénère ces noms de champs :\nafrique_degreeType_t\nafssa_degreeType_t\ndemocrite_degreeType_t\ndumas_degreeType_t\ninria_degreeType_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_discipline_t\nGénère ce nom de champ :\ntematice_discipline_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_thematique_t\nGénère ces noms de champs :\nafssa_thematique_t\nhcl_thematique_t\npastel_thematique_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_title_sort\nGénère ces noms de champs :\nEN_title_sort\naa_title_sort\naf_title_sort\nar_title_sort\nay_title_sort\nbe_title_sort\nbg_title_sort\nbm_title_sort\nbn_title_sort\nbo_title_sort\nbr_title_sort\nbs_title_sort\nca_title_sort\ncat_title_sort\nch_title_sort\nco_title_sort\ncs_title_sort\nda_title_sort\nde_title_sort\nel_title_sort\nen_title_sort\neng_title_sort\neo_title_sort\nes_title_sort\net_title_sort\neu_title_sort\nfa_title_sort\nfi_title_sort\nfr_title_sort\nfre_title_sort\ngl_title_sort\nhe_title_sort\nhi_title_sort\nhr_title_sort\nhu_title_sort\nhy_title_sort\nid_title_sort\nit_title_sort\nja_title_sort\nkk_title_sort\nko_title_sort\nla_title_sort\nlt_title_sort\nlv_title_sort\nmk_title_sort\nms_title_sort\nnl_title_sort\nno_title_sort\noc_title_sort\npl_title_sort\npny_title_sort\nps_title_sort\npt_title_sort\nro_title_sort\nru_title_sort\nrus_title_sort\nsa_title_sort\nse_title_sort\nsk_title_sort\nsl_title_sort\nso_title_sort\nsq_title_sort\nsr_title_sort\nsv_title_sort\nsw_title_sort\nta_title_sort\nth_title_sort\ntl_title_sort\ntr_title_sort\nuk_title_sort\nur_title_sort\nvi_title_sort\nwo_title_sort\nzh_title_sort\nalphaOnlySort\nTri lexicographique\nOui\n*_subTitle_s\nGénère ces noms de champs :\n_subTitle_s\naa_subTitle_s\naf_subTitle_s\nar_subTitle_s\nbg_subTitle_s\nbn_subTitle_s\nbo_subTitle_s\nbr_subTitle_s\nca_subTitle_s\ncs_subTitle_s\nda_subTitle_s\nde_subTitle_s\nel_subTitle_s\nen_subTitle_s\nes_subTitle_s\net_subTitle_s\neu_subTitle_s\nfa_subTitle_s\nfi_subTitle_s\nfr_subTitle_s\nhe_subTitle_s\nhi_subTitle_s\nhr_subTitle_s\nhu_subTitle_s\nhy_subTitle_s\nid_subTitle_s\nit_subTitle_s\nja_subTitle_s\nkab_subTitle_s\nko_subTitle_s\nla_subTitle_s\nlt_subTitle_s\nlv_subTitle_s\nmg_subTitle_s\nnl_subTitle_s\nno_subTitle_s\noc_subTitle_s\npl_subTitle_s\nps_subTitle_s\npt_subTitle_s\nro_subTitle_s\nru_subTitle_s\nrw_subTitle_s\nse_subTitle_s\nsk_subTitle_s\nsl_subTitle_s\nso_subTitle_s\nsq_subTitle_s\nsr_subTitle_s\nsv_subTitle_s\nsw_subTitle_s\nta_subTitle_s\nte_subTitle_s\ntl_subTitle_s\ntr_subTitle_s\nty_subTitle_s\nur_subTitle_s\nvi_subTitle_s\nwa_subTitle_s\nyi_subTitle_s\nzh_subTitle_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_subTitle_t\nGénère ces noms de champs :\n_subTitle_t\naa_subTitle_t\naf_subTitle_t\nar_subTitle_t\nbg_subTitle_t\nbn_subTitle_t\nbo_subTitle_t\nbr_subTitle_t\nca_subTitle_t\ncs_subTitle_t\nda_subTitle_t\nde_subTitle_t\nel_subTitle_t\nen_subTitle_t\nes_subTitle_t\net_subTitle_t\neu_subTitle_t\nfa_subTitle_t\nfi_subTitle_t\nfr_subTitle_t\nhe_subTitle_t\nhi_subTitle_t\nhr_subTitle_t\nhu_subTitle_t\nhy_subTitle_t\nid_subTitle_t\nit_subTitle_t\nja_subTitle_t\nkab_subTitle_t\nko_subTitle_t\nla_subTitle_t\nlt_subTitle_t\nlv_subTitle_t\nmg_subTitle_t\nnl_subTitle_t\nno_subTitle_t\noc_subTitle_t\npl_subTitle_t\nps_subTitle_t\npt_subTitle_t\nro_subTitle_t\nru_subTitle_t\nrw_subTitle_t\nse_subTitle_t\nsk_subTitle_t\nsl_subTitle_t\nso_subTitle_t\nsq_subTitle_t\nsr_subTitle_t\nsv_subTitle_t\nsw_subTitle_t\nta_subTitle_t\nte_subTitle_t\ntl_subTitle_t\ntr_subTitle_t\nty_subTitle_t\nur_subTitle_t\nvi_subTitle_t\nwa_subTitle_t\nyi_subTitle_t\nzh_subTitle_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_abstract_s\nGénère ces noms de champs :\n1_abstract_s\n2_abstract_s\n3_abstract_s\n4_abstract_s\nEN_abstract_s\n_abstract_s\naa_abstract_s\nab_abstract_s\naf_abstract_s\nam_abstract_s\nan_abstract_s\nar_abstract_s\nbe_abstract_s\nbg_abstract_s\nbm_abstract_s\nbn_abstract_s\nbo_abstract_s\nbr_abstract_s\nbs_abstract_s\nca_abstract_s\nco_abstract_s\ncomment_abstract_s\ncs_abstract_s\nda_abstract_s\nde_abstract_s\ndocid_abstract_s\nel_abstract_s\nen_abstract_s\neng_abstract_s\neo_abstract_s\nes_abstract_s\net_abstract_s\neu_abstract_s\nfa_abstract_s\nfi_abstract_s\nfr_abstract_s\ngcf_abstract_s\ngl_abstract_s\nhe_abstract_s\nhi_abstract_s\nhr_abstract_s\nht_abstract_s\nhu_abstract_s\nhy_abstract_s\nid_abstract_s\nit_abstract_s\nja_abstract_s\nka_abstract_s\nkab_abstract_s\nkk_abstract_s\nkm_abstract_s\nko_abstract_s\nla_abstract_s\nlt_abstract_s\nlv_abstract_s\nmg_abstract_s\nmk_abstract_s\nmotcle_abstract_s\nmr_abstract_s\nms_abstract_s\nnl_abstract_s\nno_abstract_s\noc_abstract_s\npl_abstract_s\nps_abstract_s\npt_abstract_s\nro_abstract_s\nru_abstract_s\nsa_abstract_s\nse_abstract_s\nsh_abstract_s\nshi_abstract_s\nsk_abstract_s\nsl_abstract_s\nso_abstract_s\nsq_abstract_s\nsr_abstract_s\nsv_abstract_s\nsw_abstract_s\nta_abstract_s\nte_abstract_s\ntet_abstract_s\nth_abstract_s\ntitle_abstract_s\ntl_abstract_s\ntr_abstract_s\ntypdocid_abstract_s\nuk_abstract_s\nvi_abstract_s\nwo_abstract_s\nyi_abstract_s\nzh-cn_abstract_s\nzh-tw_abstract_s\nzh_abstract_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_abstract_t\nGénère ces noms de champs :\n1_abstract_t\n2_abstract_t\n3_abstract_t\n4_abstract_t\nEN_abstract_t\n_abstract_t\naa_abstract_t\nab_abstract_t\naf_abstract_t\nam_abstract_t\nan_abstract_t\nar_abstract_t\nbe_abstract_t\nbg_abstract_t\nbm_abstract_t\nbn_abstract_t\nbo_abstract_t\nbr_abstract_t\nbs_abstract_t\nca_abstract_t\nco_abstract_t\ncomment_abstract_t\ncs_abstract_t\nda_abstract_t\nde_abstract_t\ndocid_abstract_t\nel_abstract_t\nen_abstract_t\neng_abstract_t\neo_abstract_t\nes_abstract_t\net_abstract_t\neu_abstract_t\nfa_abstract_t\nfi_abstract_t\nfr_abstract_t\ngcf_abstract_t\ngl_abstract_t\nhe_abstract_t\nhi_abstract_t\nhr_abstract_t\nht_abstract_t\nhu_abstract_t\nhy_abstract_t\nid_abstract_t\nit_abstract_t\nja_abstract_t\nka_abstract_t\nkab_abstract_t\nkk_abstract_t\nkm_abstract_t\nko_abstract_t\nla_abstract_t\nlt_abstract_t\nlv_abstract_t\nmg_abstract_t\nmk_abstract_t\nmotcle_abstract_t\nmr_abstract_t\nms_abstract_t\nnl_abstract_t\nno_abstract_t\noc_abstract_t\npl_abstract_t\nps_abstract_t\npt_abstract_t\nro_abstract_t\nru_abstract_t\nsa_abstract_t\nse_abstract_t\nsh_abstract_t\nshi_abstract_t\nsk_abstract_t\nsl_abstract_t\nso_abstract_t\nsq_abstract_t\nsr_abstract_t\nsv_abstract_t\nsw_abstract_t\nta_abstract_t\nte_abstract_t\ntet_abstract_t\nth_abstract_t\ntitle_abstract_t\ntl_abstract_t\ntr_abstract_t\ntypdocid_abstract_t\nuk_abstract_t\nvi_abstract_t\nwo_abstract_t\nyi_abstract_t\nzh-cn_abstract_t\nzh-tw_abstract_t\nzh_abstract_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_library_s\nGénère ce nom de champ :\npastel_library_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_library_t\nGénère ce nom de champ :\npastel_library_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_keyword_s\nGénère ces noms de champs :\n_keyword_s\naf_keyword_s\nam_keyword_s\nar_keyword_s\nara_keyword_s\narb_keyword_s\nbe_keyword_s\nbg_keyword_s\nbm_keyword_s\nbmq_keyword_s\nbn_keyword_s\nbo_keyword_s\nbr_keyword_s\nbul_keyword_s\nca_keyword_s\ncmn_keyword_s\nco_keyword_s\ncs_keyword_s\nda_keyword_s\nde_keyword_s\ndeu_keyword_s\nel_keyword_s\nen_keyword_s\nenc_keyword_s\neng_keyword_s\nes_keyword_s\net_keyword_s\neu_keyword_s\nfa_keyword_s\nfi_keyword_s\nfr_keyword_s\nfra_keyword_s\nfre_keyword_s\ngcf_keyword_s\ngl_keyword_s\nhe_keyword_s\nhi_keyword_s\nhr_keyword_s\nht_keyword_s\nhu_keyword_s\nhun_keyword_s\nhy_keyword_s\nid_keyword_s\nit_keyword_s\nita_keyword_s\nja_keyword_s\nka_keyword_s\nkab_keyword_s\nkk_keyword_s\nkm_keyword_s\nkn_keyword_s\nko_keyword_s\nla_keyword_s\nlt_keyword_s\nlv_keyword_s\nmk_keyword_s\nms_keyword_s\nne_keyword_s\nnl_keyword_s\nno_keyword_s\noc_keyword_s\npl_keyword_s\npor_keyword_s\npt_keyword_s\nro_keyword_s\nron_keyword_s\nru_keyword_s\nrus_keyword_s\nsa_keyword_s\nsk_keyword_s\nsl_keyword_s\nso_keyword_s\nspa_keyword_s\nsq_keyword_s\nsr_keyword_s\nsv_keyword_s\nsw_keyword_s\nta_keyword_s\nth_keyword_s\ntl_keyword_s\ntr_keyword_s\ntur_keyword_s\nuk_keyword_s\nur_keyword_s\nvi_keyword_s\nyi_keyword_s\nyo_keyword_s\nzh_keyword_s\nzho_keyword_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_keyword_t\nGénère ces noms de champs :\n_keyword_t\naf_keyword_t\nam_keyword_t\nar_keyword_t\nara_keyword_t\narb_keyword_t\nbe_keyword_t\nbg_keyword_t\nbm_keyword_t\nbmq_keyword_t\nbn_keyword_t\nbo_keyword_t\nbr_keyword_t\nbul_keyword_t\nca_keyword_t\ncmn_keyword_t\nco_keyword_t\ncs_keyword_t\nda_keyword_t\nde_keyword_t\ndeu_keyword_t\nel_keyword_t\nen_keyword_t\nenc_keyword_t\neng_keyword_t\nes_keyword_t\net_keyword_t\neu_keyword_t\nfa_keyword_t\nfi_keyword_t\nfr_keyword_t\nfra_keyword_t\nfre_keyword_t\ngcf_keyword_t\ngl_keyword_t\nhe_keyword_t\nhi_keyword_t\nhr_keyword_t\nht_keyword_t\nhu_keyword_t\nhun_keyword_t\nhy_keyword_t\nid_keyword_t\nit_keyword_t\nita_keyword_t\nja_keyword_t\nka_keyword_t\nkab_keyword_t\nkk_keyword_t\nkm_keyword_t\nkn_keyword_t\nko_keyword_t\nla_keyword_t\nlt_keyword_t\nlv_keyword_t\nmk_keyword_t\nms_keyword_t\nne_keyword_t\nnl_keyword_t\nno_keyword_t\noc_keyword_t\npl_keyword_t\npor_keyword_t\npt_keyword_t\nro_keyword_t\nron_keyword_t\nru_keyword_t\nrus_keyword_t\nsa_keyword_t\nsk_keyword_t\nsl_keyword_t\nso_keyword_t\nspa_keyword_t\nsq_keyword_t\nsr_keyword_t\nsv_keyword_t\nsw_keyword_t\nta_keyword_t\nth_keyword_t\ntl_keyword_t\ntr_keyword_t\ntur_keyword_t\nuk_keyword_t\nur_keyword_t\nvi_keyword_t\nyi_keyword_t\nyo_keyword_t\nzh_keyword_t\nzho_keyword_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*IdExtUrl_s\nGénère ces noms de champs :\ndeptStructIdrefIdExtUrl_s\ndeptStructIsniIdExtUrl_s\ndeptStructRnsrIdExtUrl_s\ndeptStructRorIdExtUrl_s\ndeptStructWikidataIdExtUrl_s\ninstStructIdrefIdExtUrl_s\ninstStructIdunivlorraineIdExtUrl_s\ninstStructIsniIdExtUrl_s\ninstStructRnsrIdExtUrl_s\ninstStructRorIdExtUrl_s\ninstStructWikidataIdExtUrl_s\nlabStructIdrefIdExtUrl_s\nlabStructIdunivlorraineIdExtUrl_s\nlabStructIsniIdExtUrl_s\nlabStructRnsrIdExtUrl_s\nlabStructRorIdExtUrl_s\nlabStructWikidataIdExtUrl_s\nrgrpInstStructIdrefIdExtUrl_s\nrgrpInstStructIsniIdExtUrl_s\nrgrpInstStructRnsrIdExtUrl_s\nrgrpInstStructRorIdExtUrl_s\nrgrpInstStructWikidataIdExtUrl_s\nrgrpLabStructIdrefIdExtUrl_s\nrgrpLabStructIdunivlorraineIdExtUrl_s\nrgrpLabStructIsniIdExtUrl_s\nrgrpLabStructRnsrIdExtUrl_s\nrgrpLabStructRorIdExtUrl_s\nrgrpLabStructWikidataIdExtUrl_s\nrteamStructIdrefIdExtUrl_s\nrteamStructIdunivlorraineIdExtUrl_s\nrteamStructIsniIdExtUrl_s\nrteamStructRnsrIdExtUrl_s\nrteamStructRorIdExtUrl_s\nrteamStructWikidataIdExtUrl_s\nstructIdrefIdExtUrl_s\nstructIdunivlorraineIdExtUrl_s\nstructIsniIdExtUrl_s\nstructRnsrIdExtUrl_s\nstructRorIdExtUrl_s\nstructWikidataIdExtUrl_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_domain_s\nGénère ces noms de champs :\nlevel0_domain_s\nlevel1_domain_s\nlevel2_domain_s\nlevel3_domain_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_title_s\nGénère ces noms de champs :\nEN_title_s\naa_title_s\nab_title_s\naf_title_s\nar_title_s\nay_title_s\nbe_title_s\nbg_title_s\nbm_title_s\nbn_title_s\nbo_title_s\nbr_title_s\nbs_title_s\nca_title_s\ncat_title_s\nch_title_s\nco_title_s\ncs_title_s\nda_title_s\nde_title_s\ndz_title_s\nel_title_s\nen_title_s\neng_title_s\neo_title_s\nes_title_s\net_title_s\neu_title_s\nfa_title_s\nff_title_s\nfi_title_s\nfr_title_s\nfre_title_s\ngcf_title_s\ngl_title_s\nhe_title_s\nhi_title_s\nhr_title_s\nht_title_s\nhu_title_s\nhy_title_s\nid_title_s\nig_title_s\nit_title_s\nja_title_s\nka_title_s\nkk_title_s\nkn_title_s\nko_title_s\nkv_title_s\nla_title_s\nln_title_s\nlt_title_s\nlv_title_s\nmk_title_s\nmr_title_s\nms_title_s\nmy_title_s\nnb_title_s\nnl_title_s\nno_title_s\noc_title_s\nom_title_s\npa_title_s\npl_title_s\npny_title_s\nps_title_s\npt_title_s\nqu_title_s\nro_title_s\nru_title_s\nrus_title_s\nsa_title_s\nsah_title_s\nse_title_s\nsk_title_s\nsl_title_s\nso_title_s\nsq_title_s\nsr_title_s\nsv_title_s\nsw_title_s\nta_title_s\nte_title_s\ntet_title_s\nth_title_s\ntl_title_s\ntr_title_s\nuk_title_s\nur_title_s\nuz_title_s\nvi_title_s\nwo_title_s\nyi_title_s\nzh_title_s\nzu_title_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_title_t\nGénère ces noms de champs :\nEN_title_t\naa_title_t\nab_title_t\naf_title_t\nar_title_t\nay_title_t\nbe_title_t\nbg_title_t\nbm_title_t\nbn_title_t\nbo_title_t\nbr_title_t\nbs_title_t\nca_title_t\ncat_title_t\nch_title_t\nco_title_t\ncs_title_t\nda_title_t\nde_title_t\ndz_title_t\nel_title_t\nen_title_t\neng_title_t\neo_title_t\nes_title_t\net_title_t\neu_title_t\nfa_title_t\nff_title_t\nfi_title_t\nfr_title_t\nfre_title_t\ngcf_title_t\ngl_title_t\nhe_title_t\nhi_title_t\nhr_title_t\nht_title_t\nhu_title_t\nhy_title_t\nid_title_t\nig_title_t\nit_title_t\nja_title_t\nka_title_t\nkk_title_t\nkn_title_t\nko_title_t\nkv_title_t\nla_title_t\nln_title_t\nlt_title_t\nlv_title_t\nmk_title_t\nmr_title_t\nms_title_t\nmy_title_t\nnb_title_t\nnl_title_t\nno_title_t\noc_title_t\nom_title_t\npa_title_t\npl_title_t\npny_title_t\nps_title_t\npt_title_t\nqu_title_t\nro_title_t\nru_title_t\nrus_title_t\nsa_title_t\nsah_title_t\nse_title_t\nsk_title_t\nsl_title_t\nso_title_t\nsq_title_t\nsr_title_t\nsv_title_t\nsw_title_t\nta_title_t\nte_title_t\ntet_title_t\nth_title_t\ntl_title_t\ntr_title_t\nuk_title_t\nur_title_t\nuz_title_t\nvi_title_t\nwo_title_t\nyi_title_t\nzh_title_t\nzu_title_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_state_s\nGénère ce nom de champ :\nenpc_state_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_state_t\nGénère ce nom de champ :\nenpc_state_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*IdExt_id\nGénère ces noms de champs :\nauthArxivIdExt_id\nauthEmailIdExt_id\nauthGoogle ScholarIdExt_id\nauthIDHALIdExt_id\nauthIDPInraIdExt_id\nauthISNIIdExt_id\nauthIdRefIdExt_id\nauthORCIDIdExt_id\nauthResearcherIdIdExt_id\nauthVIAFIdExt_id\ndeptStructIdrefIdExt_id\ndeptStructIsniIdExt_id\ndeptStructRnsrIdExt_id\ndeptStructRorIdExt_id\ndeptStructWikidataIdExt_id\ninstStructIdrefIdExt_id\ninstStructIdunivlorraineIdExt_id\ninstStructIsniIdExt_id\ninstStructRnsrIdExt_id\ninstStructRorIdExt_id\ninstStructWikidataIdExt_id\nlabStructIdrefIdExt_id\nlabStructIdunivlorraineIdExt_id\nlabStructIsniIdExt_id\nlabStructRnsrIdExt_id\nlabStructRorIdExt_id\nlabStructWikidataIdExt_id\nrgrpInstStructIdrefIdExt_id\nrgrpInstStructIsniIdExt_id\nrgrpInstStructRnsrIdExt_id\nrgrpInstStructRorIdExt_id\nrgrpInstStructWikidataIdExt_id\nrgrpLabStructIdrefIdExt_id\nrgrpLabStructIdunivlorraineIdExt_id\nrgrpLabStructIsniIdExt_id\nrgrpLabStructRnsrIdExt_id\nrgrpLabStructRorIdExt_id\nrgrpLabStructWikidataIdExt_id\nrteamStructIdrefIdExt_id\nrteamStructIdunivlorraineIdExt_id\nrteamStructIsniIdExt_id\nrteamStructRnsrIdExt_id\nrteamStructRorIdExt_id\nrteamStructWikidataIdExt_id\nstructIdrefIdExt_id\nstructIdunivlorraineIdExt_id\nstructIsniIdExt_id\nstructRnsrIdExt_id\nstructRorIdExt_id\nstructWikidataIdExt_id\nidentifier\nTexte pour une recherche sur des identifiants, ignore les séparateurs comme\n- _ /\nOui\nOui\n*_local_s\nGénère ces noms de champs :\ncampusaar_productor_local_s\ncampusaar_refAnalyse_local_s\nephe_degreeSubject_local_s\nephe_degreeType_local_s\nephe_referent_local_s\nephe_tuteur_local_s\nephe_version_local_s\ninra_deposit_local_s\ninra_developmentType_local_s\ninra_diffuseur_local_s\ninra_emission_local_s\ninra_etatDocument_local_s\ninra_grant_local_s\ninra_hostLaboratory_local_s\ninra_indexation_local_s\ninra_infra_local_s\ninra_inraComment_local_s\ninra_issn_local_s\ninra_lieu_local_s\ninra_nbPages_local_s\ninra_noArticle_local_s\ninra_noSpecial_local_s\ninra_otherType_Art_local_s\ninra_otherType_Comm_local_s\ninra_otherType_Douv_local_s\ninra_otherType_Other_local_s\ninra_otherType_Ouv_local_s\ninra_otherType_Undef_local_s\ninra_publicVise_local_s\ninra_reportType_local_s\ninra_speciality_local_s\ninra_support_local_s\ninra_titreSpecial_local_s\ninra_trainingSupervisor_local_s\ninra_validity_local_s\nminesales_classe1_local_s\nminesales_classe2_local_s\nminesales_idInterne_local_s\nminesales_theme_local_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_local_t\nGénère ces noms de champs :\ncampusaar_productor_local_t\ncampusaar_refAnalyse_local_t\nephe_degreeSubject_local_t\nephe_degreeType_local_t\nephe_referent_local_t\nephe_tuteur_local_t\nephe_version_local_t\ninra_deposit_local_t\ninra_developmentType_local_t\ninra_diffuseur_local_t\ninra_emission_local_t\ninra_etatDocument_local_t\ninra_grant_local_t\ninra_hostLaboratory_local_t\ninra_indexation_local_t\ninra_infra_local_t\ninra_inraComment_local_t\ninra_issn_local_t\ninra_lieu_local_t\ninra_nbPages_local_t\ninra_noArticle_local_t\ninra_noSpecial_local_t\ninra_otherType_Art_local_t\ninra_otherType_Comm_local_t\ninra_otherType_Douv_local_t\ninra_otherType_Other_local_t\ninra_otherType_Ouv_local_t\ninra_otherType_Undef_local_t\ninra_publicVise_local_t\ninra_reportType_local_t\ninra_speciality_local_t\ninra_support_local_t\ninra_titreSpecial_local_t\ninra_trainingSupervisor_local_t\ninra_validity_local_t\ninraeThesaurus_local_t\nminesales_classe1_local_t\nminesales_classe2_local_t\nminesales_idInterne_local_t\nminesales_theme_local_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_team_s\nGénère ces noms de champs :\nbioemco_team_s\nhcl_team_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_type_s\nGénère ce nom de champ :\nlirmm_type_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_team_t\nGénère ces noms de champs :\nbioemco_team_t\nhcl_team_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_type_t\nGénère ce nom de champ :\nlirmm_type_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*IdExt_s\nGénère ces noms de champs :\nauth0IdExt_s\nauthArxivIdExt_s\nauthEmailIdExt_s\nauthGoogle ScholarIdExt_s\nauthIDHALIdExt_s\nauthIDPInraIdExt_s\nauthINRAE_EncryptedIdExt_s\nauthISNIIdExt_s\nauthIdRefIdExt_s\nauthORCIDIdExt_s\nauthResearcherIdIdExt_s\nauthVIAFIdExt_s\ndeptStructIdrefIdExt_s\ndeptStructIsniIdExt_s\ndeptStructRnsrIdExt_s\ndeptStructRorIdExt_s\ndeptStructWikidataIdExt_s\ninstStructIdrefIdExt_s\ninstStructIdunivlorraineIdExt_s\ninstStructIsniIdExt_s\ninstStructRnsrIdExt_s\ninstStructRorIdExt_s\ninstStructWikidataIdExt_s\nlabStructIdrefIdExt_s\nlabStructIdunivlorraineIdExt_s\nlabStructIsniIdExt_s\nlabStructRnsrIdExt_s\nlabStructRorIdExt_s\nlabStructWikidataIdExt_s\nrgrpInstStructIdrefIdExt_s\nrgrpInstStructIsniIdExt_s\nrgrpInstStructRnsrIdExt_s\nrgrpInstStructRorIdExt_s\nrgrpInstStructWikidataIdExt_s\nrgrpLabStructIdrefIdExt_s\nrgrpLabStructIdunivlorraineIdExt_s\nrgrpLabStructIsniIdExt_s\nrgrpLabStructRnsrIdExt_s\nrgrpLabStructRorIdExt_s\nrgrpLabStructWikidataIdExt_s\nrteamStructIdrefIdExt_s\nrteamStructIdunivlorraineIdExt_s\nrteamStructIsniIdExt_s\nrteamStructRnsrIdExt_s\nrteamStructRorIdExt_s\nrteamStructWikidataIdExt_s\nstructIdrefIdExt_s\nstructIdunivlorraineIdExt_s\nstructIsniIdExt_s\nstructRnsrIdExt_s\nstructRorIdExt_s\nstructWikidataIdExt_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_wos_s\nGénère ce nom de champ :\nenpc_wos_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_wos_t\nGénère ce nom de champ :\nenpc_wos_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\n*_s\nGénère ces noms de champs :\nanrProjectAcronymProgram_s\nbibcodeId_s\nbiorxivId_s\ncampusaar_classaar_s\ncampusaar_context_s\ncampusaar_genre_s\ncernId_s\nchemrxivId_s\nciradId_s\nensam_localisation_s\nhdlId_s\ninerisId_s\ninraeThesaurusAltLabel_s\ninraeThesaurusCode_s\ninraeThesaurusPrefLabel_s\ninspireId_s\nmeditagriId_s\nmedrxivId_s\nokinaId_s\npastel_speciality_s\npiiId_s\nppnId_s\nprodinraId_s\npubmedcentralId_s\nrelated_s\nresearchData_s\nswhidId_s\ntematice_studyField_s\nwosId_s\nstring\nTexte pour affichage, facettes ou recherche exacte\nOui\nOui\nOui\n*_t\nGénère ces noms de champs :\nacm2012_t\nacm_t\ncampusaar_classaar_t\nensam_localisation_t\notherType_t\npastel_speciality_t\ntematice_studyField_t\ntext\nTexte pour recherche, insensible à la casse et aux accents\nOui\nOui\nContact\nSupport\nRessources\nDocumentation\nFAQ\nAPI\nOAI-PMH\nAuréHAL\nHal Monitor\nInformation\nDonnées personnelles\nMentions légales\nAccessibilité\nConformité RGAA\nQuestions juridiques\nJe publie, quels sont mes droits ?\nSherpa Romeo\nPortails\nListe des portails\nHAL SHS\nHAL Thèses\nmediHAL\nCCSD\nCCSD\nepisciences.org\nsciencesconf.org",
+  "links": [
+    {
+      "label": "",
+      "href": "https://hal.archives-ouvertes.fr"
+    },
+    {
+      "label": "Documentation",
+      "href": "/docs"
+    },
+    {
+      "label": "Accès  API HAL",
+      "href": "http://api.archives-ouvertes.fr/search/?indent=true"
+    },
+    {
+      "label": "Point d'entrée",
+      "href": "/docs/search/?#endpoints"
+    },
+    {
+      "label": "Types de champs",
+      "href": "/docs/search/?schema=field-types#field-types"
+    },
+    {
+      "label": "Champs",
+      "href": "/docs/search/?schema=fields#fields"
+    },
+    {
+      "label": "Champs dynamiques",
+      "href": "/docs/search/?schema=dynfields#dynfields"
+    },
+    {
+      "label": "Requêtes",
+      "href": "/docs/search/?#q"
+    },
+    {
+      "label": "Opérateurs",
+      "href": "/docs/search/?#bool"
+    },
+    {
+      "label": "Formats de réponse",
+      "href": "/docs/search/?#wt"
+    },
+    {
+      "label": "Champs à retourner",
+      "href": "/docs/search/?#fl"
+    },
+    {
+      "label": "Filtres",
+      "href": "/docs/search/?#fq"
+    },
+    {
+      "label": "Nombre de résultats",
+      "href": "/docs/search/?#rows"
+    },
+    {
+      "label": "Tri des résultats",
+      "href": "/docs/search/?#sort"
+    },
+    {
+      "label": "Facettes",
+      "href": "/docs/search/?#facet"
+    },
+    {
+      "label": "Grouper des résultats",
+      "href": "/docs/search/?#group"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=abstract_s"
+    },
+    {
+      "label": "*_abstract_s",
+      "href": "#go_*_abstract_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=acm2012_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=acm_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectAcronym_s"
+    },
+    {
+      "label": "anrProjectAcronym_s",
+      "href": "#go_anrProjectAcronym_s"
+    },
+    {
+      "label": "anrProjectAcronym_s",
+      "href": "#go_anrProjectAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectCallAcronym_s"
+    },
+    {
+      "label": "anrProjectCallAcronym_s",
+      "href": "#go_anrProjectCallAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectCallTitle_s"
+    },
+    {
+      "label": "anrProjectCallTitle_s",
+      "href": "#go_anrProjectCallTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectReference_s"
+    },
+    {
+      "label": "anrProjectReference_s",
+      "href": "#go_anrProjectReference_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectTitle_s"
+    },
+    {
+      "label": "anrProjectTitle_s",
+      "href": "#go_anrProjectTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=anrProjectYearDate_s"
+    },
+    {
+      "label": "anrProjectAcronym_s",
+      "href": "#go_anrProjectAcronym_s"
+    },
+    {
+      "label": "anrProjectCallTitle_s",
+      "href": "#go_anrProjectCallTitle_s"
+    },
+    {
+      "label": "anrProjectReference_s",
+      "href": "#go_anrProjectReference_s"
+    },
+    {
+      "label": "anrProjectTitle_s",
+      "href": "#go_anrProjectTitle_s"
+    },
+    {
+      "label": "anrProjectYearDate_s",
+      "href": "#go_anrProjectYearDate_s"
+    },
+    {
+      "label": "arxivId_s",
+      "href": "#go_arxivId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=arxivId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=audience_s"
+    },
+    {
+      "label": "audience_s",
+      "href": "#go_audience_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authEmailDomain_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authEmail_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authFirstName_s"
+    },
+    {
+      "label": "authFirstName_s",
+      "href": "#go_authFirstName_s"
+    },
+    {
+      "label": "authFirstName_s",
+      "href": "#go_authFirstName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authFullName_s"
+    },
+    {
+      "label": "authFullName_s",
+      "href": "#go_authFullName_s"
+    },
+    {
+      "label": "authFullName_s",
+      "href": "#go_authFullName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authIdFormPerson_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authIdHal_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authLastNameFirstName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authLastName_s"
+    },
+    {
+      "label": "authLastName_s",
+      "href": "#go_authLastName_s"
+    },
+    {
+      "label": "authLastName_s",
+      "href": "#go_authLastName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authMiddleName_s"
+    },
+    {
+      "label": "authMiddleName_s",
+      "href": "#go_authMiddleName_s"
+    },
+    {
+      "label": "authMiddleName_s",
+      "href": "#go_authMiddleName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authOrganism_s"
+    },
+    {
+      "label": "authOrganism_s",
+      "href": "#go_authOrganism_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authQuality_s"
+    },
+    {
+      "label": "authOrganismId_i",
+      "href": "#go_authOrganismId_i"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authUrl_s"
+    },
+    {
+      "label": "authFullName_s",
+      "href": "#go_authFullName_s"
+    },
+    {
+      "label": "authFullName_s",
+      "href": "#go_authFullName_s"
+    },
+    {
+      "label": "authMiddleName_s",
+      "href": "#go_authMiddleName_s"
+    },
+    {
+      "label": "authOrganism_s",
+      "href": "#go_authOrganism_s"
+    },
+    {
+      "label": "authQuality_s",
+      "href": "#go_authQuality_s"
+    },
+    {
+      "label": "*IdExt_s",
+      "href": "#go_*IdExt_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=authorityInstitution_s"
+    },
+    {
+      "label": "authorityInstitution_s",
+      "href": "#go_authorityInstitution_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=baseMap_s"
+    },
+    {
+      "label": "baseMap_s",
+      "href": "#go_baseMap_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=bookTitle_s"
+    },
+    {
+      "label": "bookTitle_s",
+      "href": "#go_bookTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=city_s"
+    },
+    {
+      "label": "city_s",
+      "href": "#go_city_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=classification_s"
+    },
+    {
+      "label": "classification_s",
+      "href": "#go_classification_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=collCategory_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=collCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=collName_s"
+    },
+    {
+      "label": "collName_s",
+      "href": "#go_collName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=collaboration_s"
+    },
+    {
+      "label": "collaboration_s",
+      "href": "#go_collaboration_s"
+    },
+    {
+      "label": "collaboration_s",
+      "href": "#go_collaboration_s"
+    },
+    {
+      "label": "collCategory_s",
+      "href": "#go_collCategory_s"
+    },
+    {
+      "label": "collCode_s",
+      "href": "#go_collCode_s"
+    },
+    {
+      "label": "collName_s",
+      "href": "#go_collName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=comment_s"
+    },
+    {
+      "label": "comment_s",
+      "href": "#go_comment_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=committee_s"
+    },
+    {
+      "label": "committee_s",
+      "href": "#go_committee_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=conferenceEndDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=conferenceOrganizer_s"
+    },
+    {
+      "label": "conferenceOrganizer_s",
+      "href": "#go_conferenceOrganizer_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=conferenceStartDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=conferenceTitle_s"
+    },
+    {
+      "label": "conferenceTitle_s",
+      "href": "#go_conferenceTitle_s"
+    },
+    {
+      "label": "conferenceTitle_s",
+      "href": "#go_conferenceTitle_s"
+    },
+    {
+      "label": "conferenceEndDate_s",
+      "href": "#go_conferenceEndDate_s"
+    },
+    {
+      "label": "conferenceOrganizer_s",
+      "href": "#go_conferenceOrganizer_s"
+    },
+    {
+      "label": "conferenceStartDate_s",
+      "href": "#go_conferenceStartDate_s"
+    },
+    {
+      "label": "conferenceTitle_s",
+      "href": "#go_conferenceTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=contributorFullName_s"
+    },
+    {
+      "label": "contributorFullName_s",
+      "href": "#go_contributorFullName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=coordinates_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=country_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=credit_s"
+    },
+    {
+      "label": "credit_s",
+      "href": "#go_credit_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=defenseDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=degreeType_s"
+    },
+    {
+      "label": "degreeType_s",
+      "href": "#go_degreeType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=deptStructAcronym_s"
+    },
+    {
+      "label": "deptStructAcronym_s",
+      "href": "#go_deptStructAcronym_s"
+    },
+    {
+      "label": "deptStructAcronym_s",
+      "href": "#go_deptStructAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=deptStructCode_s"
+    },
+    {
+      "label": "deptStructCode_s",
+      "href": "#go_deptStructCode_s"
+    },
+    {
+      "label": "deptStructCode_s",
+      "href": "#go_deptStructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=deptStructCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=deptStructName_s"
+    },
+    {
+      "label": "deptStructName_s",
+      "href": "#go_deptStructName_s"
+    },
+    {
+      "label": "deptStructName_s",
+      "href": "#go_deptStructName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=deptStructType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=deptStructValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=director_s"
+    },
+    {
+      "label": "director_s",
+      "href": "#go_director_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=docSubType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=docType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=docid"
+    },
+    {
+      "label": "doiId_s",
+      "href": "#go_doiId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=domainAllCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=domain_s"
+    },
+    {
+      "label": "domain_s",
+      "href": "#go_domain_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=ePublicationDate_s"
+    },
+    {
+      "label": "ensamId_s",
+      "href": "#go_ensamId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=ensamId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectAcronym_s"
+    },
+    {
+      "label": "europeanProjectAcronym_s",
+      "href": "#go_europeanProjectAcronym_s"
+    },
+    {
+      "label": "europeanProjectAcronym_s",
+      "href": "#go_europeanProjectAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectCallId_s"
+    },
+    {
+      "label": "europeanProjectCallId_s",
+      "href": "#go_europeanProjectCallId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectEndDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectFinancing_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectReference_s"
+    },
+    {
+      "label": "europeanProjectReference_s",
+      "href": "#go_europeanProjectReference_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectStartDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectTitle_s"
+    },
+    {
+      "label": "europeanProjectTitle_s",
+      "href": "#go_europeanProjectTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=europeanProjectValid_s"
+    },
+    {
+      "label": "europeanProjectAcronym_s",
+      "href": "#go_europeanProjectAcronym_s"
+    },
+    {
+      "label": "europeanProjectCallId_s",
+      "href": "#go_europeanProjectCallId_s"
+    },
+    {
+      "label": "europeanProjectEndDate_s",
+      "href": "#go_europeanProjectEndDate_s"
+    },
+    {
+      "label": "europeanProjectReference_s",
+      "href": "#go_europeanProjectReference_s"
+    },
+    {
+      "label": "europeanProjectStartDate_s",
+      "href": "#go_europeanProjectStartDate_s"
+    },
+    {
+      "label": "europeanProjectTitle_s",
+      "href": "#go_europeanProjectTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=fileAnnexeLicenses_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=fileLicenses_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=fileType_s"
+    },
+    {
+      "label": "*_funding_acronym_s",
+      "href": "#go_*_funding_acronym_s"
+    },
+    {
+      "label": "*_funding_call_acronym_s",
+      "href": "#go_*_funding_call_acronym_s"
+    },
+    {
+      "label": "*_funding_call_reference_s",
+      "href": "#go_*_funding_call_reference_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=funding_funders_fs"
+    },
+    {
+      "label": "*_funding_reference_s",
+      "href": "#go_*_funding_reference_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=funding_s"
+    },
+    {
+      "label": "funding_s",
+      "href": "#go_funding_s"
+    },
+    {
+      "label": "*_funding_title_s",
+      "href": "#go_*_funding_title_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=halIdSameAs_s"
+    },
+    {
+      "label": "halId_s",
+      "href": "#go_halId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=halId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=hec_ranking_s"
+    },
+    {
+      "label": "hec_ranking_s",
+      "href": "#go_hec_ranking_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=historicalPeriod_s"
+    },
+    {
+      "label": "historicalPeriod_s",
+      "href": "#go_historicalPeriod_s"
+    },
+    {
+      "label": "number_s",
+      "href": "#go_number_s"
+    },
+    {
+      "label": "*Id_s",
+      "href": "#go_*Id_s"
+    },
+    {
+      "label": "*_id",
+      "href": "#go_*_id"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=imageType_s"
+    },
+    {
+      "label": "imageType_s",
+      "href": "#go_imageType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=inPress_bool"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=inputType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=inraeThesaurusAltLabel_local_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=inraeThesaurusCode_local_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=inraeThesaurusPrefLabel_local_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instStructAcronym_s"
+    },
+    {
+      "label": "instStructAcronym_s",
+      "href": "#go_instStructAcronym_s"
+    },
+    {
+      "label": "instStructAcronym_s",
+      "href": "#go_instStructAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instStructCode_s"
+    },
+    {
+      "label": "instStructCode_s",
+      "href": "#go_instStructCode_s"
+    },
+    {
+      "label": "instStructCode_s",
+      "href": "#go_instStructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instStructCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instStructName_s"
+    },
+    {
+      "label": "instStructName_s",
+      "href": "#go_instStructName_s"
+    },
+    {
+      "label": "instStructName_s",
+      "href": "#go_instStructName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instStructType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instStructValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=instance_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=invitedCommunication_s"
+    },
+    {
+      "label": "invitedCommunication_s",
+      "href": "#go_invitedCommunication_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=irThesaurusAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=irThesaurusDoi_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=irThesaurusId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=irThesaurusName_s"
+    },
+    {
+      "label": "irThesaurusName_s",
+      "href": "#go_irThesaurusName_s"
+    },
+    {
+      "label": "irThesaurusAcronym_s",
+      "href": "#go_irThesaurusAcronym_s"
+    },
+    {
+      "label": "irThesaurusDoi_s",
+      "href": "#go_irThesaurusDoi_s"
+    },
+    {
+      "label": "irThesaurusId_s",
+      "href": "#go_irThesaurusId_s"
+    },
+    {
+      "label": "irThesaurusName_s",
+      "href": "#go_irThesaurusName_s"
+    },
+    {
+      "label": "irdId_s",
+      "href": "#go_irdId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=irdId_s"
+    },
+    {
+      "label": "irsteaId_s",
+      "href": "#go_irsteaId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=irsteaId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=isDoublon_bool"
+    },
+    {
+      "label": "isbn_s",
+      "href": "#go_isbn_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=isbn_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=issue_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=jel_s"
+    },
+    {
+      "label": "jel_s",
+      "href": "#go_jel_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalDoiRoot_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalEissn_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalIssn_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalPublisher_s"
+    },
+    {
+      "label": "journalPublisher_s",
+      "href": "#go_journalPublisher_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalSherpaColor_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalSherpaDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalSherpaPostPrint_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalSherpaPostRest_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalSherpaPrePrint_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalSherpaPreRest_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalTitleAbbr_s"
+    },
+    {
+      "label": "journalTitleAbbr_s",
+      "href": "#go_journalTitleAbbr_s"
+    },
+    {
+      "label": "journalTitleAbbr_s",
+      "href": "#go_journalTitleAbbr_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalTitle_s"
+    },
+    {
+      "label": "journalTitle_s",
+      "href": "#go_journalTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=journalValid_s"
+    },
+    {
+      "label": "journalEissn_s",
+      "href": "#go_journalEissn_s"
+    },
+    {
+      "label": "journalIssn_s",
+      "href": "#go_journalIssn_s"
+    },
+    {
+      "label": "journalPublisher_s",
+      "href": "#go_journalPublisher_s"
+    },
+    {
+      "label": "journalTitleAbbr_s",
+      "href": "#go_journalTitleAbbr_s"
+    },
+    {
+      "label": "journalTitle_s",
+      "href": "#go_journalTitle_s"
+    },
+    {
+      "label": "*_keyword_s",
+      "href": "#go_*_keyword_s"
+    },
+    {
+      "label": "*_keyword_s",
+      "href": "#go_*_keyword_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=keyword_s"
+    },
+    {
+      "label": "*_keyword_s",
+      "href": "#go_*_keyword_s"
+    },
+    {
+      "label": "*_keyword_s",
+      "href": "#go_*_keyword_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=labStructAcronym_s"
+    },
+    {
+      "label": "labStructAcronym_s",
+      "href": "#go_labStructAcronym_s"
+    },
+    {
+      "label": "labStructAcronym_s",
+      "href": "#go_labStructAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=labStructCode_s"
+    },
+    {
+      "label": "labStructCode_s",
+      "href": "#go_labStructCode_s"
+    },
+    {
+      "label": "labStructCode_s",
+      "href": "#go_labStructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=labStructCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=labStructName_s"
+    },
+    {
+      "label": "labStructName_s",
+      "href": "#go_labStructName_s"
+    },
+    {
+      "label": "labStructName_s",
+      "href": "#go_labStructName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=labStructType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=labStructValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=language_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=lectureName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=lectureType_s"
+    },
+    {
+      "label": "lectureType_s",
+      "href": "#go_lectureType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=licence_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=linkExtId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=localReference_s"
+    },
+    {
+      "label": "localReference_s",
+      "href": "#go_localReference_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=location"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=mesh_s"
+    },
+    {
+      "label": "mesh_s",
+      "href": "#go_mesh_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=modifiedDate_s"
+    },
+    {
+      "label": "nntId_s",
+      "href": "#go_nntId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=nntId_s"
+    },
+    {
+      "label": "number_s",
+      "href": "#go_number_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=number_s"
+    },
+    {
+      "label": "oataoId_s",
+      "href": "#go_oataoId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=oataoId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=oldDocType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=openAccess_bool"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=otherType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=overlayService_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=pactolsAltLabel_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=pactolsArk_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=pactolsPrefLabel_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=page_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=peerReviewing_s"
+    },
+    {
+      "label": "peerReviewing_s",
+      "href": "#go_peerReviewing_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=popularLevel_s"
+    },
+    {
+      "label": "popularLevel_s",
+      "href": "#go_popularLevel_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=primaryDomain_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=proceedings_s"
+    },
+    {
+      "label": "proceedings_s",
+      "href": "#go_proceedings_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=producedDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=publicationDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=publicationLocation_s"
+    },
+    {
+      "label": "publicationLocation_s",
+      "href": "#go_publicationLocation_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=publisher_s"
+    },
+    {
+      "label": "publisher_s",
+      "href": "#go_publisher_s"
+    },
+    {
+      "label": "pubmedId_s",
+      "href": "#go_pubmedId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=pubmedId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=relatedData_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=relatedPublication_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=relatedSoftware_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=releasedDate_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=reportType_s"
+    },
+    {
+      "label": "reportType_s",
+      "href": "#go_reportType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpInstStructAcronym_s"
+    },
+    {
+      "label": "rgrpInstStructAcronym_s",
+      "href": "#go_rgrpInstStructAcronym_s"
+    },
+    {
+      "label": "rgrpInstStructAcronym_s",
+      "href": "#go_rgrpInstStructAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpInstStructCode_s"
+    },
+    {
+      "label": "rgrpInstStructCode_s",
+      "href": "#go_rgrpInstStructCode_s"
+    },
+    {
+      "label": "rgrpInstStructCode_s",
+      "href": "#go_rgrpInstStructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpInstStructCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpInstStructName_s"
+    },
+    {
+      "label": "rgrpInstStructName_s",
+      "href": "#go_rgrpInstStructName_s"
+    },
+    {
+      "label": "rgrpInstStructName_s",
+      "href": "#go_rgrpInstStructName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpInstStructType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpInstStructValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpLabStructAcronym_s"
+    },
+    {
+      "label": "rgrpLabStructAcronym_s",
+      "href": "#go_rgrpLabStructAcronym_s"
+    },
+    {
+      "label": "rgrpLabStructAcronym_s",
+      "href": "#go_rgrpLabStructAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpLabStructCode_s"
+    },
+    {
+      "label": "rgrpLabStructCode_s",
+      "href": "#go_rgrpLabStructCode_s"
+    },
+    {
+      "label": "rgrpLabStructCode_s",
+      "href": "#go_rgrpLabStructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpLabStructCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpLabStructName_s"
+    },
+    {
+      "label": "rgrpLabStructName_s",
+      "href": "#go_rgrpLabStructName_s"
+    },
+    {
+      "label": "rgrpLabStructName_s",
+      "href": "#go_rgrpLabStructName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpLabStructType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rgrpLabStructValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rteamStructAcronym_s"
+    },
+    {
+      "label": "rteamStructAcronym_s",
+      "href": "#go_rteamStructAcronym_s"
+    },
+    {
+      "label": "rteamStructAcronym_s",
+      "href": "#go_rteamStructAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rteamStructCode_s"
+    },
+    {
+      "label": "rteamStructCode_s",
+      "href": "#go_rteamStructCode_s"
+    },
+    {
+      "label": "rteamStructCode_s",
+      "href": "#go_rteamStructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rteamStructCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rteamStructName_s"
+    },
+    {
+      "label": "rteamStructName_s",
+      "href": "#go_rteamStructName_s"
+    },
+    {
+      "label": "rteamStructName_s",
+      "href": "#go_rteamStructName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rteamStructType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=rteamStructValid_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=scale_s"
+    },
+    {
+      "label": "scale_s",
+      "href": "#go_scale_s"
+    },
+    {
+      "label": "sciencespoId_s",
+      "href": "#go_sciencespoId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=sciencespoId_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=scientificEditor_s"
+    },
+    {
+      "label": "scientificEditor_s",
+      "href": "#go_scientificEditor_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=selfArchiving_bool"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=serie_s"
+    },
+    {
+      "label": "serie_s",
+      "href": "#go_serie_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=seriesEditor_s"
+    },
+    {
+      "label": "seriesEditor_s",
+      "href": "#go_seriesEditor_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=softCodeRepository_s"
+    },
+    {
+      "label": "softCodeRepository_s",
+      "href": "#go_softCodeRepository_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=softDevelopmentStatus_s"
+    },
+    {
+      "label": "softDevelopmentStatus_s",
+      "href": "#go_softDevelopmentStatus_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=softPlatform_s"
+    },
+    {
+      "label": "softPlatform_s",
+      "href": "#go_softPlatform_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=softProgrammingLanguage_s"
+    },
+    {
+      "label": "softProgrammingLanguage_s",
+      "href": "#go_softProgrammingLanguage_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=softRuntimePlatform_s"
+    },
+    {
+      "label": "softRuntimePlatform_s",
+      "href": "#go_softRuntimePlatform_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=softVersion_s"
+    },
+    {
+      "label": "softVersion_s",
+      "href": "#go_softVersion_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=source_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=structAcronym_s"
+    },
+    {
+      "label": "structAcronym_s",
+      "href": "#go_structAcronym_s"
+    },
+    {
+      "label": "structAcronym_s",
+      "href": "#go_structAcronym_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=structCode_s"
+    },
+    {
+      "label": "structCode_s",
+      "href": "#go_structCode_s"
+    },
+    {
+      "label": "structCode_s",
+      "href": "#go_structCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=structCountry_s"
+    },
+    {
+      "label": "structCountry_s",
+      "href": "#go_structCountry_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=structName_s"
+    },
+    {
+      "label": "structName_s",
+      "href": "#go_structName_s"
+    },
+    {
+      "label": "structName_s",
+      "href": "#go_structName_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=structType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=structValid_s"
+    },
+    {
+      "label": "structAcronym_s",
+      "href": "#go_structAcronym_s"
+    },
+    {
+      "label": "structCode_s",
+      "href": "#go_structCode_s"
+    },
+    {
+      "label": "structId_i",
+      "href": "#go_structId_i"
+    },
+    {
+      "label": "structName_s",
+      "href": "#go_structName_s"
+    },
+    {
+      "label": "*_subTitle_s",
+      "href": "#go_*_subTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=subTitle_s"
+    },
+    {
+      "label": "*_subTitle_s",
+      "href": "#go_*_subTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=submitType_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=submittedDate_s"
+    },
+    {
+      "label": "anrProjectAcronym_s",
+      "href": "#go_anrProjectAcronym_s"
+    },
+    {
+      "label": "anrProjectReference_s",
+      "href": "#go_anrProjectReference_s"
+    },
+    {
+      "label": "anrProjectTitle_s",
+      "href": "#go_anrProjectTitle_s"
+    },
+    {
+      "label": "authFullName_s",
+      "href": "#go_authFullName_s"
+    },
+    {
+      "label": "bookTitle_s",
+      "href": "#go_bookTitle_s"
+    },
+    {
+      "label": "conferenceTitle_s",
+      "href": "#go_conferenceTitle_s"
+    },
+    {
+      "label": "docid",
+      "href": "#go_docid"
+    },
+    {
+      "label": "europeanProjectAcronym_s",
+      "href": "#go_europeanProjectAcronym_s"
+    },
+    {
+      "label": "europeanProjectTitle_s",
+      "href": "#go_europeanProjectTitle_s"
+    },
+    {
+      "label": "halIdSameAs_s",
+      "href": "#go_halIdSameAs_s"
+    },
+    {
+      "label": "hceres_dom_local_s",
+      "href": "#go_hceres_dom_local_s"
+    },
+    {
+      "label": "hceres_domsci_local_s",
+      "href": "#go_hceres_domsci_local_s"
+    },
+    {
+      "label": "hceres_domsform_local_s",
+      "href": "#go_hceres_domsform_local_s"
+    },
+    {
+      "label": "hceres_entityAcademy_s",
+      "href": "#go_hceres_entityAcademy_s"
+    },
+    {
+      "label": "hceres_entityAliasName_s",
+      "href": "#go_hceres_entityAliasName_s"
+    },
+    {
+      "label": "hceres_entityCity_s",
+      "href": "#go_hceres_entityCity_s"
+    },
+    {
+      "label": "hceres_entityCodeAccredit_s",
+      "href": "#go_hceres_entityCodeAccredit_s"
+    },
+    {
+      "label": "hceres_entityCodeRnsr_s",
+      "href": "#go_hceres_entityCodeRnsr_s"
+    },
+    {
+      "label": "hceres_entityCodeUai_s",
+      "href": "#go_hceres_entityCodeUai_s"
+    },
+    {
+      "label": "hceres_entityCommonName_s",
+      "href": "#go_hceres_entityCommonName_s"
+    },
+    {
+      "label": "hceres_entityCountry_t",
+      "href": "#go_hceres_entityCountry_t"
+    },
+    {
+      "label": "hceres_entityEtabType_s",
+      "href": "#go_hceres_entityEtabType_s"
+    },
+    {
+      "label": "hceres_entityFormationType_s",
+      "href": "#go_hceres_entityFormationType_s"
+    },
+    {
+      "label": "hceres_entityName_s",
+      "href": "#go_hceres_entityName_s"
+    },
+    {
+      "label": "hceres_entityRechercheType_s",
+      "href": "#go_hceres_entityRechercheType_s"
+    },
+    {
+      "label": "hceres_entityRegion_s",
+      "href": "#go_hceres_entityRegion_s"
+    },
+    {
+      "label": "hceres_entityType_s",
+      "href": "#go_hceres_entityType_s"
+    },
+    {
+      "label": "hceres_erc_local_s",
+      "href": "#go_hceres_erc_local_s"
+    },
+    {
+      "label": "hceres_etabAcademy_s",
+      "href": "#go_hceres_etabAcademy_s"
+    },
+    {
+      "label": "hceres_etabAliasName_s",
+      "href": "#go_hceres_etabAliasName_s"
+    },
+    {
+      "label": "hceres_etabCity_s",
+      "href": "#go_hceres_etabCity_s"
+    },
+    {
+      "label": "hceres_etabCodeAccredit_s",
+      "href": "#go_hceres_etabCodeAccredit_s"
+    },
+    {
+      "label": "hceres_etabCodeRnsr_s",
+      "href": "#go_hceres_etabCodeRnsr_s"
+    },
+    {
+      "label": "hceres_etabCodeUai_s",
+      "href": "#go_hceres_etabCodeUai_s"
+    },
+    {
+      "label": "hceres_etabCommonName_s",
+      "href": "#go_hceres_etabCommonName_s"
+    },
+    {
+      "label": "hceres_etabCountry_t",
+      "href": "#go_hceres_etabCountry_t"
+    },
+    {
+      "label": "hceres_etabEtabType_s",
+      "href": "#go_hceres_etabEtabType_s"
+    },
+    {
+      "label": "hceres_etabFormationType_s",
+      "href": "#go_hceres_etabFormationType_s"
+    },
+    {
+      "label": "hceres_etabName_s",
+      "href": "#go_hceres_etabName_s"
+    },
+    {
+      "label": "hceres_etabRechercheType_s",
+      "href": "#go_hceres_etabRechercheType_s"
+    },
+    {
+      "label": "hceres_etabRegion_s",
+      "href": "#go_hceres_etabRegion_s"
+    },
+    {
+      "label": "hceres_etabType_s",
+      "href": "#go_hceres_etabType_s"
+    },
+    {
+      "label": "hceres_formeval_local_s",
+      "href": "#go_hceres_formeval_local_s"
+    },
+    {
+      "label": "hceres_formprop_local_s",
+      "href": "#go_hceres_formprop_local_s"
+    },
+    {
+      "label": "hceres_labo_local_s",
+      "href": "#go_hceres_labo_local_s"
+    },
+    {
+      "label": "hceres_specialities_local_s",
+      "href": "#go_hceres_specialities_local_s"
+    },
+    {
+      "label": "hceres_team_local_s",
+      "href": "#go_hceres_team_local_s"
+    },
+    {
+      "label": "inraeThesaurusAltLabel_local_s",
+      "href": "#go_inraeThesaurusAltLabel_local_s"
+    },
+    {
+      "label": "inraeThesaurusPrefLabel_local_s",
+      "href": "#go_inraeThesaurusPrefLabel_local_s"
+    },
+    {
+      "label": "isbn_s",
+      "href": "#go_isbn_s"
+    },
+    {
+      "label": "journalEissn_s",
+      "href": "#go_journalEissn_s"
+    },
+    {
+      "label": "journalIssn_s",
+      "href": "#go_journalIssn_s"
+    },
+    {
+      "label": "journalTitle_s",
+      "href": "#go_journalTitle_s"
+    },
+    {
+      "label": "number_s",
+      "href": "#go_number_s"
+    },
+    {
+      "label": "pactolsAltLabel_s",
+      "href": "#go_pactolsAltLabel_s"
+    },
+    {
+      "label": "pactolsArk_s",
+      "href": "#go_pactolsArk_s"
+    },
+    {
+      "label": "pactolsPrefLabel_s",
+      "href": "#go_pactolsPrefLabel_s"
+    },
+    {
+      "label": "producedDateY_i",
+      "href": "#go_producedDateY_i"
+    },
+    {
+      "label": "title_s",
+      "href": "#go_title_s"
+    },
+    {
+      "label": "*_abstract_s",
+      "href": "#go_*_abstract_s"
+    },
+    {
+      "label": "*_subTitle_s",
+      "href": "#go_*_subTitle_s"
+    },
+    {
+      "label": "*_keyword_s",
+      "href": "#go_*_keyword_s"
+    },
+    {
+      "label": "*Id_s",
+      "href": "#go_*Id_s"
+    },
+    {
+      "label": "*IdExt_s",
+      "href": "#go_*IdExt_s"
+    },
+    {
+      "label": "*_id",
+      "href": "#go_*_id"
+    },
+    {
+      "label": "*tructName_s",
+      "href": "#go_*tructName_s"
+    },
+    {
+      "label": "*tructAcronym_s",
+      "href": "#go_*tructAcronym_s"
+    },
+    {
+      "label": "*tructCode_s",
+      "href": "#go_*tructCode_s"
+    },
+    {
+      "label": "anrProjectAcronym_s",
+      "href": "#go_anrProjectAcronym_s"
+    },
+    {
+      "label": "anrProjectReference_s",
+      "href": "#go_anrProjectReference_s"
+    },
+    {
+      "label": "anrProjectTitle_s",
+      "href": "#go_anrProjectTitle_s"
+    },
+    {
+      "label": "authFullName_s",
+      "href": "#go_authFullName_s"
+    },
+    {
+      "label": "authIdFormPerson_s",
+      "href": "#go_authIdFormPerson_s"
+    },
+    {
+      "label": "bookTitle_s",
+      "href": "#go_bookTitle_s"
+    },
+    {
+      "label": "conferenceTitle_s",
+      "href": "#go_conferenceTitle_s"
+    },
+    {
+      "label": "docid",
+      "href": "#go_docid"
+    },
+    {
+      "label": "europeanProjectAcronym_s",
+      "href": "#go_europeanProjectAcronym_s"
+    },
+    {
+      "label": "europeanProjectTitle_s",
+      "href": "#go_europeanProjectTitle_s"
+    },
+    {
+      "label": "fulltext_t",
+      "href": "#go_fulltext_t"
+    },
+    {
+      "label": "halIdSameAs_s",
+      "href": "#go_halIdSameAs_s"
+    },
+    {
+      "label": "isbn_s",
+      "href": "#go_isbn_s"
+    },
+    {
+      "label": "journalEissn_s",
+      "href": "#go_journalEissn_s"
+    },
+    {
+      "label": "journalIssn_s",
+      "href": "#go_journalIssn_s"
+    },
+    {
+      "label": "journalTitle_s",
+      "href": "#go_journalTitle_s"
+    },
+    {
+      "label": "number_s",
+      "href": "#go_number_s"
+    },
+    {
+      "label": "producedDateY_i",
+      "href": "#go_producedDateY_i"
+    },
+    {
+      "label": "title_s",
+      "href": "#go_title_s"
+    },
+    {
+      "label": "*_abstract_s",
+      "href": "#go_*_abstract_s"
+    },
+    {
+      "label": "*_subTitle_s",
+      "href": "#go_*_subTitle_s"
+    },
+    {
+      "label": "*_keyword_s",
+      "href": "#go_*_keyword_s"
+    },
+    {
+      "label": "*Id_s",
+      "href": "#go_*Id_s"
+    },
+    {
+      "label": "*IdExt_s",
+      "href": "#go_*IdExt_s"
+    },
+    {
+      "label": "*_id",
+      "href": "#go_*_id"
+    },
+    {
+      "label": "*tructName_s",
+      "href": "#go_*tructName_s"
+    },
+    {
+      "label": "*tructAcronym_s",
+      "href": "#go_*tructAcronym_s"
+    },
+    {
+      "label": "*tructCode_s",
+      "href": "#go_*tructCode_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=thesisSchool_s"
+    },
+    {
+      "label": "thesisSchool_s",
+      "href": "#go_thesisSchool_s"
+    },
+    {
+      "label": "bookTitle_s",
+      "href": "#go_bookTitle_s"
+    },
+    {
+      "label": "conferenceTitle_s",
+      "href": "#go_conferenceTitle_s"
+    },
+    {
+      "label": "journalTitle_s",
+      "href": "#go_journalTitle_s"
+    },
+    {
+      "label": "*_title_s",
+      "href": "#go_*_title_s"
+    },
+    {
+      "label": "*_subTitle_s",
+      "href": "#go_*_subTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=title_s"
+    },
+    {
+      "label": "title_s",
+      "href": "#go_title_s"
+    },
+    {
+      "label": "title_s",
+      "href": "#go_title_s"
+    },
+    {
+      "label": "title_s",
+      "href": "#go_title_s"
+    },
+    {
+      "label": "title_s",
+      "href": "#go_title_s"
+    },
+    {
+      "label": "*_subTitle_s",
+      "href": "#go_*_subTitle_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=typeAnnex_s"
+    },
+    {
+      "label": "typeAnnex_s",
+      "href": "#go_typeAnnex_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=type_s"
+    },
+    {
+      "label": "type_s",
+      "href": "#go_type_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=volume_s"
+    },
+    {
+      "label": "Exemples...",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=xml&indent=true&facet=true&facet.field=writingDate_s"
+    },
+    {
+      "label": "Support",
+      "href": "//doc.archives-ouvertes.fr/support"
+    },
+    {
+      "label": "Documentation",
+      "href": "//doc.archives-ouvertes.fr/"
+    },
+    {
+      "label": "FAQ",
+      "href": "//doc.archives-ouvertes.fr/faq"
+    },
+    {
+      "label": "API",
+      "href": "https://api.archives-ouvertes.fr/docs"
+    },
+    {
+      "label": "OAI-PMH",
+      "href": "https://api.archives-ouvertes.fr/docs/oai"
+    },
+    {
+      "label": "AuréHAL",
+      "href": "https://aurehal.archives-ouvertes.fr"
+    },
+    {
+      "label": "Hal Monitor",
+      "href": "https://monitor.hal.science/"
+    },
+    {
+      "label": "Données personnelles",
+      "href": "https://about.hal.science/privacy-policy"
+    },
+    {
+      "label": "Mentions légales",
+      "href": "https://about.hal.science/legal-notice/"
+    },
+    {
+      "label": "Accessibilité",
+      "href": "https://about.hal.science/web-accessibility/"
+    },
+    {
+      "label": "Conformité RGAA",
+      "href": "https://about.hal.science/RGAA-compliance/"
+    },
+    {
+      "label": "Je publie, quels sont mes droits ?",
+      "href": "https://www.ouvrirlascience.fr/je-publie-quels-sont-mes-droits/"
+    },
+    {
+      "label": "Sherpa Romeo",
+      "href": "https://v2.sherpa.ac.uk/romeo/"
+    },
+    {
+      "label": "Liste des portails",
+      "href": "/browse/portal"
+    },
+    {
+      "label": "HAL SHS",
+      "href": "//halshs.archives-ouvertes.fr"
+    },
+    {
+      "label": "HAL Thèses",
+      "href": "//tel.archives-ouvertes.fr"
+    },
+    {
+      "label": "mediHAL",
+      "href": "//medihal.archives-ouvertes.fr"
+    },
+    {
+      "label": "CCSD",
+      "href": "//www.ccsd.cnrs.fr/"
+    },
+    {
+      "label": "episciences.org",
+      "href": "//www.episciences.org/"
+    },
+    {
+      "label": "sciencesconf.org",
+      "href": "//www.sciencesconf.org/"
+    }
+  ]
+}

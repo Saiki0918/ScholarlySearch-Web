@@ -1,0 +1,404 @@
+{
+  "key": "hal",
+  "url": "https://api.archives-ouvertes.fr/docs/search",
+  "checked_at_utc": "2026-11-05T06:58:14.612343+00:00",
+  "status": 200,
+  "final_url": "https://api.archives-ouvertes.fr/docs/search",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "API HAL | API Archive Ouverte HAL",
+  "text": "API HAL | API Archive Ouverte HAL\nToggle navigation\nAPI HAL\nAPI de recherche HAL\nDocumentation\nAPI HAL\nAccès  API HAL\nPoint d'entrée\nTypes de champs\nChamps\nRequêtes\nOpérateurs\nFormats de réponse\nChamps à retourner\nFiltres\nNombre de résultats\nTri des résultats\nFacettes\nGrouper des résultats\nPoint d'entrée de l'API de recherche HAL\nPar défaut le point d'entrée de l'API est\nhttp://api.archives-ouvertes.fr/search/\n, donc le\n    portail HAL\nLimiter la recherche à un portail\nSi vous le souhaitez, vous pouvez limiter vos requêtes à un portail, en précisant l'instance du portail dans\n    l'URL\nLa liste des instances de portails est disponible dans le référentiel\ninstance\ndes\nInstances de portail\n.\nExemples pour un portail\nLimiter les requêtes au portail TEL (\ninstance:\ntel\n)\nTEL\n:\n//api.archives-ouvertes.fr/search/tel/\nLimiter la recherche à une collection\nVous pouvez aussi limiter la recherche à une collection en précisant le code de la collection dans l'URL d'accès\nExemple pour une collection\nLimiter les requêtes à la collection\nFRANCE-GRILLES\n:\n//api.archives-ouvertes.fr/search/FRANCE-GRILLES/\nLa casse est Importante\nLa casse du texte après\n/search/\ndéfinit si la recherche est limitée à un\nportail\nou\n        une\nCOLLECTION\navec\n/search/tel/\nla recherche est limitée au portail TEL\navec\n/search/FRANCE-GRILLES/\nla recherche est limitée à la collection FRANCE-GRILLES\nAvec cette API vous pouvez utiliser la syntaxe de\nApache Solr\n. En plus des options détaillées\n\tci-dessous vous pouvez consulter la\ndocumentation en anglais de Apache Solr\nRequêtes\nIl faut au moins un paramètre dans l'URL pour faire une requête, ce paramètre\n\test\nq\nCe paramètre contient la requête à effectuer.\nLe paramètre doit être suivi du nom du champ dans lequel rechercher puis de\n\tla valeur à chercher.\nUn certain nombre de caractères utilisés par la syntaxe de Apache Solr doivent être échappés avant d'être envoyés à l'API. Voir\nRFC3986\nCaractères utilisés par Apache Solr à échapper\n+ - && || ! ( ) { } [ ] ^ \" ~ * ? : \\\n.\nVous pouvez échapper ces caractères avec un\n\\\navant le caractère. Par exemple\n(1+1):2\ndevient\n\\(1\\+1\\)\\:2\n.\nExemples\nq=exemple\nExemple recherche du terme 'test' :\nhttp://api.archives-ouvertes.fr/search/?q=test&wt=xml\nRecherche basique\nExemples\nSi le nom du champ dans lequel chercher est omis, par défaut la recherche\n\t\t\tporte sur l'index\ntext\nqui contient les valeurs de plusieurs champs.\nAinsi :\nhttp://api.archives-ouvertes.fr/ref/anrproject/?q=asie&wt=xml\ndonne le même résultat que :\nhttp://api.archives-ouvertes.fr/ref/anrproject/?q=text:asie&wt=xml\nRecherche dans un champ en particulier\nPour chercher dans un champ particulier la syntaxe est\nchamp\n:\nterme\nExemple\nRecherche du terme 'japon' dans le champ\ntitle_t\nhttp://api.archives-ouvertes.fr/search/?q=title_t:japon&wt=xml\nRecherche dans un champ en particulier plusieurs termes\nL'opérateur booléen par défaut est\nAND\nUtiliser\n(terme1 terme2)\nExemple\nRecherche des termes 'japon' et 'france' dans le champ\ntitle_t\nhttp://api.archives-ouvertes.fr/search/?q=title_t:(japon france)&wt=xml\nRecherche dans un champ en particulier un terme ou un autre\nUtiliser\n(terme1 OR terme2)\nVoir aussi la liste des opérateurs booléens\nExemple\nRecherche des termes 'japon'\nou\n'france' dans le champ\ntitle_t\nhttp://api.archives-ouvertes.fr/search/?q=title_t:(japon OR france)&wt=xml\nRecherche de phrase\nUtiliser les guillemets doubles\n\"terme1 terme2\"\nExemple\nRecherche de la phrase 'Dictionnaire des idées reçues' dans le champ\ntitle_t\nhttp://api.archives-ouvertes.fr/search/?q=title_t:\"Dictionnaire des idées reçues\"&wt=xml\nTroncature sur un caractère avec\n?\nExemple\nhttp://api.archives-ouvertes.fr/ref/anrproject/?q=agricol?&wt=xml\nTroncature sur plus d'un caractère avec\n*\nExemple\nhttp://api.archives-ouvertes.fr/search/?q=agri*&wt=xml\nRecherche\napprochante\n~\nExemple\nLa syntaxe\naluminum~\nretourne des titres qui contiennent aluminum, Aluminium, alumimium, etc.\nOn peut préciser le nombre de permutations possibles avec un chiffre entre 0 et 2 (par défaut) :\naluminum~1\napi.archives-ouvertes.fr/search/?q=title_t:aluminum~&wt=xml&fl=title_s\nRecherche par proximité\nExemple\nLa syntaxe\n\"aluminium fer\"~3\ncherche des titres qui contiennent aluminium et fer à une distance maximale de 3 termes :\napi.archives-ouvertes.fr/search/?q=title_t:\"aluminium fer\"~3&wt=xml&fl=title_s\nOpérateurs\nOpérateur booléen\nSymbole\nDescription\nAND\n&&\nLes termes de chaque côté de l'opérateur doivent être présents\nNOT\n!\nLe terme suivant l'opérateur doit être absent\nOR\n||\nAu moins un des 2 termes de chaque côté de l'opérateur doit être présent\n+\nLe terme suivant l'opérateur doit être présent\n-\nLe terme suivant l'opérateur doit être absent\nExemples\nParis -France +Texas\nParis AND France AND history NOT (Texas AND history)\nJournal AND (Histoire OR History)\nFormats de réponse\nLe format de réponse par défaut est\nJSON\nLe format de réponse est spécifié par le paramètre\nwt\nPar exemple\nwt=json\nLes réponses peuvent être obtenues dans plusieurs formats :\nFormat\nParamètre\nDescription\nJSON (format par défaut)\njson\nRéponse de Apache Solr au format\nJSON\nXML\nxml\nRéponse de Apache Solr au format XML\nXML-TEI\nxml-tei\nRéponse de l'API au format XML-\nTEI\nBibTeX\nbibtex\nRéponse de l'API au format BibTeX\nEndnote\nendnote\nRéponse de l'API au format de Endnote\nFlux RSS\nrss\nRéponse de l'API au format\nRSS\nFlux Atom\natom\nRéponse de l'API au format Atom\nCSV\ncsv\nRéponse de Apache Solr au format\nCSV\n(séparateur de champs\n,\n- valeurs séparées par\n\"\n)\nAjouter\nindent=true\npour indenter le format de réponse.\nExemples\nFormat ATOM :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=atom\nFormat BIBTEX :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=bibtex\nFormat CSV :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=csv\nFormat ENDNOTE :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=endnote\nFormat JSON :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=json\nFormat RSS :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=rss\nFormat XML :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml\nFormat XML-TEI :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml-tei\nChamps retournés dans la réponse\nPar défaut seuls les champs\ndocid\net\nlabel_s\nsont retournés dans une réponse. Cependant tous les champs\nstockés\npeuvent être retournés\n\tdans le format de réponse.\nLe paramètre pour choisir les champs à retourner est\nfl\n.\nLes champs demandés doivent être séparés par le signe\n,\nOn peut utiliser le caractère\n*\ncomme troncature de nom de champ, eg\nfl=cha*\nCe paramètre\nfl\nest disponible avec les formats de sortie :\nJSON\nXML\nCSV\nExemple\nfl=champ1_s,champ2_bool,champ3_t\nExemple pour ne retourner que le champ label_s :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fl=label_s\nTri des résultats\nPar défaut, les résultats sont triés par pertinence. Le tri des résultats peut\n\tse faire sur n'importe quel champ en évitant les champs de type\ntext (suffixe \"_t\")\net les champs multi-valués qui donneront des résultats imprévisibles.\nLe paramètre pour choisir les champs à retourner est\nsort\n+ le sens de tri\nasc\nou\ndesc\n.\nExemple\nsort=champ_s asc\nExemple\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&sort=docid asc\nFiltres sur les requêtes\nPour limiter les résultats retournés, il est possibles d'utiliser des filtres\nLe paramètre pour ajouter des filtres est\nfq\nsuivi de la requête servant au filtre.\nExemple\nfq=submitType_s:file\nExemple pour n'avoir que les dépôts avec fichiers :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submitType_s:file\nExemple pour n'avoir que les dépôts de type THESE OU HDR :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&fq=docType_s:(THESE OR HDR)&wt=xml\nOn peut empiler les filtres, par exemple les dépôts du mois dernier, sans les notices\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[NOW-1MONTHS/DAY TO NOW/HOUR]&fq=submitType_s:(-notice)&fl=label_s,submittedDate_tdate,submitType_s&sort=submittedDate_tdate asc\nFiltrer sur un intervalle de données\nIl est possible de faire des requêtes sur des intervalles avec cette syntaxe\nchamp:[valeurDébut TO valeurFin]\nExemple sur un intervalle d'années\n[2000 TO 2013]\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO 2013]\nExemple sur un intervalle d'années\n[2000 TO *]\ndepuis 2000 jusqu'à la valeur maximale.\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO *]\nExemple sur un intervalle d'années excluant  la valeur de fin\n[2000 TO 2013}\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO 2013}\nExemple sur un intervalle de valeur texte, les document dont la valeur du champ ville 'city_s' commence par Aa jusqu'à Ab :\nfq=city_s:[Aa TO Ab]\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=city_s:[Aa TO Ab]&fl=city_s\nExemples de filtres sur des intervalles avec calcul de dates\nLes champs de type\n_tdate\npermettent des requêtes en faisant des calculs de dates, par exemple :\nNOW-2YEARS TO NOW\ncorrespond au critère\nIl y a 2 ans jusqu'à ajourd'hui\nNOW-1MONTHS TO NOW\ncorrespond au critère\nIl y a 1 mois jusqu'à ajourd'hui\nNOW correspond par défaut à l'heure de la requête eg 2014-11-01T23:55:08Z exprimé en temps\nUTC\nOn peut arrondir le calcul avec\n/DAY pour le début du jour\nou même\n/HOUR pour le début de l'heure courante\nExemple de filtre pour les documents déposés ces 2 dernières années\nfq=submittedDate_tdate:[NOW-1YEARS/DAY TO NOW/HOUR]\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[NOW-1YEARS/DAY TO NOW/HOUR]&fl=label_s,submittedDate_tdate\nNOW\npeut être remplacé par une date\n2026-11-01T00:00:00Z\nExemple pour des documents 1 an avant le 2026-11-01T00:00:00Z jusqu'à aujourd'hui\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[2026-11-01T00:00:00Z-1YEARS/DAY TO NOW/DAY]&fl=label_s,submittedDate_tdate,submitType_s&sort=submittedDate_tdate asc\nExemples pour trouver les documents qui contiennent ou non des valeurs dans un champ ; trouver des documents où le champ est vide, ou non vide\nExemple de syntaxe pour avoir les documents\nsans\nDOI\nfq=\n-doiId_s:[\"\" TO *]\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=-doiId_s:[\"\" TO *]\nExemple de syntaxe pour avoir les documents\navec\nun DOI\nfq=\ndoiId_s:[\"\" TO *]\nhttp://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=doiId_s:[\"\" TO *]&fl=label_s,doiId_s\nNombre de résultats\nLe nombre de réponses à retourner est définit par le paramètre\nrows\n.\nLe nombre total de dépôt/notices ne change pas avec ce paramètres, seul le nombre de résultats\n    effectivement retournés varie.\nPar défaut les requêtes ne retournent que les\n30\npremiers résultats, le maximum\n    autorisé est\n10000\n.\nSi vous souhaitez\n    plus de résultats vous devez utiliser la\npagination\n.\nLe paramètre\n&rows=0\npeut permettre de ne retourner que le nombre de résultats et d'enlever les documents du corps de la\n    réponse. Vous pouvez par exemple utiliser ce paramètre à des fins de statistiques ou si vous voulez retourner uniquement des facettes.\nExemple\nRécupérer 100 résultats :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&rows=100\nEn dehors de besoins spécifiques, il vaut mieux éviter de dépasser les\n    500/1000 lignes par réponse - pour des raisons de performance.\nPagination\nLes résultats peuvent être paginés/décalés avec le paramètre\nstart\n.\nExemple\nPour décaler les résultats et commencer au résultat\n50\n:\nhttp://api.archives-ouvertes.fr/search/?q=*:*&start=50&rows=50\nCurseurs\nSi vous devez parcourir plusieurs milliers de résultats, pour des raisons de performance il est\n    fortement recommandé d'utiliser les curseurs\nUtilisation :\nSpécifier le nombre de résultats à retourner avec le paramètre\n&rows=\nAjouter un tri par clé unique à la requête, dans nos référentiels la clé unique est\ndocid\n. Donc ajouter\n&sort=docid asc\nà votre requête.\nÀ votre première requête, ajouter le paramètre\n&cursorMark=*\npour demander à solr d'ajouter un curseur dans le résultat de votre requête.\nLe résultat de la requête contiendra par exemple\n\"nextCursorMark\":\"AoFakgE=\"\nPour la requête suivante, ajouter\n&cursorMark=AoFakgE=\noù\nAoFakgE=\nest la valeur récupérée dans le résultat de la requête précédente.\nContinuer ainsi en récupérant chaque paramètre\ncursorMark\nde la requête précédente.\nFin des résultats :\nQuand la valeur de\ncursorMark\ndans le résultat est la même que celle envoyée avec la requête il n'y a plus de résultats à\n    récupérer.\nPlus d'information dans le\nguide de référence\n        de Solr\nExemple\nObtenir un premier cursorMark :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&rows=10&sort=docid asc&cursorMark=*\nUtilisation des facettes\nLes facettes sont des listes de termes extraits en fonction d'une requête.\nOn peut les utiliser pour avoir une liste de valeurs distinctes sur un champ donné.\nPour générer des facettes, il faut ajouter le paramètre\nfacet=true\nà une requête.\nIl faut ensuite ajouter les champs avec lesquel construire les facettes avec le paramètre\nfacet.field=NomDuChamp\nà une requête.\nPlus d'information dans la\ndocumentation sur les facettes de Apache Solr\nExemples\nfacet=true&facet.field=keyword_s\nExemple pour avoir une liste de mots-clés :\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s\nAjouter le paramètre\nfacet.sort=index\npour un tri lexicographique :\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.sort=index\nAjouter le paramètre\nfacet.sort=count\npour trier par nombre d'occurences :\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.sort=count\nAjouter le paramètre\nfacet.prefix=\npour retourner des facettes qui commencent par un préfixe :\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.prefix=\nA\nListe de mots clés pour des documents publiés en 2006, triée par nombre d'occurences :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&fq=producedDateY_i:2006&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s\nOn peut demander plusieurs facettes dans la même requête :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.field=authFullName_s&facet.field=authIdHal_s&facet.limit=5\nFacettes commençant par un terme\nVous pouvez limiter les facettes retournées à celles qui\ncommencent\npar une chaine avec le paramètre :\nfacet.prefix\nExemples\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.prefix=A\nFacettes contenant un terme\nVous pouvez limiter les facettes retournées à celles\ncontenant\nune chaine avec le paramètre :\nfacet.contains\nExemples\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.contains=Ernst\nPour ignorer la casse\nEn plus de\nfacet.contains\najouter le paramètre :\nfacet.contains.ignoreCase=true\npour ignorer la casse\nExemples\nhttp://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.contains=Ernst&facet.contains.ignoreCase=true\nFacettes avec pivots\nLes champs qui ne sont pas multivalués peuvent permettre de faire un pivot sur une facette. Par\n    exemple une liste de types de documents, avec pour chaque type une liste de type de dépôts\n    associée\nfacet.pivot=docType_s,submitType_s\nExemples\nTri par nombre de documents\nhttp://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.pivot=docType_s,submitType_s\nUne liste d'années de dépôt, pour chaque année : une liste de types de documents, avec pour\n            chaque type une liste de type de dépôts associée\nfacet.pivot=submittedDateY_i,docType_s,submitType_s\nTri par nombre de documents\nhttp://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.pivot=submittedDateY_i,docType_s,submitType_s\nFacettes avec une plage de données\nIl est possible d'obtenir des facettes avec des plages de valeurs\nParamètre\nDescription\nfacet.range\nLe champ pour faire la facette.\nfacet.range.start\nLa valeur minimale, de début de la facette.\nfacet.range.end\nLa valeur maximale, de fin de la facette\nfacet.range.gap\nLe pas à utiliser entre chaque plage\nExemple\nhttp://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.range=submittedDateY_i&facet.range.start=1990&facet.range.end=2010&facet.range.gap=2\nDonne le résultat ci-dessous, où de 1990 à 1992 on a 3296 dépôts, de 1992 à 1994 on a 3439\n            dépôts, etc.\n<response>\n<result name=\"response\" numFound=\"953150\" start=\"0\"></result>\n<lst name=\"facet_ranges\">\n<lst name=\"submittedDateY_i\">\n<lst name=\"counts\">\n<int name=\"1990\">3296</int>\n<int name=\"1992\">3439</int>\n<int name=\"1994\">4187</int>\n<int name=\"1996\">3742</int>\n<int name=\"1998\">6641</int>\n<int name=\"2000\">14433</int>\n<int name=\"2002\">6527</int>\n<int name=\"2004\">27913</int>\n<int name=\"2006\">136634</int>\n<int name=\"2008\">167039</int>\n</lst>\n<int name=\"gap\">2</int>\n<int name=\"start\">1990</int>\n<int name=\"end\">2010</int>\n</lst>\n</lst>\n</lst>\n</response>\nGrouper des résultats\nVous pouvez obtenir vos résultats de requêtes groupés selon un critère de votre choix, à condition que le critère soit représenté par un champ non multivalué et de type\nstring\nParamètre\nType\nDescription\ngroup\nBooléen\nSi\ntrue\nles résultats seront groupés\ngroup.field\nchaine\nLe champ doit être de type\nstring\net ne doit pas être multivalué\ngroup.limit\nentier\nLe nombre de résultats dans chaque groupe (1 par défaut).\ngroup.sort\nTri\nLe critère de tri à l'intérieur des groupes, par défaut\nscore desc\ngroup.query\nrequête\nRequête permettant de retourner un groupe de documents, répétable\nExemples\nLes 20 premiers documents de la collection FRANCE-GRILLES, triés par date de publication descendante, groupés par type de dépôt :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&fq=collCode_s:FRANCE-GRILLES&group=true&group.field=submitType_s&indent=true&group.limit=20&wt=xml&sort=producedDate_tdate desc\nLes 20 premiers documents de la collection FRANCE-GRILLES, triés par date de publication descendante, groupés par type de documents :\nhttp://api.archives-ouvertes.fr/search/?q=*:*&fq=collCode_s:FRANCE-GRILLES&group=true&group.field=docType_s&indent=true&group.limit=20&wt=xml&sort=producedDate_tdate desc\nContact\nSupport\nRessources\nDocumentation\nFAQ\nAPI\nOAI-PMH\nAuréHAL\nHal Monitor\nInformation\nDonnées personnelles\nMentions légales\nAccessibilité\nConformité RGAA\nQuestions juridiques\nJe publie, quels sont mes droits ?\nSherpa Romeo\nPortails\nListe des portails\nHAL SHS\nHAL Thèses\nmediHAL\nCCSD\nCCSD\nepisciences.org\nsciencesconf.org",
+  "links": [
+    {
+      "label": "",
+      "href": "https://hal.archives-ouvertes.fr"
+    },
+    {
+      "label": "Documentation",
+      "href": "/docs"
+    },
+    {
+      "label": "Accès  API HAL",
+      "href": "http://api.archives-ouvertes.fr/search/?indent=true"
+    },
+    {
+      "label": "Point d'entrée",
+      "href": "/docs/search/?#endpoints"
+    },
+    {
+      "label": "Types de champs",
+      "href": "/docs/search/?schema=field-types#field-types"
+    },
+    {
+      "label": "Champs",
+      "href": "/docs/search/?schema=fields#fields"
+    },
+    {
+      "label": "Requêtes",
+      "href": "/docs/search/?#q"
+    },
+    {
+      "label": "Opérateurs",
+      "href": "/docs/search/?#bool"
+    },
+    {
+      "label": "Formats de réponse",
+      "href": "/docs/search/?#wt"
+    },
+    {
+      "label": "Champs à retourner",
+      "href": "/docs/search/?#fl"
+    },
+    {
+      "label": "Filtres",
+      "href": "/docs/search/?#fq"
+    },
+    {
+      "label": "Nombre de résultats",
+      "href": "/docs/search/?#rows"
+    },
+    {
+      "label": "Tri des résultats",
+      "href": "/docs/search/?#sort"
+    },
+    {
+      "label": "Facettes",
+      "href": "/docs/search/?#facet"
+    },
+    {
+      "label": "Grouper des résultats",
+      "href": "/docs/search/?#group"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/",
+      "href": "//api.archives-ouvertes.fr/search/"
+    },
+    {
+      "label": "Instances de portail",
+      "href": "https://api.archives-ouvertes.fr/docs/ref/resource/instance"
+    },
+    {
+      "label": "TEL",
+      "href": "https://tel.archives-ouvertes.fr/"
+    },
+    {
+      "label": "//api.archives-ouvertes.fr/search/tel/",
+      "href": "//api.archives-ouvertes.fr/search/tel/"
+    },
+    {
+      "label": "FRANCE-GRILLES",
+      "href": "//hal.archives-ouvertes.fr/FRANCE-GRILLES"
+    },
+    {
+      "label": "//api.archives-ouvertes.fr/search/FRANCE-GRILLES/",
+      "href": "//api.archives-ouvertes.fr/search/FRANCE-GRILLES/"
+    },
+    {
+      "label": "Apache Solr",
+      "href": "https://lucene.apache.org/solr/"
+    },
+    {
+      "label": "documentation en anglais de Apache Solr",
+      "href": "https://cwiki.apache.org/confluence/display/solr/Common+Query+Parameters"
+    },
+    {
+      "label": "RFC3986",
+      "href": "//www.ietf.org/rfc/rfc3986.txt"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=test&wt=xml",
+      "href": "//api.archives-ouvertes.fr/search/?q=test&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/anrproject/?q=asie&wt=xml",
+      "href": "//api.archives-ouvertes.fr/ref/anrproject/?q=asie&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/anrproject/?q=text:asie&wt=xml",
+      "href": "//api.archives-ouvertes.fr/ref/anrproject/?q=text:asie&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=title_t:japon&wt=xml",
+      "href": "//api.archives-ouvertes.fr/search/?q=title_t:japon&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=title_t:(japon france)&wt=xml",
+      "href": "//api.archives-ouvertes.fr/search/?q=title_t:(japon france)&wt=xml"
+    },
+    {
+      "label": "Voir aussi la liste des opérateurs booléens",
+      "href": "#bool"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=title_t:(japon OR france)&wt=xml",
+      "href": "http://api.archives-ouvertes.fr/search/?q=title_t:(japon OR france)&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=title_t:\"Dictionnaire des idées reçues\"&wt=xml",
+      "href": "//api.archives-ouvertes.fr/search/?q=title_t:\"Dictionnaire des idées reçues\"&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/anrproject/?q=agricol?&wt=xml",
+      "href": "//api.archives-ouvertes.fr/ref/anrproject/?q=agricol%3F&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=agri*&wt=xml",
+      "href": "//api.archives-ouvertes.fr/search/?q=agri*&wt=xml"
+    },
+    {
+      "label": "api.archives-ouvertes.fr/search/?q=title_t:aluminum~&wt=xml&fl=title_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=title_t:aluminum~&wt=xml&fl=title_s"
+    },
+    {
+      "label": "api.archives-ouvertes.fr/search/?q=title_t:\"aluminium fer\"~3&wt=xml&fl=title_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=title_t:\"aluminium fer\"~3&wt=xml&fl=title_s"
+    },
+    {
+      "label": "TEI",
+      "href": "http://www.tei-c.org/"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=atom",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=atom"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=bibtex",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=bibtex"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=csv",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=csv"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=endnote",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=endnote"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=json",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=json"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=rss",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=rss"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml-tei",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml-tei"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fl=label_s",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fl=label_s"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&sort=docid asc",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&sort=docid asc"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submitType_s:file",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submitType_s:file"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&fq=docType_s:(THESE OR HDR)&wt=xml",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&fq=docType_s:(THESE OR HDR)&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[NOW-1MONTHS/DAY TO NOW/HOUR]&fq=submitType_s:(-notice)&fl=label_s,submittedDate_tdate,submitType_s&sort=submittedDate_tdate asc",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[NOW-1MONTHS/DAY TO NOW/HOUR]&fq=submitType_s:(-notice)&fl=label_s,submittedDate_tdate,submitType_s&sort=submittedDate_tdate asc"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO 2013]",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO 2013]"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO *]",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO *]"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO 2013}",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDateY_i:[2000 TO 2013}"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=city_s:[Aa TO Ab]&fl=city_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=city_s:[Aa TO Ab]&fl=city_s"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[NOW-1YEARS/DAY TO NOW/HOUR]&fl=label_s,submittedDate_tdate",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[NOW-1YEARS/DAY TO NOW/HOUR]&fl=label_s,submittedDate_tdate"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[2026-11-01T00:00:00Z-1YEARS/DAY TO NOW/DAY]&fl=label_s,submittedDate_tdate,submitType_s&sort=submittedDate_tdate asc",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=submittedDate_tdate:[2026-11-01T00:00:00Z-1YEARS/DAY TO NOW/DAY]&fl=label_s,submittedDate_tdate,submitType_s&sort=submittedDate_tdate asc"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=-doiId_s:[\"\" TO *]",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=-doiId_s:[\"\" TO *]"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=doiId_s:[\"\" TO *]&fl=label_s,doiId_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&wt=xml&fq=doiId_s:[\"\" TO *]&fl=label_s,doiId_s"
+    },
+    {
+      "label": "pagination",
+      "href": "#paging"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=100",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=100"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&start=50&rows=50",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&start=50&rows=50"
+    },
+    {
+      "label": "guide de référence\n        de Solr",
+      "href": "https://cwiki.apache.org/confluence/display/solr/Pagination+of+Results"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=10&sort=docid asc&cursorMark=*",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=10&sort=docid asc&cursorMark=*"
+    },
+    {
+      "label": "documentation sur les facettes de Apache Solr",
+      "href": "https://cwiki.apache.org/confluence/display/solr/Faceting"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.sort=index",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.sort=index"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.sort=count",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.sort=count"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.prefix= A",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s&facet.prefix=A"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&fq=producedDateY_i:2006&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&fq=producedDateY_i:2006&rows=0&wt=json&indent=true&facet=true&facet.field=keyword_s"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.field=authFullName_s&facet.field=authIdHal_s&facet.limit=5",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.field=authFullName_s&facet.field=authIdHal_s\t&facet.limit=5"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.prefix=A",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.prefix=A"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.contains=Ernst",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.contains=Ernst"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.contains=Ernst&facet.contains.ignoreCase=true",
+      "href": "//api.archives-ouvertes.fr/search/?q=*%3A*&rows=0&fl=auth*&wt=json&indent=true&facet=true&facet.field=authLastNameFirstName_s&facet.contains=Ernst&facet.contains.ignoreCase=true"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.pivot=docType_s,submitType_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.pivot=docType_s,submitType_s"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.pivot=submittedDateY_i,docType_s,submitType_s",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.pivot=submittedDateY_i,docType_s,submitType_s"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.range=submittedDateY_i&facet.range.start=1990&facet.range.end=2010&facet.range.gap=2",
+      "href": "http://api.archives-ouvertes.fr/search/?q=*:*&rows=0&wt=xml&indent=true&facet=true&facet.range=submittedDateY_i&facet.range.start=1990&facet.range.end=2010&facet.range.gap=2"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&fq=collCode_s:FRANCE-GRILLES&group=true&group.field=submitType_s&indent=true&group.limit=20&wt=xml&sort=producedDate_tdate desc",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&fq=collCode_s:FRANCE-GRILLES&group=true&group.field=submitType_s&indent=true&group.limit=20&wt=xml&sort=producedDate_tdate desc"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/?q=*:*&fq=collCode_s:FRANCE-GRILLES&group=true&group.field=docType_s&indent=true&group.limit=20&wt=xml&sort=producedDate_tdate desc",
+      "href": "//api.archives-ouvertes.fr/search/?q=*:*&fq=collCode_s:FRANCE-GRILLES&group=true&group.field=docType_s&indent=true&group.limit=20&wt=xml&sort=producedDate_tdate desc"
+    },
+    {
+      "label": "Support",
+      "href": "//doc.archives-ouvertes.fr/support"
+    },
+    {
+      "label": "Documentation",
+      "href": "//doc.archives-ouvertes.fr/"
+    },
+    {
+      "label": "FAQ",
+      "href": "//doc.archives-ouvertes.fr/faq"
+    },
+    {
+      "label": "API",
+      "href": "https://api.archives-ouvertes.fr/docs"
+    },
+    {
+      "label": "OAI-PMH",
+      "href": "https://api.archives-ouvertes.fr/docs/oai"
+    },
+    {
+      "label": "AuréHAL",
+      "href": "https://aurehal.archives-ouvertes.fr"
+    },
+    {
+      "label": "Hal Monitor",
+      "href": "https://monitor.hal.science/"
+    },
+    {
+      "label": "Données personnelles",
+      "href": "https://about.hal.science/privacy-policy"
+    },
+    {
+      "label": "Mentions légales",
+      "href": "https://about.hal.science/legal-notice/"
+    },
+    {
+      "label": "Accessibilité",
+      "href": "https://about.hal.science/web-accessibility/"
+    },
+    {
+      "label": "Conformité RGAA",
+      "href": "https://about.hal.science/RGAA-compliance/"
+    },
+    {
+      "label": "Je publie, quels sont mes droits ?",
+      "href": "https://www.ouvrirlascience.fr/je-publie-quels-sont-mes-droits/"
+    },
+    {
+      "label": "Sherpa Romeo",
+      "href": "https://v2.sherpa.ac.uk/romeo/"
+    },
+    {
+      "label": "Liste des portails",
+      "href": "/browse/portal"
+    },
+    {
+      "label": "HAL SHS",
+      "href": "//halshs.archives-ouvertes.fr"
+    },
+    {
+      "label": "HAL Thèses",
+      "href": "//tel.archives-ouvertes.fr"
+    },
+    {
+      "label": "mediHAL",
+      "href": "//medihal.archives-ouvertes.fr"
+    },
+    {
+      "label": "CCSD",
+      "href": "//www.ccsd.cnrs.fr/"
+    },
+    {
+      "label": "episciences.org",
+      "href": "//www.episciences.org/"
+    },
+    {
+      "label": "sciencesconf.org",
+      "href": "//www.sciencesconf.org/"
+    }
+  ]
+}

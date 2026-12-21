@@ -1,0 +1,84 @@
+{
+  "key": "researchsquare_help",
+  "url": "https://support.researchsquare.com/",
+  "checked_at_utc": "2026-11-05T07:00:13.241699+00:00",
+  "status": 200,
+  "final_url": "https://support.researchsquare.com/support/home",
+  "content_type": "text/html; charset=utf-8",
+  "title": "Home | Support : Preprints Help Center",
+  "text": "Home | Support : Preprints Help Center\nSkip to main content\nPreprints Help Center\nHome\nKnowledge base\nSubmit a ticket\nLogin\nHi, how can we help you?\nAll\nArticles\nRecent Searches\nClear all\nNo recent searches\nPopular Articles\nArticles\nView all\nTopics\nView all\nTickets\nView all\nSorry! nothing found for\nBrowse articles\nExplore How-To's and learn best practices from our knowledge base\nSubmit a ticket\nDescribe your issue by filling out the support ticket form\nKnowledge base\nView all articles\nResearch Square Preprints\nMost popular articles\nView all articles\nCan I withdraw or remove my preprint from the platform?\nModified on Mon, 13 Apr at  8:21 PM\nCan I opt out of In Review through my Research Square account?\nModified on Wed, 8 Apr at  6:08 PM\nHow do I submit a new version of my preprint?\nModified on Fri, 11 Sep at  2:15 PM\nCan I have my dashboard submission removed from my Research Square account?\nModified on Wed, 8 Apr at  6:06 PM\nYour privacy choices/Manage cookies",
+  "links": [
+    {
+      "label": "Skip to main content",
+      "href": "#fw-main-content"
+    },
+    {
+      "label": "Preprints Help Center",
+      "href": "https://www.researchsquare.com"
+    },
+    {
+      "label": "Home",
+      "href": "/support/home"
+    },
+    {
+      "label": "Knowledge base",
+      "href": "/support/solutions"
+    },
+    {
+      "label": "Submit a ticket",
+      "href": "/support/tickets/new"
+    },
+    {
+      "label": "Login",
+      "href": "/support/login"
+    },
+    {
+      "label": "View all",
+      "href": "/support/search/solutions"
+    },
+    {
+      "label": "View all",
+      "href": "/support/search/topics"
+    },
+    {
+      "label": "View all",
+      "href": "/support/search/tickets"
+    },
+    {
+      "label": "Browse articles Explore How-To's and learn best practices from our knowledge base",
+      "href": "/support/solutions"
+    },
+    {
+      "label": "Submit a ticket Describe your issue by filling out the support ticket form",
+      "href": "/support/tickets/new"
+    },
+    {
+      "label": "View all articles",
+      "href": "/support/solutions"
+    },
+    {
+      "label": "Research Square Preprints",
+      "href": "/support/solutions/6000141014"
+    },
+    {
+      "label": "View all articles",
+      "href": "/support/solutions"
+    },
+    {
+      "label": "Can I withdraw or remove my preprint from the platform? Modified on Mon, 13 Apr at  8:21 PM",
+      "href": "/support/solutions/articles/6000271859-can-i-withdraw-or-remove-my-preprint-from-the-platform-"
+    },
+    {
+      "label": "Can I opt out of In Review through my Research Square account? Modified on Wed, 8 Apr at  6:08 PM",
+      "href": "/support/solutions/articles/6000271849-can-i-opt-out-of-in-review-through-my-research-square-account-"
+    },
+    {
+      "label": "How do I submit a new version of my preprint? Modified on Fri, 11 Sep at  2:15 PM",
+      "href": "/support/solutions/articles/6000271844-how-do-i-submit-a-new-version-of-my-preprint-"
+    },
+    {
+      "label": "Can I have my dashboard submission removed from my Research Square account? Modified on Wed, 8 Apr at  6:06 PM",
+      "href": "/support/solutions/articles/6000271840-can-i-have-my-dashboard-submission-removed-from-my-research-square-account-"
+    }
+  ]
+}

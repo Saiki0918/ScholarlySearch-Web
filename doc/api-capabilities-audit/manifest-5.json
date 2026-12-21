@@ -1,0 +1,10 @@
+[
+  ["dblp_blog_updates", "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/"],
+  [
+    "dblp_blog_sparql",
+    "https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/"
+  ],
+  ["epmc_ebi_documentation", "https://www.ebi.ac.uk/europepmc/webservices/rest/application.wadl"],
+  ["epmc_rest_service", "https://www.ebi.ac.uk/europepmc/webservices/rest/"],
+  ["chemrxiv_api_docs", "https://chemrxiv.org/engage/chemrxiv/public-api/v1/docs"]
+]

@@ -1,0 +1,11 @@
+{
+  "key": "crossref_rest",
+  "url": "https://raw.githubusercontent.com/CrossRef/rest-api-doc/master/rest_api.md",
+  "checked_at_utc": "2026-11-05T07:00:04.209500+00:00",
+  "status": 200,
+  "final_url": "https://raw.githubusercontent.com/CrossRef/rest-api-doc/master/rest_api.md",
+  "content_type": "text/plain; charset=utf-8",
+  "title": null,
+  "text": "# Crossref REST API\n\n[We have moved the main documentation page.](https://github.com/CrossRef/rest-api-doc)",
+  "links": []
+}

@@ -1,0 +1,149 @@
+{
+  "key": "osf_socarxiv",
+  "url": "https://api.osf.io/v2/providers/preprints/socarxiv/",
+  "checked_at_utc": "2026-11-05T07:05:22.135220+00:00",
+  "status": 200,
+  "final_url": "https://api.osf.io/v2/providers/preprints/socarxiv/",
+  "content_type": "application/vnd.api+json; charset=utf-8",
+  "data": {
+    "data": {
+      "id": "socarxiv",
+      "type": "preprint-providers",
+      "attributes": {
+        "name": "SocArXiv",
+        "description": "<strong>SocArXiv papers are moderated before appearing. Please read the <a href=\"https://socopen.org/moderation-policy/\" target=\"_blank\" style=\"color: #1155cc;\">moderation policy</a> before submitting.</strong>",
+        "advisory_board": "<div class=\"col-xs-12\">\n<h2>Steering Committee</h2>\n<p class=\"m-b-lg\"></p>\n</div>\n<div class=\"col-xs-6\">\n<ul>\n<li><a href=\"https://epberman.com/\" style=\"vertical-align: baseline;\" target=\"_blank\">Elizabeth Po</a><a href=\"https://epberman.com/\" style=\"vertical-align: baseline;\" target=\"_blank\">pp </a><a href=\"https://epberman.com/\" style=\"vertical-align: baseline;\" target=\"_blank\">Berman</a>, Sociologist, University at Albany SUNY</li>\n<li><a href=\"https://chrisbourg.wordpress.com/about/\" style=\"vertical-align: baseline;\" target=\"_blank\">Chris Bourg</a>, Director of Libraries, Massachusetts Institute of Technology</li>\n<li><a href=\"http://philipncohen.com/\" style=\"vertical-align: baseline;\">Philip N. Cohen</a>, Sociologist, University of Maryland, College Park</li>\n<li><a href=\"https://tressiemc.com/\" style=\"vertical-align: baseline;\">Tressie McMillan Cottom</a>, Sociologist, Virginia Commonwealth University</li>\n<li><a href=\"https://socy.umd.edu/gradprofile/dernberger/brittany\" style=\"vertical-align: baseline;\">Brittany Dernberger</a>, Sociologist, University of Maryland, College Park</li>\n<li><a href=\"https://socy.umd.edu/gradprofile/drotning/kelsey\" style=\"vertical-align: baseline;\">Kelsey Drotning</a>, Sociologist, University of Maryland, College Park</li>\n</ul>\n</div>\n<div class=\"col-xs-6\">\n<ul>\n<li><a href=\"http://alex-hanna.com/\" style=\"vertical-align: baseline;\">Alex Hanna</a>, Sociologist, Google</li>\n<li><a href=\"http://knconsultants.org/about/\" style=\"vertical-align: baseline;\" target=\"_blank\">Rebecca Kennison</a>, K|N Consultants</li>\n<li><a href=\"http://olizardo.bol.ucla.edu/\" target=\"_blank\">Omar Lizardo</a>, Sociologist, University of California, Los Angeles</li>\n<li><a href=\"http://ssc.wisc.edu/~oliver\">Pamela Oliver</a>, Sociologist, University of Wisconsin-Madison (emerita)</li>\n<li><a href=\"http://www.jeffpooley.com/\" style=\"vertical-align: baseline;\">Jeff Pooley</a>, Media and Communication, Muhlenberg College</li>\n<li><a href=\"http://www.arl.org/about/staff/90-judy-ruttenberg\" style=\"vertical-align: baseline;\">Judy Ruttenberg</a>, Program Officer, Association of Research Libraries</li>\n</ul>\n</div>\n<p></p>",
+        "example": "8374m",
+        "domain": "",
+        "domain_redirect_enabled": false,
+        "footer_links": "<p><span>SocArXiv: <a href=\"https://socopen.org/welcome/\" target=\"_blank\">About</a> | </span><a href=\"mailto:support+socarxiv@osf.io\">Support</a> <span>| </span><a href=\"mailto:contact+socarxiv@osf.io\">Contact</a> <span>| </span></p>\n<p><span>arXiv is a trademark of Cornell University, used under license.</span></p>\n<p> </p>",
+        "email_support": "support+socarxiv@osf.io",
+        "facebook_app_id": null,
+        "allow_submissions": true,
+        "allow_commenting": true,
+        "assets": {
+          "square_color_no_transparent": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/square_color_no_transparent-21.png",
+          "favicon": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/socarxiv_topnav_logo.png",
+          "wide_white": "https://storage.googleapis.com/cos-osf-prod-cdn-us/assets/soca_rxiv_wide_white.png"
+        },
+        "share_source": "",
+        "share_publish_type": "Preprint",
+        "permissions": [],
+        "preprint_word": "paper",
+        "additional_providers": [],
+        "assertions_enabled": true,
+        "advertise_on_discover_page": true,
+        "reviews_workflow": "pre-moderation",
+        "reviews_comments_private": false,
+        "reviews_comments_anonymous": false
+      },
+      "relationships": {
+        "subjects": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/subjects/",
+              "meta": {}
+            }
+          }
+        },
+        "highlighted_subjects": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/subjects/highlighted/",
+              "meta": {
+                "has_highlighted_subjects": false
+              }
+            }
+          }
+        },
+        "taxonomies": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/taxonomies/",
+              "meta": {}
+            }
+          }
+        },
+        "highlighted_taxonomies": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/taxonomies/highlighted/",
+              "meta": {
+                "has_highlighted_subjects": false
+              }
+            }
+          }
+        },
+        "licenses_acceptable": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/licenses/",
+              "meta": {}
+            }
+          }
+        },
+        "schemas": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/registrations/socarxiv/schemas/",
+              "meta": {}
+            }
+          }
+        },
+        "preprints": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/preprints/",
+              "meta": {}
+            }
+          }
+        },
+        "citation_styles": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/citation_styles/",
+              "meta": {}
+            }
+          }
+        },
+        "moderators": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/moderators/",
+              "meta": {}
+            }
+          }
+        },
+        "subscriptions": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/providers/preprints/socarxiv/subscriptions/",
+              "meta": {}
+            }
+          }
+        },
+        "brand": {
+          "links": {
+            "related": {
+              "href": "https://api.osf.io/v2/brands/13/",
+              "meta": {}
+            }
+          },
+          "data": {
+            "id": "13",
+            "type": "brands"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.osf.io/v2/providers/preprints/socarxiv/",
+        "preprints": "https://api.osf.io/v2/providers/preprints/socarxiv/preprints/",
+        "external_url": "http://socarxiv.org",
+        "iri": "https://osf.io/preprints/socarxiv"
+      }
+    },
+    "meta": {
+      "version": "2.0"
+    }
+  }
+}

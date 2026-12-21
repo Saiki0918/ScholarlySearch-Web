@@ -1,0 +1,376 @@
+{
+  "key": "dblp_blog_api",
+  "url": "https://blog.dblp.org/?s=API",
+  "checked_at_utc": "2026-11-05T07:05:18.151094+00:00",
+  "status": 200,
+  "final_url": "https://blog.dblp.org/?s=API",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "Search Results for “API” – blog.dblp.org",
+  "text": "Search Results for “API” – blog.dblp.org\nToggle Navigation\nHome\nImprint\nPrivacy\nSearch for:\nSearch Results for: API\nBlog\nFeature Spotlight\nNew dblp URL scheme and API updates\nA big change has just been made to the dblp website … and, in case we did our job right, you may even haven’t noticed yet: With the latest update, we introduced major changes to the dblp URL scheme. In particular, this applies to the URLs of all author bibliographies […]\nBy\nMarcel R. Ackermann\n,\n6 years\nAugust 18, 2020\nago\nBlog\nFeature Spotlight\nInstitutions as first-class citizens: introducing affiliations in dblp\nMost scientific publications name the institutions their authors were affiliated with at the time of writing. The information is recorded alongside the author names, and it often sits in the metadata that dblp processes. We are happy to announce that this information is now properly represented in our data: research […]\nBy\nFlorian Jäckel\n,\n1 month\nSeptember 21, 2026\nago\nBlog\nResults and Findings from the 2025/2026 dblp User Survey\nFrom November 2025 to January 2026, we once again invited you to participate in our online user survey. Our goal remained the same as in the previous survey from 2020/2021: to better understand how researchers are using dblp, how our services are perceived, and where we should focus our future […]\nBy\nMarcel R. Ackermann\n,\n6 months\nago\nBlog\nFeature Spotlight\nNews\nIntroducing our public SPARQL query service\nThe dblp Knowledge Graph (dblp KG) is a fully semantic view on all the data and relationships that you can find in the dblp computer science bibliography. In the recent years, the dblp team has been actively working on building the dblp KG, as we already discussed in several recent […]\nBy\nMarcel R. Ackermann\n,\n2 years\nSeptember 9, 2024\nago\nBlog\nFeature Spotlight\nNews\nThe dblp Knowledge Graph: major extension and an update to the RDF schema\nMore than two years ago, we first published our dblp Knowledge Graph as an dblp RDF dump file. We have since been working on expanding and updating our RDF schema, as well as on adding new semantic relations to the graph. Today, we release our first major extension to the […]\nBy\nMarcel R. Ackermann\n,\n2 years\nJune 14, 2024\nago\nBlog\nFeature Spotlight\nOpenAlex integration in dblp\nFor more than 12 years, the Microsoft Academic Search, later renamed to just Microsoft Academic and eventually to Microsoft Academic Graph (MAG), had been the software giant’s  scholarly bibliographic information service. Despite it being one of the most comprehensive collections across all scientific fields out there, Microsoft obviously never envisioned […]\nBy\nMarcel R. Ackermann\n,\n4 years\nAugust 31, 2022\nago\nFeature Spotlight\nNews\ndblp in RDF\nFor more than 20 years, a full dump of all dblp records in our own XML format has been available as open data for download and reuse. These dump files have always been in high demand over the years (with 500+ downloads in February 2022 alone) and are used as […]\nBy\nMarcel R. Ackermann\n,\n5 years\nMarch 2, 2022\nago\nBlog\nResults and learnings from the dblp User Survey 2020/2021\nFrom December 2020 to January 2021, we asked you to participate in an online survey in order to help us understand how researchers are using dblp, and how dblp and its features are perceived by the public. The response exceeded our expectations: We received the amazingly high number of 1046 […]\nBy\nMarcel R. Ackermann\n,\n5 years\nAugust 25, 2021\nago\nPress Release\nDr. Michael Ley to receive the ACM Distinguished Service Award\nThe world’s largest computing society, the Association for Computer Machinery (ACM), has bestowed its prestigious ACM Distinguished Service Award 2019 on computer scientist Dr. Michael Ley of Schloss Dagstuhl Leibniz-Center for Informatics and of Trier University. ACM thus recognizes Dr. Ley’s achievement in the creation and unceasing editorial curation of […]\nBy\nMichael Gerke\n,\n6 years\nMay 13, 2020\nago\nBlog\nFeature Spotlight\nUnpaywalled article links\nThe dblp computer science bibliography provides more than 5 million hyperlinks for research publications. Most of those links point to article landing pages within a publisher’s digital library. A growing number of publishers have adopted the open access model of publishing, thereby allowing the dissemination of research results free of […]\nBy\nMarcel R. Ackermann\n,\n7 years\nDecember 13, 2019\nago\nPosts pagination\n1\n2\nNext\nRecent Posts\nInstitutions as first-class citizens: introducing affiliations in dblp\nSeptember 21, 2026\nResults and Findings from the 2025/2026 dblp User Survey\nApril 29, 2026\ndblp is humbly asking you for your kind support\nDecember 18, 2025\nCelebratory Colloquium: “2^5 years of dblp – 2^23 publications”\nSeptember 11, 2025\n8 million publications\nJuly 25, 2025\nTags\naffiliations\nanniversary\napi\naward\ncc-0\ncc0\ncitations\ncolloquium\ncorrections\ncuration\ndata quality\ndataset\ndisambiguation\ndoi\ndonations\ndrops\nDTD\nemployer\nfeature\ngender\nAbout This Site\nThe\ndblp computer science bibliography\nis the open bibliographic information service on major computer science journals and proceedings. dblp was originally founded at the\nUniversity of Trier\nand is maintained by\nSchloss Dagstuhl – Leibniz Center for Informatics\n. For more information\ncheck out our F.A.Q.\nOpinions, thoughts, and views expressed as blog articles here belong solely to the respective author, and not necessarily to the author’s employer, organization, or any other group or individual.\nVisit\nDagstuhl\ndblp\nBlog\nTwitter\nHestia | Developed by\nThemeIsle",
+  "links": [
+    {
+      "label": "",
+      "href": "https://blog.dblp.org/"
+    },
+    {
+      "label": "Home",
+      "href": "https://blog.dblp.org"
+    },
+    {
+      "label": "Imprint",
+      "href": "https://blog.dblp.org/imprint/"
+    },
+    {
+      "label": "Privacy",
+      "href": "https://blog.dblp.org/privacy/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "New dblp URL scheme and API updates",
+      "href": "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "6 years August 18, 2020 ago",
+      "href": "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Florian Jäckel",
+      "href": "https://blog.dblp.org/author/jaeckel/"
+    },
+    {
+      "label": "1 month September 21, 2026 ago",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Results and Findings from the 2025/2026 dblp User Survey",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "6 months ago",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "News",
+      "href": "https://blog.dblp.org/category/news/"
+    },
+    {
+      "label": "Introducing our public SPARQL query service",
+      "href": "https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "2 years September 9, 2024 ago",
+      "href": "https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "News",
+      "href": "https://blog.dblp.org/category/news/"
+    },
+    {
+      "label": "The dblp Knowledge Graph: major extension and an update to the RDF schema",
+      "href": "https://blog.dblp.org/2024/06/14/the-dblp-knowledge-graph-major-extension-and-an-update-to-the-rdf-schema/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "2 years June 14, 2024 ago",
+      "href": "https://blog.dblp.org/2024/06/14/the-dblp-knowledge-graph-major-extension-and-an-update-to-the-rdf-schema/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "OpenAlex integration in dblp",
+      "href": "https://blog.dblp.org/2022/08/31/openalex-integration-in-dblp/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "4 years August 31, 2022 ago",
+      "href": "https://blog.dblp.org/2022/08/31/openalex-integration-in-dblp/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "News",
+      "href": "https://blog.dblp.org/category/news/"
+    },
+    {
+      "label": "dblp in RDF",
+      "href": "https://blog.dblp.org/2022/03/02/dblp-in-rdf/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "5 years March 2, 2022 ago",
+      "href": "https://blog.dblp.org/2022/03/02/dblp-in-rdf/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Results and learnings from the dblp User Survey 2020/2021",
+      "href": "https://blog.dblp.org/2021/08/25/results-and-learnings-from-the-dblp-user-survey-2020-2021/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "5 years August 25, 2021 ago",
+      "href": "https://blog.dblp.org/2021/08/25/results-and-learnings-from-the-dblp-user-survey-2020-2021/"
+    },
+    {
+      "label": "Press Release",
+      "href": "https://blog.dblp.org/category/press/"
+    },
+    {
+      "label": "Dr. Michael Ley to receive the ACM Distinguished Service Award",
+      "href": "https://blog.dblp.org/2020/05/13/dr-michael-ley-to-receive-the-acm-distinguished-service-award/"
+    },
+    {
+      "label": "Michael Gerke",
+      "href": "https://blog.dblp.org/author/gerke/"
+    },
+    {
+      "label": "6 years May 13, 2020 ago",
+      "href": "https://blog.dblp.org/2020/05/13/dr-michael-ley-to-receive-the-acm-distinguished-service-award/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "Unpaywalled article links",
+      "href": "https://blog.dblp.org/2019/12/13/unpaywalled-article-links/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "7 years December 13, 2019 ago",
+      "href": "https://blog.dblp.org/2019/12/13/unpaywalled-article-links/"
+    },
+    {
+      "label": "2",
+      "href": "https://blog.dblp.org/page/2/?s=API"
+    },
+    {
+      "label": "Next",
+      "href": "https://blog.dblp.org/page/2/?s=API"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Results and Findings from the 2025/2026 dblp User Survey",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "dblp is humbly asking you for your kind support",
+      "href": "https://blog.dblp.org/2025/12/18/dblp-is-humbly-asking-you-for-your-kind-support/"
+    },
+    {
+      "label": "Celebratory Colloquium: “2^5 years of dblp – 2^23 publications”",
+      "href": "https://blog.dblp.org/2025/09/11/celebratory-colloquium-25-years-of-dblp-223-publications/"
+    },
+    {
+      "label": "8 million publications",
+      "href": "https://blog.dblp.org/2025/07/25/8-million-publications/"
+    },
+    {
+      "label": "affiliations",
+      "href": "https://blog.dblp.org/tag/affiliations/"
+    },
+    {
+      "label": "anniversary",
+      "href": "https://blog.dblp.org/tag/anniversary/"
+    },
+    {
+      "label": "api",
+      "href": "https://blog.dblp.org/tag/api/"
+    },
+    {
+      "label": "award",
+      "href": "https://blog.dblp.org/tag/award/"
+    },
+    {
+      "label": "cc-0",
+      "href": "https://blog.dblp.org/tag/cc-0/"
+    },
+    {
+      "label": "cc0",
+      "href": "https://blog.dblp.org/tag/cc0/"
+    },
+    {
+      "label": "citations",
+      "href": "https://blog.dblp.org/tag/citations/"
+    },
+    {
+      "label": "colloquium",
+      "href": "https://blog.dblp.org/tag/colloquium/"
+    },
+    {
+      "label": "corrections",
+      "href": "https://blog.dblp.org/tag/corrections/"
+    },
+    {
+      "label": "curation",
+      "href": "https://blog.dblp.org/tag/curation/"
+    },
+    {
+      "label": "data quality",
+      "href": "https://blog.dblp.org/tag/data-quality/"
+    },
+    {
+      "label": "dataset",
+      "href": "https://blog.dblp.org/tag/dataset/"
+    },
+    {
+      "label": "disambiguation",
+      "href": "https://blog.dblp.org/tag/disambiguation/"
+    },
+    {
+      "label": "doi",
+      "href": "https://blog.dblp.org/tag/doi/"
+    },
+    {
+      "label": "donations",
+      "href": "https://blog.dblp.org/tag/donations/"
+    },
+    {
+      "label": "drops",
+      "href": "https://blog.dblp.org/tag/drops/"
+    },
+    {
+      "label": "DTD",
+      "href": "https://blog.dblp.org/tag/dtd/"
+    },
+    {
+      "label": "employer",
+      "href": "https://blog.dblp.org/tag/employer/"
+    },
+    {
+      "label": "feature",
+      "href": "https://blog.dblp.org/tag/feature/"
+    },
+    {
+      "label": "gender",
+      "href": "https://blog.dblp.org/tag/gender/"
+    },
+    {
+      "label": "dblp computer science bibliography",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "University of Trier",
+      "href": "https://www.uni-trier.de/?L=2"
+    },
+    {
+      "label": "Schloss Dagstuhl – Leibniz Center for Informatics",
+      "href": "https://www.dagstuhl.de/en/"
+    },
+    {
+      "label": "check out our F.A.Q.",
+      "href": "https://dblp.org/faq/"
+    },
+    {
+      "label": "",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "",
+      "href": "https://dagstuhl.de"
+    },
+    {
+      "label": "Dagstuhl",
+      "href": "https://dagstuhl.de"
+    },
+    {
+      "label": "dblp",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/dblp_org"
+    },
+    {
+      "label": "ThemeIsle",
+      "href": "https://themeisle.com"
+    }
+  ]
+}

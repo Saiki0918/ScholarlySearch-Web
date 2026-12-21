@@ -1,0 +1,31 @@
+// global variable
+@use '../mixins/function.scss' as *;
+@use '../mixins/utils.scss' as *;
+@use 'color.scss' as *;
+@use 'layout.scss' as *;
+@use 'animation.scss' as *;
+
+:root {
+  #{getCssVarName('menu', 'color')}: black; // --ml-menu-color: black;
+  #{getCssVarName('menu', 'background-color')}: white;
+  #{getCssVarName('menu', '-hover-back-color')}: #e9e9eb;
+  @include set-map-var($colors);
+  @include set-map-var($layout);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  /* 消除a标签的默认样式 */
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+}

@@ -1,0 +1,376 @@
+{
+  "key": "openalex_endpoints",
+  "url": "https://help.openalex.org/api/endpoints/",
+  "checked_at_utc": "2026-11-05T07:00:03.566034+00:00",
+  "status": 200,
+  "final_url": "https://help.openalex.org/api/endpoints/",
+  "content_type": "text/html; charset=utf-8",
+  "title": "Endpoints Overview | OpenAlex Help Center",
+  "text": "Endpoints Overview | OpenAlex Help Center\nOpenAlex\nHelp\nSearch help center…\n⌘K\nSearch runs on the deployed site — it’s unavailable in local dev.\nHome\nStart\nAI\nLearn\nHow-to\nTutorials\nReference\nAccess\nData\nAPI\nOpenAlex App\nHome\nStart\nAI\nHow-to\nTutorials\nAccess\nData\nAPI\nApp\nOverview\nAuthentication\nError Handling\nLLM Quick Reference\nQuerying\nFilter\nSearch\nSemantic Search\nSort\nGroup\nPage through Results\nSelect Fields\nGet Singleton\nAutocomplete\nOQL API\nEndpoints\nOverview\nCuration & special\nAuthor Curation\nCollections\nAlerts and saved searches\nTag Aboutness\nReference\nDeprecations\nAPI\nEndpoints\nEndpoints Overview\nEvery OpenAlex entity has a REST endpoint under\nhttps://api.openalex.org/\n. They all work the same way: request the plural path for a\nlist\n(filter, search, sort, group, page), or add an ID for a\nsingle\nentity. The query mechanics are the same across every endpoint — see\nFiltering\n,\nSearching\n,\nSorting\n,\nGrouping\n,\nPaging\n, and\nSelecting fields\n.\nThis page is the index. What each entity\nis\n, and what every field on it\nmeans\n, lives on its\nEntities\npage — follow the links.\nEntity endpoints\nEndpoint\nList / single\nWhat it returns\n/works\n/works\n·\n/works/W…\nWorks\n— scholarly documents\n/authors\n/authors\n·\n/authors/A…\nAuthors\n— the people who create works\n/sources\n/sources\n·\n/sources/S…\nSources\n— journals, conferences, repositories\n/institutions\n/institutions\n·\n/institutions/I…\nInstitutions\n— universities, companies, and more\n/publishers\n/publishers\n·\n/publishers/P…\nPublishers\n— the organizations behind sources\n/funders\n/funders\n·\n/funders/F…\nFunders\n— research funders\n/awards\n/awards\n·\n/awards/G…\nAwards\n— specific grants\nComponent endpoints\nComponent\nentities are parts of a work. They have no minted OpenAlex ID, but two of them have their own list endpoints; locations are addressed by a namespaced id (\ndoi:…\n,\npmh:…\n,\npmid:…\n,\nmag:…\n) rather than a letter-prefixed one.\nEndpoint\nList / single\nWhat it returns\n/locations\n/locations\n·\n/locations/doi:…\nLocations\n— every harvested copy of a work, one row per copy\n/raw-affiliation-strings\n/raw-affiliation-strings\nRaw affiliation strings\n— distinct affiliation strings as printed\nAboutness endpoints\nEndpoint\nWhat it returns\n/topics\nTopics\n— ~4,500 fine-grained subjects\n/subfields\nSubfields\n— 252 mid-level subjects\n/fields\nFields\n— 26 broad disciplines\n/domains\nDomains\n— the 4 top-level branches\n/keywords\nKeywords\n— short topic-derived phrases\n/sdgs\nSDGs\n— the 17 UN Sustainable Development Goals\n/study-designs\nStudy designs\n: the 7 designs a work’s research can have (randomized controlled trial, systematic review, …)\n/concepts\nConcepts\n(deprecated — use Topics)\nVocabulary endpoints\nEndpoint\nWhat it returns\n/work-types\nWork types\n/source-types\nSource types\n/institution-types\nInstitution types\n/countries\nCountries\n/continents\nContinents\n/languages\nLanguages\n/licenses\nLicenses\n/indexes\nIndexes\n/source-lists\nSource lists\nSpecial-purpose endpoints\nEndpoint\nWhat it does\n/autocomplete/{entity}\nFast type-ahead suggestions — see\nAutocomplete\n/text\nTag arbitrary text with topics and keywords — see\nTag Aboutness\n/collections\nCollections\n: list the public ones (no key) and your own (filter, search, sort, group), create, read, share and change them and their members (no credits) — see\nCollections API\n/curations\nSubmit corrections\n(on\nuser.openalex.org\n)\n— see\nAuthor curation\nand\nCurations\n/saved-searches\nSave searches and set email alerts for new works (no credits) — see\nAlerts and saved searches\nOQL and OQO\nBeyond REST, OpenAlex answers the same queries through\nOQL\n(a readable query language) and its machine-readable twin\nOQO\n. Every query surface — REST, OQL, the web builder — transpiles to the same OQO under the hood; see\nQuerying\n.\nLast updated\nOctober 3, 2026\nView as Markdown\nOn this page\nEntity endpoints\nComponent endpoints\nAboutness endpoints\nVocabulary endpoints\nSpecial-purpose endpoints\nOQL and OQO",
+  "links": [
+    {
+      "label": "OpenAlex Help",
+      "href": "/"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Start",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "AI",
+      "href": "/how-to/ai-assistants/"
+    },
+    {
+      "label": "How-to",
+      "href": "/how-to/"
+    },
+    {
+      "label": "Tutorials",
+      "href": "/tutorials/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "OpenAlex App",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Start",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "AI",
+      "href": "/how-to/ai-assistants/"
+    },
+    {
+      "label": "How-to",
+      "href": "/how-to/"
+    },
+    {
+      "label": "Tutorials",
+      "href": "/tutorials/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "App",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Overview",
+      "href": "/api/"
+    },
+    {
+      "label": "Authentication",
+      "href": "/api/authentication/"
+    },
+    {
+      "label": "Error Handling",
+      "href": "/api/errors/"
+    },
+    {
+      "label": "LLM Quick Reference",
+      "href": "/api/llm-quick-reference/"
+    },
+    {
+      "label": "Filter",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "Search",
+      "href": "/api/searching/"
+    },
+    {
+      "label": "Semantic Search",
+      "href": "/api/semantic-search/"
+    },
+    {
+      "label": "Sort",
+      "href": "/api/sorting/"
+    },
+    {
+      "label": "Group",
+      "href": "/api/grouping/"
+    },
+    {
+      "label": "Page through Results",
+      "href": "/api/paging/"
+    },
+    {
+      "label": "Select Fields",
+      "href": "/api/selecting-fields/"
+    },
+    {
+      "label": "Get Singleton",
+      "href": "/api/get-single-entities/"
+    },
+    {
+      "label": "Autocomplete",
+      "href": "/api/autocomplete/"
+    },
+    {
+      "label": "OQL API",
+      "href": "/api/oql/"
+    },
+    {
+      "label": "Overview",
+      "href": "/api/endpoints/"
+    },
+    {
+      "label": "Author Curation",
+      "href": "/api/author-curation/"
+    },
+    {
+      "label": "Collections",
+      "href": "/api/collections/"
+    },
+    {
+      "label": "Alerts and saved searches",
+      "href": "/api/alerts/"
+    },
+    {
+      "label": "Tag Aboutness",
+      "href": "/api/tag-aboutness/"
+    },
+    {
+      "label": "Deprecations",
+      "href": "/api/deprecations/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "Filtering",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "Searching",
+      "href": "/api/searching/"
+    },
+    {
+      "label": "Sorting",
+      "href": "/api/sorting/"
+    },
+    {
+      "label": "Grouping",
+      "href": "/api/grouping/"
+    },
+    {
+      "label": "Paging",
+      "href": "/api/paging/"
+    },
+    {
+      "label": "Selecting fields",
+      "href": "/api/selecting-fields/"
+    },
+    {
+      "label": "Entities",
+      "href": "/data/"
+    },
+    {
+      "label": "Works",
+      "href": "/data/works/"
+    },
+    {
+      "label": "Authors",
+      "href": "/data/authors/"
+    },
+    {
+      "label": "Sources",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "Institutions",
+      "href": "/data/institutions/"
+    },
+    {
+      "label": "Publishers",
+      "href": "/data/publishers/"
+    },
+    {
+      "label": "Funders",
+      "href": "/data/funders/"
+    },
+    {
+      "label": "Awards",
+      "href": "/data/awards/"
+    },
+    {
+      "label": "Component",
+      "href": "/data/component/"
+    },
+    {
+      "label": "Locations",
+      "href": "/data/locations/"
+    },
+    {
+      "label": "Raw affiliation strings",
+      "href": "/data/raw-affiliation-strings/"
+    },
+    {
+      "label": "Topics",
+      "href": "/data/topics/"
+    },
+    {
+      "label": "Subfields",
+      "href": "/data/subfields/"
+    },
+    {
+      "label": "Fields",
+      "href": "/data/fields/"
+    },
+    {
+      "label": "Domains",
+      "href": "/data/domains/"
+    },
+    {
+      "label": "Keywords",
+      "href": "/data/keywords/"
+    },
+    {
+      "label": "SDGs",
+      "href": "/data/sdgs/"
+    },
+    {
+      "label": "Study designs",
+      "href": "/data/study-designs/"
+    },
+    {
+      "label": "Concepts",
+      "href": "/data/concepts/"
+    },
+    {
+      "label": "Work types",
+      "href": "/data/work-types/"
+    },
+    {
+      "label": "Source types",
+      "href": "/data/source-types/"
+    },
+    {
+      "label": "Institution types",
+      "href": "/data/institution-types/"
+    },
+    {
+      "label": "Countries",
+      "href": "/data/countries/"
+    },
+    {
+      "label": "Continents",
+      "href": "/data/continents/"
+    },
+    {
+      "label": "Languages",
+      "href": "/data/languages/"
+    },
+    {
+      "label": "Licenses",
+      "href": "/data/licenses/"
+    },
+    {
+      "label": "Indexes",
+      "href": "/data/indexes/"
+    },
+    {
+      "label": "Source lists",
+      "href": "/data/source-lists/"
+    },
+    {
+      "label": "Autocomplete",
+      "href": "/api/autocomplete/"
+    },
+    {
+      "label": "Tag Aboutness",
+      "href": "/api/tag-aboutness/"
+    },
+    {
+      "label": "Collections",
+      "href": "/data/collections/"
+    },
+    {
+      "label": "Collections API",
+      "href": "/api/collections/"
+    },
+    {
+      "label": "Author curation",
+      "href": "/api/author-curation/"
+    },
+    {
+      "label": "Curations",
+      "href": "/data/curations/"
+    },
+    {
+      "label": "Alerts and saved searches",
+      "href": "/api/alerts/"
+    },
+    {
+      "label": "OQL",
+      "href": "/access/oql/"
+    },
+    {
+      "label": "OQO",
+      "href": "/access/oqo-schema/"
+    },
+    {
+      "label": "Querying",
+      "href": "/access/querying/"
+    },
+    {
+      "label": "View as Markdown",
+      "href": "/api/endpoints.md"
+    },
+    {
+      "label": "Entity endpoints",
+      "href": "#entity-endpoints"
+    },
+    {
+      "label": "Component endpoints",
+      "href": "#component-endpoints"
+    },
+    {
+      "label": "Aboutness endpoints",
+      "href": "#aboutness-endpoints"
+    },
+    {
+      "label": "Vocabulary endpoints",
+      "href": "#vocabulary-endpoints"
+    },
+    {
+      "label": "Special-purpose endpoints",
+      "href": "#special-purpose-endpoints"
+    },
+    {
+      "label": "OQL and OQO",
+      "href": "#oql-and-oqo"
+    }
+  ]
+}

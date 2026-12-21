@@ -1,0 +1,120 @@
+{
+  "key": "biorxiv_medrxiv",
+  "url": "https://api.biorxiv.org/",
+  "checked_at_utc": "2026-11-05T06:58:15.487979+00:00",
+  "status": 200,
+  "final_url": "https://api.biorxiv.org/",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "bioRxiv API",
+  "text": "bioRxiv API\nAPI\n|\nReports\nbioRxiv API Summary\nReports Page\nA set of reports is available\nhere\n.\nContent detail\nThe format of the endpoint is\nhttps://api.biorxiv.org/details/[server]/[interval]/[cursor]/[format]\nor\nhttps://api.biorxiv.org/details/[server]/[DOI]/na/[format]\nwhere 'interval' can be 1) two YYYY-MM-DD dates separted by '/' and 'cursor' is the start point which defaults to 0 if not supplied, or 2) a numeric value for the N most recent posts, or 3) a numeric with the letter 'd' for the most recent N days of posts.\nWhere metadata for multiple papers is returned, results are paginated with 30 papers served in a call. The 'cursor' value can be used to iterate through the result.\nFor instance,\nhttps://api.biorxiv.org/details/biorxiv/2018-08-21/2018-08-28/45\nwill output \t\r\n30 results (if that many remain) within the date range of 2018-08-21 to 2018-08-28 beginning from result 45 for biorxiv.\nhttps://api.biorxiv.org/details/medrxiv/2020-03-21/2020-03-24/45\nwill output \t\r\n30 results (if that many remain) within the date range of 2020-03-21 to 2020-03-24 beginning from result 45 for medrxiv.\nThese date range endpoints will also accept a querystring paramater for subject category. The subject category can either be URL-encoded or can have underscore substituted for spaces in the category name. For instance,\nhttps://api.biorxiv.org/details/biorxiv/2025-03-21/2025-03-28?category=cell_biology\nwill output metadata for Cell Biology for the specified interval and\nhttps://api.biorxiv.org/details/medrxiv/2025-03-21/2025-03-28?category=cardiovascular%20medicine\nwill do the same for Cardiovascular Medicine.\nhttps://api.biorxiv.org/details/[server]/[DOI]/na/[format]\nreturns detail for a single manuscript.\r\nFor instance,\nhttps://api.biorxiv.org/details/medrxiv/10.1101/2020.09.09.20191205\nwill output \t\r\nmetadata for the medrxiv paper with DOI 10.1101/339747.\nThe 'messages' array in the output provides information about what is being displayed, including\r\ncursor value, count of all items and count of new papers for the requested interval.\nAvailable formats are\nJSON\n(json),\nXML\n(OAI-PMH XML) and HTML.\nThe following metadata elements are returned:\ndoi\ntitle\nauthors\nauthor_corresponding\nauthor_corresponding_institution\ndate\nversion\ntype\nlicense\ncategory\njats xml path\nabstract\npublished\nserver\nPreprint published article detail for specified server (bioRxiv or medRxiv)\nThe format of the endpoint is\nhttps://api.biorxiv.org/pubs/[server]/[interval]/[cursor]\nor https://api.biorxiv.org/pubs/[server]/[DOI]/na/[format]. The help documentation\r\nis here:\nhttps://api.biorxiv.org/pubs/help\n.\nwhere 'server' can be either 'bioRxiv' or 'medRxiv' and 'interval' can be 1) two YYYY-MM-DD dates separted by '/' and 'cursor' is the start point which defaults to 0 if not supplied, or 2) a numeric value for the N most recent published articles, or 3) a numeric with the letter 'd' for the most recent N days of articles.\nResults are paginated with 100 articles served in a call. The 'cursor' value can be used to iterate through the result.\nFor instance,\nhttps://api.biorxiv.org/pubs/medrxiv/2020-03-01/2020-03-30/5\nwill output \t\r\nmetadata for the published version of the 100 medRxiv papers (if that many remain) published within the date range of 2020-03-01 to 2020-03-30 beginning from article 5.\nhttps://api.biorxiv.org/pubs/biorxiv/2020-03-01/2020-03-30/5\nwill do the same for bioRxiv papers for that period.\nhttps://api.biorxiv.org/pubs/[server]/[DOI]/na/[format]\nreturns detail for a single manuscript.\r\nFor instance,\nhttps://api.biorxiv.org/pubs/medrxiv/10.1101/2021.04.29.21256344\nwill output \t\r\npublication metadata for the biorxiv paper with DOI 10.1101/2021.04.29.21256344. Conversely,\nhttps://api.biorxiv.org/pubs/medrxiv/10.1371/journal.pone.0256482\nwill output \t\r\npublication metadata for the biorxiv paper with published DOI 10.1371/journal.pone.0256482.\nThe 'messages' array in the output provides information about what is being displayed, including\r\ncursor value and count of items for the requested interval.\nThe following metadata elements are returned:\nbiorxiv_doi\npublished_doi\npublished_journal\npreprint_platform\npreprint_title\npreprint_authors\npreprint_category\npreprint_date\npublished_date\npreprint_abstract\npreprint_author_corresponding\npreprint_author_corresponding_institution\nPublished article detail (bioRxiv only)\nThe format of the endpoint is\nhttps://api.biorxiv.org/pub/[interval]/[cursor][format]\nwhere 'interval' can be 1) two YYYY-MM-DD dates separted by '/' and 'cursor' is the start point which defaults to 0 if not supplied, or 2) a numeric value for the N most recent published articles, or 3) a numeric with the letter 'd' for the most recent N days of articles.\nResults are paginated with 100 articles served in a call. The 'cursor' value can be used to iterate through the result.\nFor instance,\nhttps://api.biorxiv.org/pub/2017-08-21/2017-08-28/30\nwill output \t\r\n100 articles (if that many remain) within the date range of 2018-08-21 to 2018-08-28 beginning from article 30.\nThe 'messages' array in the output provides information about what is being displayed, including\r\ncursor value and count of items for the requested interval.\nThe default output format is JSON and CSV download is also available, eg\nhttps://api.biorxiv.org/pub/2017-08-21/2017-08-28/30/csv\n.\nThe following metadata elements are returned:\nbiorxiv_doi\npublished_doi\npreprint_title\npreprint_category\npreprint_date\npublished_date\nPublisher article detail\nThis endpoint returns information about bioRxiv papers that have been published by a specific publisher.\r\nThe format of the endpoint is\nhttps://api.biorxiv.org/publisher/[publisher prefix]/[interval]/[cursor]\nThe publisher parameter is the publisher prefix, which is a string of the publisher prefix, eg '10.15252' (prior to any slash).\n'interval' can be 1) two YYYY-MM-DD dates separted by '/' and 'cursor' is the start point which defaults to 0 if not supplied, or 2) a numeric value for the N most recent published articles, or 3) a numeric with the letter 'd' for the most recent N days of articles.\nResults are paginated with 100 articles served in a call. The 'cursor' value can be used to iterate through the result.\nFor instance,\nhttps://api.biorxiv.org/publisher/10.15252/2018-01-01/2019-01-01/0\nwill output \t\r\n100 articles (if that many remain) within the date range of 2018-08-21 to 2018-08-28 beginning from article 1 for biorxiv papers published with any DOI that begins with the publisher prefix '10.15252'.\nThe 'messages' array in the output provides information about what is being displayed, including\r\ncursor value and count of items for the requested interval.\nThe following metadata elements are returned:\nbiorxiv_doi\npublished_doi\npreprint_title\npreprint_category\npreprint_date\npublished_date\nbioRxiv content metadata filtered by funder ROR ID\nThe format of the endpoint is\nhttps://api.biorxiv.org/funder/[server]/[interval]/[funder ROR ID]/[cursor]/[format]\nwhere\n'funder ROR ID'\nmust be provided. The API accepts the 9 character unique string that concludes the ROR ID as described here:\nhttps://ror.readme.io/docs/identifier\n. For instance, for the the full identifier, https://ror.org/02mhbdp94, the string that this API endpoint accepts is '02mhbdp94', \r\nwhich is the portion of the identifier following the final forward slash. A specific funder identifier can be found using the ROR search page,\nhttps://ror.org/search\n, or other resources on the ROR site.\n'Interval' can be: 1) two YYYY-MM-DD dates separted by '/' with the first no earlier than 2025-04-10 (the inception date for funder metadata in the submission system); and 'cursor' is the start point \r\nwhich defaults to 0 if not supplied, or 2) a numeric value for the N most recent posts, or 3) a numeric with the letter 'd' for the most recent N days of posts.\nWhere metadata for multiple papers is returned, results are paginated with 100 papers served in a call. The 'cursor' value can be used to iterate through the result.\nFor instance,\nhttps://api.biorxiv.org/funder/biorxiv/2025-04-10/2025-07-10/00k4n6c32/45\nwill output \t\r\n100 results (if that many remain) within the date range of 2025-04-10 to 2025-07-10 beginning from result 45 for bioRxiv papers with funding declaration of European Commission.\nThese date range endpoints will also accept a querystring paramater for subject category. The subject category can either be URL-encoded or can have underscore substituted for spaces in the category name. For instance,\nhttps://api.biorxiv.org/details/biorxiv/2025-04-10/2025-07-10/00k4n6c32/?category=cell_biology\nwill output metadata for bioRxiv Cell Biology papers with funding declaration of European Commission\r\nfor the specified interval.\nThe help documentation\r\nis here:\nhttps://api.biorxiv.org/funder/help\n.\nThe 'messages' array in the output provides information about what is being displayed, including\r\ncursor value, count of all items and count of new papers for the requested interval.\nAvailable formats are\nJSON\n(json), and\nXML\n(OAI-PMH XML).\nThe following metadata elements are returned:\ndoi\ntitle\nauthors\nauthor_corresponding\nauthor_corresponding_institution\ndate\nversion\ntype\nlicense\ncategory\njats xml path\nabstract\nfunder\nname\nid\nid-type\naward\npublished\nserver\nContent Summary Statistics\nThe format of the endpoint is\nhttps://api.biorxiv.org/sum/[interval]/[format]\nwhere 'interval' can equal 'm' (monthly) or 'y' (yearly).\nFor instance,\nhttps://api.biorxiv.org/sum/m\nwill output \t\r\nmonthly new and revised paper interval and cumulative counts.\nThe default format is JSON. A value of 'csv' will force the output to download as\r\na CSV file, eg\nhttps://api.biorxiv.org/sum/m/csv\nThe following metadata elements are returned:\nmonth\nnew_papers\nnew_papers_cumulative\nrevised_papers\npreprint_date\nrevised_papers_cumulative\nUsage Summary Statistics\nThe format of the endpoint is\nhttps://api.biorxiv.org/usage/[interval]/[server]/[format]\nwhere 'interval' can equal 'm' (monthly) or 'y' (yearly).\nFor instance,\nhttps://api.biorxiv.org/usage/m/biorxiv\nwill output \t\r\nmonthly usage counts for bioRxiv abstract views, full text views and PDF downloads.\nhttps://api.biorxiv.org/usage/m/medrxiv\nwill output \t\r\nmonthly usage counts for medRxiv abstract views, full text views and PDF downloads.\nThe default format is JSON. A value of 'csv' will force the output to download as\r\na CSV file, eg\nhttps://api.biorxiv.org/usage/m/biorxiv/csv\nThe following metadata elements are returned:\nmonth\nabstract_views\nfull_text_views\npdf_downloads\nabstract_cumulative\nfull_text_cumulative\npdf_cumulative",
+  "links": [
+    {
+      "label": "API",
+      "href": "/"
+    },
+    {
+      "label": "Reports",
+      "href": "/reports"
+    },
+    {
+      "label": "",
+      "href": "/"
+    },
+    {
+      "label": "here",
+      "href": "/reports"
+    },
+    {
+      "label": "https://api.biorxiv.org/details/biorxiv/2018-08-21/2018-08-28/45",
+      "href": "https://api.biorxiv.org/details/biorxiv/2018-08-21/2018-08-28/45"
+    },
+    {
+      "label": "https://api.biorxiv.org/details/medrxiv/2020-03-21/2020-03-24/45",
+      "href": "https://api.biorxiv.org/details/medrxiv/2020-03-21/2020-03-24/45"
+    },
+    {
+      "label": "https://api.biorxiv.org/details/biorxiv/2025-03-21/2025-03-28?category=cell_biology",
+      "href": "https://api.biorxiv.org/details/biorxiv/2025-03-21/2025-03-28?category=cell_biology"
+    },
+    {
+      "label": "https://api.biorxiv.org/details/medrxiv/2025-03-21/2025-03-28?category=cardiovascular%20medicine",
+      "href": "https://api.biorxiv.org/details/medrxiv/2025-03-21/2025-03-28?category=cardiovascular%20medicine"
+    },
+    {
+      "label": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.09.09.20191205",
+      "href": "https://api.biorxiv.org/details/medrxiv/10.1101/2020.09.09.20191205"
+    },
+    {
+      "label": "https://api.biorxiv.org/pubs/help",
+      "href": "https://api.biorxiv.org/pubs/help"
+    },
+    {
+      "label": "https://api.biorxiv.org/pubs/medrxiv/2020-03-01/2020-03-30/5",
+      "href": "https://api.biorxiv.org/pubs/medrxiv/2020-03-01/2020-03-30/5"
+    },
+    {
+      "label": "https://api.biorxiv.org/pubs/biorxiv/2020-03-01/2020-03-30/5",
+      "href": "https://api.biorxiv.org/pubs/biorxiv/2020-03-01/2020-03-30/5"
+    },
+    {
+      "label": "https://api.biorxiv.org/pubs/medrxiv/10.1101/2021.04.29.21256344",
+      "href": "https://api.biorxiv.org/pubs/medrxiv/10.1101/2021.04.29.21256344"
+    },
+    {
+      "label": "https://api.biorxiv.org/pubs/medrxiv/10.1371/journal.pone.0256482",
+      "href": "https://api.biorxiv.org/pubs/medrxiv/10.1371/journal.pone.0256482"
+    },
+    {
+      "label": "https://api.biorxiv.org/pub/2017-08-21/2017-08-28/30",
+      "href": "https://api.biorxiv.org/pub/2017-08-21/2017-08-28/30"
+    },
+    {
+      "label": "https://api.biorxiv.org/publisher/10.15252/2018-01-01/2019-01-01/0",
+      "href": "https://api.biorxiv.org/publisher/10.15252/2018-01-01/2019-01-01/0"
+    },
+    {
+      "label": "'funder ROR ID'",
+      "href": "https://ror.org/"
+    },
+    {
+      "label": "https://ror.readme.io/docs/identifier",
+      "href": "https://ror.readme.io/docs/identifier"
+    },
+    {
+      "label": "https://ror.org/search",
+      "href": "https://ror.org/search"
+    },
+    {
+      "label": "https://api.biorxiv.org/funder/biorxiv/2025-04-10/2025-07-10/00k4n6c32/45",
+      "href": "https://api.biorxiv.org/funder/biorxiv/2025-04-10/2025-07-10/00k4n6c32/45"
+    },
+    {
+      "label": "https://api.biorxiv.org/details/biorxiv/2025-04-10/2025-07-10/00k4n6c32/?category=cell_biology",
+      "href": "https://api.biorxiv.org/funder/biorxiv/2025-04-10/2025-07-10/00k4n6c32/?category=cell_biology"
+    },
+    {
+      "label": "https://api.biorxiv.org/funder/help",
+      "href": "https://api.biorxiv.org/funder/help"
+    },
+    {
+      "label": "https://api.biorxiv.org/sum/m",
+      "href": "https://api.biorxiv.org/sum/m"
+    },
+    {
+      "label": "https://api.biorxiv.org/sum/m/csv",
+      "href": "https://api.biorxiv.org/sum/m/csv"
+    },
+    {
+      "label": "https://api.biorxiv.org/usage/m/biorxiv",
+      "href": "https://api.biorxiv.org/usage/m/biorxiv"
+    },
+    {
+      "label": "https://api.biorxiv.org/usage/m/medrxiv",
+      "href": "https://api.biorxiv.org/usage/m/medrxiv"
+    },
+    {
+      "label": "https://api.biorxiv.org/usage/m/biorxiv/csv",
+      "href": "https://api.biorxiv.org/usage/m/biorxiv/csv"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+@use '../mixins/utils.scss' as *;
+
+$layout: (
+  'navbar': (
+    'height': 66px,
+    'background-color': var(--ml-bg-head),
+    'backdrop-blur': blur(16px),
+    'border-color': var(--ml-border-info),
+    'box-shadow': 0 4px 12px var(--ml-shadow-btn),
+    'icon-width': 24px,
+    'icon-height': 24px,
+    'button-width': 40px,
+    'button-height': 35px,
+    'popover-width': 120px,
+  ),
+  'sidebar': (
+    'width': 270px,
+    'padding-left': 20px,
+    'item-margin-right': 16px,
+    'item-border-radius': 8px,
+    'item-height': 24px,
+    'item-gap': 8px,
+    'logo-height': 40px
+  )
+);

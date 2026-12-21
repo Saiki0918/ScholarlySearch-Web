@@ -1,0 +1,24 @@
+{
+  "key": "dblp_faq",
+  "url": "https://dblp.org/faq/",
+  "checked_at_utc": "2026-11-05T07:01:57.091512+00:00",
+  "status": 202,
+  "final_url": "https://dblp.org/faq/",
+  "content_type": "text/html; charset=utf-8",
+  "title": "Making sure you're not a bot!",
+  "text": "Making sure you're not a bot!\nMaking sure you're not a bot!\nLoading...\nPlease wait a moment while we ensure the security of your connection.\nProtected by\nAnubis\nFrom\nTecharo\n. Made with ❤️ in 🇨🇦.\nMascot design by\nCELPHASE\n.\nThis website is running Anubis version\nv1.27.0\n.",
+  "links": [
+    {
+      "label": "Anubis",
+      "href": "https://github.com/TecharoHQ/anubis"
+    },
+    {
+      "label": "Techaro",
+      "href": "https://techaro.lol"
+    },
+    {
+      "label": "CELPHASE",
+      "href": "https://bsky.app/profile/celphase.bsky.social"
+    }
+  ]
+}

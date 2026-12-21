@@ -1,0 +1,22 @@
+[
+  ["openalex", "https://help.openalex.org/api/"],
+  ["crossref", "https://github.com/CrossRef/rest-api-doc"],
+  ["arxiv", "https://info.arxiv.org/help/api/user-manual.html"],
+  ["epmc", "https://www.ebi.ac.uk/europepmc/webservices/rest/"],
+  ["epmc_help", "https://europepmc.org/Help"],
+  ["pubmed", "https://pubmed.ncbi.nlm.nih.gov/help/"],
+  ["pubmed_eutils", "https://www.ncbi.nlm.nih.gov/books/NBK25501/"],
+  ["dblp", "https://dblp.org/faq/How+to+use+the+dblp+search+API.html"],
+  ["doaj", "https://doaj.org/api/v4/docs"],
+  ["osf", "https://developer.osf.io/"],
+  ["hal", "https://api.archives-ouvertes.fr/docs/search"],
+  ["zenodo", "https://developers.zenodo.org/"],
+  ["biorxiv_medrxiv", "https://api.biorxiv.org/"],
+  ["chemrxiv", "https://chemrxiv.org/engage/chemrxiv/public-api/v1"],
+  ["researchsquare", "https://www.researchsquare.com/"],
+  ["psyarxiv", "https://psyarxiv.com/"],
+  ["socarxiv", "https://socopen.org/"],
+  ["osf_search", "https://developer.osf.io/#tag/Search"],
+  ["doaj_help", "https://doaj.org/docs/api/"],
+  ["pubmed_pubtypes", "https://www.nlm.nih.gov/mesh/pubtypes.html"]
+]

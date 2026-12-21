@@ -1,0 +1,6 @@
+{
+  "key": "dblp_author_api",
+  "url": "https://dblp.org/search/author/api?q=Knuth&format=json&h=1",
+  "checked_at_utc": "2026-11-05T07:10:12.121033+00:00",
+  "error": "ReadTimeout"
+}

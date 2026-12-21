@@ -1,0 +1,240 @@
+{
+  "key": "hal_ref",
+  "url": "https://api.archives-ouvertes.fr/docs/ref",
+  "checked_at_utc": "2026-11-05T07:00:07.744240+00:00",
+  "status": 200,
+  "final_url": "https://api.archives-ouvertes.fr/docs/ref",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "Référentiels | API Archive Ouverte HAL",
+  "text": "Référentiels | API Archive Ouverte HAL\nToggle navigation\nRéférentiels\nDocumentation\nRéférentiels\nListe des référentiels\nanrproject\nProjets ANR\nRéférentiel des projets ANR\ndocumentation\nURL : /ref/anrproject\nauthor\nAuteurs\nRéférentiel des auteurs\ndocumentation\nURL : /ref/author\nauthorstructure\nAffiliation des auteurs\nAffiliation des auteurs aux structures dans les ressources de HAL\ndocumentation\nURL : /search/authorstructure\neuropeanproject\nProjets européens\nRéférentiel des projets européens\ndocumentation\nURL : /ref/europeanproject\ndoctype\nTypes de documents\nRéférentiel des types de documents\ndocumentation\nURL : /ref/doctype\ndomain\nDomaines\nRéférentiel des domaines\ndocumentation\nURL : /ref/domain\ninstance\nInstances de portail\nRéférentiel des instances de portail de HAL\ndocumentation\nURL : /ref/instance\njournal\nRevues\nRéférentiel des revues\ndocumentation\nURL : /ref/journal\nmetadata\nMétadonnées\nRéférentiel des métadonnées\ndocumentation\nURL : /ref/metadata\nmetadatalist\nListe de métadonnées\nRéférentiel des listes de métadonnées\ndocumentation\nURL : /ref/metadatalist\nstructure\nStructures de recherche\nRéférentiel des structures de recherche\ndocumentation\nURL : /ref/structure\nPrésentation\nL'interrogation des référentiels de HAL est disponible via notre API. Pour cela\n\tvous devez construire une URL à partir de vos critères de recherche. Le début\n\tde l'URL aura la forme :\nhttp://api.archives-ouvertes.fr/ref/\nIl est nécessaire de préciser dans l'URL sur quel référentiel de données la requête va\n\tporter\nExemples\nhttp://api.archives-ouvertes.fr/ref/\nanrproject\nhttp://api.archives-ouvertes.fr/ref/\nauthor\nhttp://api.archives-ouvertes.fr/search/\nauthorstructure\n/?firstName_t=jean&lastName_t=dupont&wt=xml\nhttp://api.archives-ouvertes.fr/ref/\neuropeanproject\nhttp://api.archives-ouvertes.fr/ref/\ndoctype\nhttp://api.archives-ouvertes.fr/ref/\ndomain\nhttp://api.archives-ouvertes.fr/ref/\ninstance\nhttp://api.archives-ouvertes.fr/ref/\njournal\nhttp://api.archives-ouvertes.fr/ref/\nmetadata\nhttp://api.archives-ouvertes.fr/ref/\nmetadatalist\nhttp://api.archives-ouvertes.fr/ref/\nstructure\nVoir la documentation de chaque référentiel pour les paramètres de recherche et les exemples.\nExemple de requête avec\ncurl\ncurl '\nhttp://api.archives-ouvertes.fr/ref/journal/?q=text:communication&wt=xml&indent=true&rows=5\n'\nRésultat :\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n\n<lst name=\"responseHeader\">\n  <int name=\"status\">0</int>\n  <int name=\"QTime\">0</int>\n  <lst name=\"params\">\n    <str name=\"fl\">docid,label_s</str>\n    <str name=\"indent\">true</str>\n    <str name=\"q\">text:communication</str>\n    <str name=\"wt\">xml</str>\n    <str name=\"rows\">5</str>\n  </lst>\n</lst>\n<result name=\"response\" numFound=\"605\" start=\"0\">\n  <doc>\n    <int name=\"docid\">25731</int>\n    <str name=\"label_s\">Communication</str></doc>\n  <doc>\n    <int name=\"docid\">23952</int>\n    <str name=\"label_s\">Speech Communication</str></doc>\n  <doc>\n    <int name=\"docid\">34605</int>\n    <str name=\"label_s\">Optics Communication</str></doc>\n  <doc>\n    <int name=\"docid\">37976</int>\n    <str name=\"label_s\">communication terminals</str></doc>\n  <doc>\n    <int name=\"docid\">57069</int>\n    <str name=\"label_s\">Physical Communication</str></doc>\n</result>\n</response>\nRecherche de revues qui contiennent le terme\ncommunication\n, le nombre de résultats est limité à 5, au format XML indenté.\nContact\nSupport\nRessources\nDocumentation\nFAQ\nAPI\nOAI-PMH\nAuréHAL\nHal Monitor\nInformation\nDonnées personnelles\nMentions légales\nAccessibilité\nConformité RGAA\nQuestions juridiques\nJe publie, quels sont mes droits ?\nSherpa Romeo\nPortails\nListe des portails\nHAL SHS\nHAL Thèses\nmediHAL\nCCSD\nCCSD\nepisciences.org\nsciencesconf.org",
+  "links": [
+    {
+      "label": "",
+      "href": "https://hal.archives-ouvertes.fr"
+    },
+    {
+      "label": "Documentation",
+      "href": "/docs"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/anrproject"
+    },
+    {
+      "label": "URL : /ref/anrproject",
+      "href": "//api.archives-ouvertes.fr/ref/anrproject"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/author"
+    },
+    {
+      "label": "URL : /ref/author",
+      "href": "//api.archives-ouvertes.fr/ref/author"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/authorstructure"
+    },
+    {
+      "label": "URL : /search/authorstructure",
+      "href": "//api.archives-ouvertes.fr/search/authorstructure"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/europeanproject"
+    },
+    {
+      "label": "URL : /ref/europeanproject",
+      "href": "//api.archives-ouvertes.fr/ref/europeanproject"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/doctype"
+    },
+    {
+      "label": "URL : /ref/doctype",
+      "href": "//api.archives-ouvertes.fr/ref/doctype"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/domain"
+    },
+    {
+      "label": "URL : /ref/domain",
+      "href": "//api.archives-ouvertes.fr/ref/domain"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/instance"
+    },
+    {
+      "label": "URL : /ref/instance",
+      "href": "//api.archives-ouvertes.fr/ref/instance"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/journal"
+    },
+    {
+      "label": "URL : /ref/journal",
+      "href": "//api.archives-ouvertes.fr/ref/journal"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/metadata"
+    },
+    {
+      "label": "URL : /ref/metadata",
+      "href": "//api.archives-ouvertes.fr/ref/metadata"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/metadatalist"
+    },
+    {
+      "label": "URL : /ref/metadatalist",
+      "href": "//api.archives-ouvertes.fr/ref/metadatalist"
+    },
+    {
+      "label": "documentation",
+      "href": "/docs/ref/resource/structure"
+    },
+    {
+      "label": "URL : /ref/structure",
+      "href": "//api.archives-ouvertes.fr/ref/structure"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ anrproject",
+      "href": "http://api.archives-ouvertes.fr/ref/anrproject?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ author",
+      "href": "http://api.archives-ouvertes.fr/ref/author?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/search/ authorstructure /?firstName_t=jean&lastName_t=dupont&wt=xml",
+      "href": "http://api.archives-ouvertes.fr/search/authorstructure/?firstName_t=jean&lastName_t=dupont&wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ europeanproject",
+      "href": "http://api.archives-ouvertes.fr/ref/europeanproject?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ doctype",
+      "href": "http://api.archives-ouvertes.fr/ref/doctype?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ domain",
+      "href": "http://api.archives-ouvertes.fr/ref/domain?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ instance",
+      "href": "http://api.archives-ouvertes.fr/ref/instance?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ journal",
+      "href": "http://api.archives-ouvertes.fr/ref/journal?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ metadata",
+      "href": "http://api.archives-ouvertes.fr/ref/metadata?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ metadatalist",
+      "href": "http://api.archives-ouvertes.fr/ref/metadatalist?wt=xml"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/ structure",
+      "href": "http://api.archives-ouvertes.fr/ref/structure?wt=xml"
+    },
+    {
+      "label": "curl",
+      "href": "http://curl.haxx.se/"
+    },
+    {
+      "label": "http://api.archives-ouvertes.fr/ref/journal/?q=text:communication&wt=xml&indent=true&rows=5",
+      "href": "http://api.archives-ouvertes.fr/ref/journal/?q=text:communication&wt=xml&indent=true&rows=5"
+    },
+    {
+      "label": "Support",
+      "href": "//doc.archives-ouvertes.fr/support"
+    },
+    {
+      "label": "Documentation",
+      "href": "//doc.archives-ouvertes.fr/"
+    },
+    {
+      "label": "FAQ",
+      "href": "//doc.archives-ouvertes.fr/faq"
+    },
+    {
+      "label": "API",
+      "href": "https://api.archives-ouvertes.fr/docs"
+    },
+    {
+      "label": "OAI-PMH",
+      "href": "https://api.archives-ouvertes.fr/docs/oai"
+    },
+    {
+      "label": "AuréHAL",
+      "href": "https://aurehal.archives-ouvertes.fr"
+    },
+    {
+      "label": "Hal Monitor",
+      "href": "https://monitor.hal.science/"
+    },
+    {
+      "label": "Données personnelles",
+      "href": "https://about.hal.science/privacy-policy"
+    },
+    {
+      "label": "Mentions légales",
+      "href": "https://about.hal.science/legal-notice/"
+    },
+    {
+      "label": "Accessibilité",
+      "href": "https://about.hal.science/web-accessibility/"
+    },
+    {
+      "label": "Conformité RGAA",
+      "href": "https://about.hal.science/RGAA-compliance/"
+    },
+    {
+      "label": "Je publie, quels sont mes droits ?",
+      "href": "https://www.ouvrirlascience.fr/je-publie-quels-sont-mes-droits/"
+    },
+    {
+      "label": "Sherpa Romeo",
+      "href": "https://v2.sherpa.ac.uk/romeo/"
+    },
+    {
+      "label": "Liste des portails",
+      "href": "/browse/portal"
+    },
+    {
+      "label": "HAL SHS",
+      "href": "//halshs.archives-ouvertes.fr"
+    },
+    {
+      "label": "HAL Thèses",
+      "href": "//tel.archives-ouvertes.fr"
+    },
+    {
+      "label": "mediHAL",
+      "href": "//medihal.archives-ouvertes.fr"
+    },
+    {
+      "label": "CCSD",
+      "href": "//www.ccsd.cnrs.fr/"
+    },
+    {
+      "label": "episciences.org",
+      "href": "//www.episciences.org/"
+    },
+    {
+      "label": "sciencesconf.org",
+      "href": "//www.sciencesconf.org/"
+    }
+  ]
+}

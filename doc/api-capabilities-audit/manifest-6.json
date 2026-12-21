@@ -1,0 +1,6 @@
+[
+  ["dblp_author_api", "https://dblp.org/search/author/api?q=Knuth&format=json&h=1"],
+  ["dblp_venue_api", "https://dblp.org/search/venue/api?q=Nature&format=json&h=1"],
+  ["dblp_mirror_faq", "https://dblp.uni-trier.de/faq/13501473.html"],
+  ["epmc_tools", "https://api.github.com/repos/EuropePMC/epmc-tools/contents/README.md"]
+]

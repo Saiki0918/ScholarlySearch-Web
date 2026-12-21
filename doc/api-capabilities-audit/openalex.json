@@ -1,0 +1,336 @@
+{
+  "key": "openalex",
+  "url": "https://help.openalex.org/api/",
+  "checked_at_utc": "2026-11-05T06:58:09.805368+00:00",
+  "status": 200,
+  "final_url": "https://help.openalex.org/api/",
+  "content_type": "text/html; charset=utf-8",
+  "title": "API reference | OpenAlex Help Center",
+  "text": "API reference | OpenAlex Help Center\nOpenAlex\nHelp\nSearch help center…\n⌘K\nSearch runs on the deployed site — it’s unavailable in local dev.\nHome\nStart\nAI\nLearn\nHow-to\nTutorials\nReference\nAccess\nData\nAPI\nOpenAlex App\nHome\nStart\nAI\nHow-to\nTutorials\nAccess\nData\nAPI\nApp\nOverview\nAuthentication\nError Handling\nLLM Quick Reference\nQuerying\nFilter\nSearch\nSemantic Search\nSort\nGroup\nPage through Results\nSelect Fields\nGet Singleton\nAutocomplete\nOQL API\nEndpoints\nOverview\nCuration & special\nAuthor Curation\nCollections\nAlerts and saved searches\nTag Aboutness\nReference\nDeprecations\nAPI\nAPI reference\nQuery all of OpenAlex over HTTP — free to start, no key required.\nThe OpenAlex API is a fast, modern REST API over the whole\nOpenAlex dataset\n— a connected graph of works, authors, sources, institutions, topics, and\nmore\n. You can try it right now, no account needed: paste a URL into your browser and you get JSON back.\nEvery entity type is an endpoint (\n/works\n,\n/authors\n,\n/sources\n, …), and you work with each one the same handful of ways:\nlist\n,\nfilter\n,\nsearch\n,\nsort\n,\ngroup\ninto counts,\npage\n, and\nselect\njust the fields you want — or\nfetch a single entity\nby its ID. What each entity and field actually\nmeans\nlives in the\nData reference\n; these pages are the wire mechanics.\nBasic use is free. A\nfree API key\nraises your daily budget 10×, and heavier use is\npay-as-you-go\n. New here? The\nQuickstart\nwalks you through your first real query.\nGood to know\nA few things that surprise people early:\nFilter by IDs, not names.\nNames are ambiguous — “Smith” is thousands of authors, “MIT” several institutions.\nLook up the entity\n, grab its\nOpenAlex ID\n, and filter on that. Already holding a DOI, ORCID, ROR, or ISSN?\nUse it directly\nand skip the lookup.\nNested entities come back\ndehydrated\n— a trimmed stub with just an ID and a display name. Fetch the full record separately when you need the rest.\nBy default you’re querying the curated\ncore corpus\nof 300M+ works. A much larger\nexpansion\n(mostly datasets and repository records, formerly called “XPAC”) is opt-in via the\ncorpus\nparameter, so don’t be startled when\ncorpus=all\nadds roughly 60% more works to your counts.\nEverything is\nsnake_case\n, and all data is\nCC0\n— no license worries, ever.\nPointing an AI agent at the API?\nHand it the\nLLM Quick Reference\n; there’s a machine-readable\nOpenAPI spec\ntoo. If the agent is Claude, the free\nconnector\nskips the API altogether.\nFor the complete endpoint list see the\nEndpoints index\n; for expressive, saveable queries, see\nOQL\n.\nMaking a request\nThe base URL is:\nhttps://api.openalex.org\nSend your key as an\napi_key\nquery parameter (or leave it off to try the API for free — the\nwebsite\nitself runs on these same public endpoints):\ncurl\n\"https://api.openalex.org/works?filter=publication_year:2024,is_oa:true&per_page=10&api_key=YOUR_KEY\"\nThat’s a list-and-filter request: open-access works from 2024, ten per page. See\nAuthentication\nfor keys and rate limits, and the\nQuerying\npages for the full filter, search, sort, group, and paging syntax.\nResponse format\nEvery list endpoint returns the same envelope:\n{\n\"meta\"\n: {\n\"count\"\n:\n286750097\n,\n\"page\"\n:\n1\n,\n\"per_page\"\n:\n25\n,\n\"cost_usd\"\n:\n0.0001\n},\n\"results\"\n: [\n{\n\"id\"\n:\n\"https://openalex.org/W2741809807\"\n,\n\"title\"\n:\n\"...\"\n,\n...\n}\n],\n\"group_by\"\n: []\n}\nField\nDescription\nmeta.count\nTotal results matching your query\nmeta.page\n/\nmeta.per_page\nCurrent page and page size (default 25, max 100)\nmeta.cost_usd\nWhat this single call cost — see\nAuthentication\nresults\nThe array of entity objects\ngroup_by\nAggregation buckets, when you use\ngroup_by\nSecurity\nText fields in OpenAlex (and Unpaywall) records — titles, abstracts, affiliation strings — come from external sources, and we pass them through as-is rather than sanitizing them. If you display or process this text, especially on web pages, follow standard best practice for handling untrusted text: escape it for your output format, or use tools that do it for you (HTML templating engines,\nprepared statements\n). We’ve never seen a malicious payload in OpenAlex or Unpaywall data, but it’s possible in principle, and following best practice is cheap. Good starting points:\nOWASP’s XSS prevention cheat sheet\nand Wikipedia’s overview of\ncode injection\n.\nThis API reference is split into four sections:\nQuerying.\nFilter, search, sort, group, and page through results.\nEndpoints.\nThe full list of endpoints, each linking to its entity page.\nCuration & special.\nCuration, collections, alerts, and special-purpose endpoints.\nReference.\nRetired features and their replacements.\nOn this page\nGood to know\nMaking a request\nResponse format\nSecurity",
+  "links": [
+    {
+      "label": "OpenAlex Help",
+      "href": "/"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Start",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "AI",
+      "href": "/how-to/ai-assistants/"
+    },
+    {
+      "label": "How-to",
+      "href": "/how-to/"
+    },
+    {
+      "label": "Tutorials",
+      "href": "/tutorials/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "OpenAlex App",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Start",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "AI",
+      "href": "/how-to/ai-assistants/"
+    },
+    {
+      "label": "How-to",
+      "href": "/how-to/"
+    },
+    {
+      "label": "Tutorials",
+      "href": "/tutorials/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "App",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Overview",
+      "href": "/api/"
+    },
+    {
+      "label": "Authentication",
+      "href": "/api/authentication/"
+    },
+    {
+      "label": "Error Handling",
+      "href": "/api/errors/"
+    },
+    {
+      "label": "LLM Quick Reference",
+      "href": "/api/llm-quick-reference/"
+    },
+    {
+      "label": "Filter",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "Search",
+      "href": "/api/searching/"
+    },
+    {
+      "label": "Semantic Search",
+      "href": "/api/semantic-search/"
+    },
+    {
+      "label": "Sort",
+      "href": "/api/sorting/"
+    },
+    {
+      "label": "Group",
+      "href": "/api/grouping/"
+    },
+    {
+      "label": "Page through Results",
+      "href": "/api/paging/"
+    },
+    {
+      "label": "Select Fields",
+      "href": "/api/selecting-fields/"
+    },
+    {
+      "label": "Get Singleton",
+      "href": "/api/get-single-entities/"
+    },
+    {
+      "label": "Autocomplete",
+      "href": "/api/autocomplete/"
+    },
+    {
+      "label": "OQL API",
+      "href": "/api/oql/"
+    },
+    {
+      "label": "Overview",
+      "href": "/api/endpoints/"
+    },
+    {
+      "label": "Author Curation",
+      "href": "/api/author-curation/"
+    },
+    {
+      "label": "Collections",
+      "href": "/api/collections/"
+    },
+    {
+      "label": "Alerts and saved searches",
+      "href": "/api/alerts/"
+    },
+    {
+      "label": "Tag Aboutness",
+      "href": "/api/tag-aboutness/"
+    },
+    {
+      "label": "Deprecations",
+      "href": "/api/deprecations/"
+    },
+    {
+      "label": "OpenAlex dataset",
+      "href": "/data/"
+    },
+    {
+      "label": "more",
+      "href": "/data/"
+    },
+    {
+      "label": "list",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "filter",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "search",
+      "href": "/api/searching/"
+    },
+    {
+      "label": "sort",
+      "href": "/api/sorting/"
+    },
+    {
+      "label": "group",
+      "href": "/api/grouping/"
+    },
+    {
+      "label": "page",
+      "href": "/api/paging/"
+    },
+    {
+      "label": "select",
+      "href": "/api/selecting-fields/"
+    },
+    {
+      "label": "fetch a single entity",
+      "href": "/api/get-single-entities/"
+    },
+    {
+      "label": "Data reference",
+      "href": "/data/"
+    },
+    {
+      "label": "free API key",
+      "href": "/api/authentication/"
+    },
+    {
+      "label": "pay-as-you-go",
+      "href": "/access/pricing/"
+    },
+    {
+      "label": "Quickstart",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "Look up the entity",
+      "href": "/how-to/finding-openalex-ids/"
+    },
+    {
+      "label": "OpenAlex ID",
+      "href": "/data/#the-openalex-id-scheme"
+    },
+    {
+      "label": "Use it directly",
+      "href": "/api/get-single-entities/"
+    },
+    {
+      "label": "dehydrated",
+      "href": "/data/#dehydrated-vs-full-objects"
+    },
+    {
+      "label": "core corpus",
+      "href": "/data/works/corpus/"
+    },
+    {
+      "label": "expansion",
+      "href": "/data/works/corpus/"
+    },
+    {
+      "label": "CC0",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "label": "LLM Quick Reference",
+      "href": "/api/llm-quick-reference/"
+    },
+    {
+      "label": "OpenAPI spec",
+      "href": "/openapi.json"
+    },
+    {
+      "label": "connector",
+      "href": "/access/connector/"
+    },
+    {
+      "label": "Endpoints index",
+      "href": "/api/endpoints/"
+    },
+    {
+      "label": "OQL",
+      "href": "/api/oql/"
+    },
+    {
+      "label": "website",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Authentication",
+      "href": "/api/authentication/"
+    },
+    {
+      "label": "Querying",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "Authentication",
+      "href": "/api/authentication/"
+    },
+    {
+      "label": "group_by",
+      "href": "/api/grouping/"
+    },
+    {
+      "label": "prepared statements",
+      "href": "https://en.wikipedia.org/wiki/Prepared_statement"
+    },
+    {
+      "label": "OWASP’s XSS prevention cheat sheet",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "label": "code injection",
+      "href": "https://en.wikipedia.org/wiki/Code_injection"
+    },
+    {
+      "label": "Querying.",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "Endpoints.",
+      "href": "/api/endpoints/"
+    },
+    {
+      "label": "Curation & special.",
+      "href": "/api/author-curation/"
+    },
+    {
+      "label": "Reference.",
+      "href": "/api/deprecations/"
+    },
+    {
+      "label": "Good to know",
+      "href": "#good-to-know"
+    },
+    {
+      "label": "Making a request",
+      "href": "#making-a-request"
+    },
+    {
+      "label": "Response format",
+      "href": "#response-format"
+    },
+    {
+      "label": "Security",
+      "href": "#security"
+    }
+  ]
+}

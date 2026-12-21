@@ -1,0 +1,368 @@
+{
+  "key": "dblp_blog_updates",
+  "url": "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/",
+  "checked_at_utc": "2026-11-05T07:09:33.873249+00:00",
+  "status": 200,
+  "final_url": "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "New dblp URL scheme and API updates – blog.dblp.org",
+  "text": "New dblp URL scheme and API updates – blog.dblp.org\nToggle Navigation\nHome\nImprint\nPrivacy\nSearch for:\nNew dblp URL scheme and API updates\nPublished by\nMarcel R. Ackermann\non\nAugust 18, 2020\nAugust 18, 2020\nA big change has just been made to the dblp website … and, in case we did our job right, you may even haven’t noticed yet: With the latest update, we introduced\nmajor changes to the dblp URL scheme\n. In particular, this applies to the URLs of all author bibliographies listed on dblp, which are now served under a new and persistent URL.\nBut don’t worry, just like the first time we made such a change about eight years ago, we try to keep all previously existing URLs as a redirect for the foreseeable future.\nIn this post, we talk about the reasons that made us abandon our old URL scheme and why you will most likely want to update your hyperlinks and bookmarks anyway.\nSo, what’s the problem with the old URL scheme?\nAuthor bibliographies have been an integral part of dblp since its inception in 1993. Since all author name strings are unique in dblp (even if we often have to enforce uniqueness by adding a magic\nname disambiguation suffix number\n) it was quite natural to just use an author’s name in order to locate her bibliography. For example,\nJim Gray\nis listed in dblp under the unique name “Jim Gray 0001”. Hence, a simple rewriting rule derived the following URL for his bibliography webpage:\nhttps://dblp.org/pers/g/Gray_0001:Jim.html\nThis approach has served us well through the years. But recently, the need for persistent unique identifiers has become more and more evident. And those bibliography URLs tied to an author’s name have two major problems: They are\nneither unique, nor persistent\n.\nFor instance,\nDon Knuth\nis listed in dblp as both “Donald E. Knuth” and “Donald Ervin Knuth”. Hence, we used to end up with two URLs pointing to the same bibliography webpage, namely:\nhttps://dblp.org/pers/k/Knuth:Donald_E=.html\nhttps://dblp.org/pers/k/Knuth:Donald_Ervin.html\nWhile this situation could be solved by serving HTTP redirects, the transient nature of those URLs poses a far more dire problem. As the URL is directly tied to the exact spelling of a name in dblp, any correction or edit that changed an author’s name in the metadata did also change these URLs. E.g., at one point in time, we had Don Knuth’s bibliography also listed without his middle name, that is, as:\nhttps://dblp.org/pers/k/Knuth:Donald.html\nSince we corrected all of Don Knuth’s metadata records to always contain his middle name, this URL has lost its purpose and is no longer showing any bibliography at all. This leaves external hyperlinks pointing to ugly “404: Not Found” error pages and breaks meaningful open data links in the semantic web.\nPIDs to the rescue!\nAs the need for stable links to dblp bibliographies had become evident, we already established a second set of persistent and unique identifiers some years ago: Every author has also been assigned an internal PID that is intended to never change. Attentive users may already have noticed these PIDs as part of the persistent short URLs given in the web UI.\nHowever, for reasons deeply rooted in dblp’s 25 years old technical layout (that are not easy to explain in a simple blog post) PID-based URLs so far have only been able to play the role of a HTTP redirect and were not the prime web address displayed in your browsers URL bar. This has changed with the recent update.\nMoving forward, the old name-based URLs will be retired and dblp bibliographies will be served exclusively based on their PIDs. We will, of course, try to keep all incoming links alive via HTTP 301 Redirects. However,\nwe strongly encourage you to update your bookmarks and hyperlinks\nto the new, persistent scheme as the PID-based URLs will also become the basis of our updated data API URLs.\nThe format of a dblp PID\nSo, what does this mean in practice? Take the bibliography of\nKristin Lauter\nas an as an example. Her bibliography is, and will always remain, to be found using the unique dblp PID “08/1510” and the associated URL:\nhttps://dblp.org/pid/08/1510.html\nOr, as a second example, have a look at the bibliography of\nAyanna Howard\n. In dblp, she is listed with PID “11/399” and, hence, under the URL\nhttps://dblp.org/pid/11/399.html\nHowever, please be aware that by their look, dblp PIDs come in two flavors. Starting in 2009, newly created bibliographies have been assigned automatically minted, numerical PIDs like the two PIDs given above. The vast majority (more than 99%) of all PIDs you find in dblp today follow this numerical format.\nYet, in the early days of dblp, internal keys have been created exclusively by hand. Hence, PIDs of those earliest authors ended up being, again, modeled after their name. As an example, have a look at\nBarbara Liskov\n, who is listed with PID “l/BarbaraLiskov” and at URL:\nhttps://dblp.org/pid/l/BarbaraLiskov.html\nThe crucial difference to the name-based URLs we discussed earlier is that those name-based PIDs have never been changed once they had been minted, even if the actual name had.\nFrom a technical viewpoint, there is no difference between those flavors of PIDs. In general, a dblp PID should always be considered to be\njust an arbitrary string of case-sensitive, alphanumeric ASCII letters\n(plus occasional dashes and slashes) with no special meaning attached to them.\nA streamlined API URL scheme\nFinding and browsing scholarly bibliography HTML websites is fine. But also having that same metadata easily accessible in a machine-readable format is even better. The dblp team is committed to making all of our metadata available as open data and to facilitate reuse. Hence, the URL scheme of our data APIs has also received attention, and its format has been streamlined in order to simplify its usage. From now on, the bibliography metadata API for all data formats will follow the same general scheme:\nhttps://dblp.org/pid/<person-PID>.<data-format-file-extension>\nAgain, take the bibliography of\nBarbara Liskov\nas a concrete example. Her bibliography is uniquely identified in dblp with the PID “l/BarbaraLiskov” and the resource URL:\nhttps://dblp.org/pid/l/BarbaraLiskov\nBy adding an appropriate file extension to that URL, you can then request the bibliography in your preferred data format, such as:\nhttps://dblp.org/pid/l/BarbaraLiskov.html\n(text/html, i.e.: the webpage)\nhttps://dblp.org/pid/l/BarbaraLiskov.xml\n(application/xml)\nhttps://dblp.org/pid/l/BarbaraLiskov.rss\n(application/rss+xml)\nhttps://dblp.org/pid/l/BarbaraLiskov.bib\n(application/x-bibtex)\nhttps://dblp.org/pid/l/BarbaraLiskov.ris\n(application/x-research-info-systems)\nThis is mirrored by our API serving metadata of a single publication. Here, given a (persistent) dblp publication key (say, “journals/tocs/CastroL02”),the publication is uniquely identified by the resource URL\nhttps://dblp.org/rec/journals/tocs/CastroL02\nand its web page and metadata can be retrieved using:\nhttps://dblp.org/rec/journals/tocs/CastroL02.html\n(text/html, i.e.: the webpage)\nhttps://dblp.org/rec/journals/tocs/CastroL02.xml\n(application/xml)\nhttps://dblp.org/rec/journals/tocs/CastroL02.bib\n(application/x-bibtex)\nand so on.\nIn addition to that, the API URLs (without file extension) also support content negotiation via the HTTP “Accept” header and MIME type. There is still more to tell about the dblp open data API, and we will most certainly dedicate a future blog post to that topic.\nLinking open data\nIf you are maintaining or building a service based on data from dblp, we strongly encourage you to update your URLs linking to dblp. This is particularly true in the context of linked open data in the semantic web, which relies on persistent URLs to identify entities.\nPlease note that while our PIDs are for the most part persistent, there may still be rare cases when they do change or expire. This usually only happens in scenarios where a personalized bibliography is so flawed beyond repair (e.g., a case of multiple homonymous authors mixed into one bibliography) that it is more reasonable to let the old bibliography expire and to recreate proper bibliographies from scratch, or when the bibliography has just been a disambiguation placeholder (say, a pseudo-bibliography of all unassigned publications of some “D. Wang”) that has outlived its purpose. We also have a redirection mechanism in place which lets a request to a deprecated PID respond with an HTTP status 301 Redirect in order to point to the most recent one. This is especially relevant in cases when two bibliographies have been merged.\nFortunately, we already had the new PID URLs in mind when we started adding\ndblp PID links to WikiData\nsome time ago. Today, more than 40.000 person entity links already exist between\nwikidata.org\nand dblp. Given that we finally adopted persistent URLs as first-class citizens, I am confident that many more will follow.\nCategories:\nBlog\nFeature Spotlight\nTags:\napi\nidentifier\nwebsite\nRecent Posts\nInstitutions as first-class citizens: introducing affiliations in dblp\nSeptember 21, 2026\nResults and Findings from the 2025/2026 dblp User Survey\nApril 29, 2026\ndblp is humbly asking you for your kind support\nDecember 18, 2025\nCelebratory Colloquium: “2^5 years of dblp – 2^23 publications”\nSeptember 11, 2025\n8 million publications\nJuly 25, 2025\nTags\naffiliations\nanniversary\napi\naward\ncc-0\ncc0\ncitations\ncolloquium\ncorrections\ncuration\ndata quality\ndataset\ndisambiguation\ndoi\ndonations\ndrops\nDTD\nemployer\nfeature\ngender\nAbout This Site\nThe\ndblp computer science bibliography\nis the open bibliographic information service on major computer science journals and proceedings. dblp was originally founded at the\nUniversity of Trier\nand is maintained by\nSchloss Dagstuhl – Leibniz Center for Informatics\n. For more information\ncheck out our F.A.Q.\nOpinions, thoughts, and views expressed as blog articles here belong solely to the respective author, and not necessarily to the author’s employer, organization, or any other group or individual.\nVisit\nRelated Posts\nBlog\nFeature Spotlight\nInstitutions as first-class citizens: introducing affiliations in dblp\nMost scientific publications name the institutions their authors were affiliated with at the time of writing. The information is recorded alongside the author names, and it often sits in the metadata that dblp processes. We\nRead more\nBlog\nResults and Findings from the 2025/2026 dblp User Survey\nFrom November 2025 to January 2026, we once again invited you to participate in our online user survey. Our goal remained the same as in the previous survey from 2020/2021: to better understand how researchers\nRead more\nBlog\nFeature Spotlight\nNews\ndblp dump releases now have a DOI\nSince this December’s release, hosting the monthly dblp dump snapshots (in both XML and RDF/N-Triples format) has moved to the Dagstuhl Research Online Publication Server (DROPS). This step brings many advantages over the old Apache\nRead more\nDagstuhl\ndblp\nBlog\nTwitter\nHestia | Developed by\nThemeIsle",
+  "links": [
+    {
+      "label": "",
+      "href": "https://blog.dblp.org/"
+    },
+    {
+      "label": "Home",
+      "href": "https://blog.dblp.org"
+    },
+    {
+      "label": "Imprint",
+      "href": "https://blog.dblp.org/imprint/"
+    },
+    {
+      "label": "Privacy",
+      "href": "https://blog.dblp.org/privacy/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "name disambiguation suffix number",
+      "href": "https://blog.dblp.org/2020/03/18/name-disambiguation-suffixes-in-dblp/"
+    },
+    {
+      "label": "Jim Gray",
+      "href": "https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)"
+    },
+    {
+      "label": "https://dblp.org/pers/g/Gray_0001:Jim.html",
+      "href": "https://dblp.org/pers/g/Gray_0001:Jim.html"
+    },
+    {
+      "label": "Don Knuth",
+      "href": "https://en.wikipedia.org/wiki/Donald_Knuth"
+    },
+    {
+      "label": "https://dblp.org/pers/k/Knuth:Donald_E=.html",
+      "href": "https://dblp.org/pers/k/Knuth:Donald_E=.html"
+    },
+    {
+      "label": "https://dblp.org/pers/k/Knuth:Donald_Ervin.html",
+      "href": "https://dblp.org/pers/k/Knuth:Donald_Ervin.html"
+    },
+    {
+      "label": "https://dblp.org/pers/k/Knuth:Donald.html",
+      "href": "https://dblp.org/pers/k/Knuth:Donald.html"
+    },
+    {
+      "label": "Kristin Lauter",
+      "href": "https://en.wikipedia.org/wiki/Kristin_Lauter"
+    },
+    {
+      "label": "",
+      "href": "https://en.wikipedia.org/wiki/Barbara_Liskov"
+    },
+    {
+      "label": "https://dblp.org/pid/08/1510.html",
+      "href": "https://dblp.org/pid/08/1510.html"
+    },
+    {
+      "label": "Ayanna Howard",
+      "href": "https://en.wikipedia.org/wiki/Ayanna_Howard"
+    },
+    {
+      "label": "https://dblp.org/pid/11/399.html",
+      "href": "https://dblp.org/pid/11/399.html"
+    },
+    {
+      "label": "Barbara Liskov",
+      "href": "https://en.wikipedia.org/wiki/Barbara_Liskov"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov.html",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov.html"
+    },
+    {
+      "label": "Barbara Liskov",
+      "href": "https://en.wikipedia.org/wiki/Barbara_Liskov"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov.html",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov.html"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov.xml",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov.xml"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov.rss",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov.rss"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov.bib",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov.bib"
+    },
+    {
+      "label": "https://dblp.org/pid/l/BarbaraLiskov.ris",
+      "href": "https://dblp.org/pid/l/BarbaraLiskov.ris"
+    },
+    {
+      "label": "https://dblp.org/rec/journals/tocs/CastroL02",
+      "href": "https://dblp.org/rec/journals/tocs/CastroL02"
+    },
+    {
+      "label": "",
+      "href": "https://dblp.org/rec/journals/tocs/CastroL02"
+    },
+    {
+      "label": "https://dblp.org/rec/journals/tocs/CastroL02.html",
+      "href": "https://dblp.org/rec/journals/tocs/CastroL02.html"
+    },
+    {
+      "label": "https://dblp.org/rec/journals/tocs/CastroL02.xml",
+      "href": "https://dblp.org/rec/journals/tocs/CastroL02.xml"
+    },
+    {
+      "label": "https://dblp.org/rec/journals/tocs/CastroL02.bib",
+      "href": "https://dblp.org/rec/journals/tocs/CastroL02.bib"
+    },
+    {
+      "label": "dblp PID links to WikiData",
+      "href": "https://www.wikidata.org/wiki/Property:P2456"
+    },
+    {
+      "label": "wikidata.org",
+      "href": "https://www.wikidata.org"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "api",
+      "href": "https://blog.dblp.org/tag/api/"
+    },
+    {
+      "label": "identifier",
+      "href": "https://blog.dblp.org/tag/identifier/"
+    },
+    {
+      "label": "website",
+      "href": "https://blog.dblp.org/tag/website/"
+    },
+    {
+      "label": "",
+      "href": "https://www.facebook.com/sharer.php?u=https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/"
+    },
+    {
+      "label": "",
+      "href": "https://x.com/share?url=https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/&text=New%20dblp%20URL%20scheme%20and%20API%20updates"
+    },
+    {
+      "label": "",
+      "href": "mailto:?subject=New%20dblp%20URL%20scheme%20and%20API%20updates&body=https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Results and Findings from the 2025/2026 dblp User Survey",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "dblp is humbly asking you for your kind support",
+      "href": "https://blog.dblp.org/2025/12/18/dblp-is-humbly-asking-you-for-your-kind-support/"
+    },
+    {
+      "label": "Celebratory Colloquium: “2^5 years of dblp – 2^23 publications”",
+      "href": "https://blog.dblp.org/2025/09/11/celebratory-colloquium-25-years-of-dblp-223-publications/"
+    },
+    {
+      "label": "8 million publications",
+      "href": "https://blog.dblp.org/2025/07/25/8-million-publications/"
+    },
+    {
+      "label": "affiliations",
+      "href": "https://blog.dblp.org/tag/affiliations/"
+    },
+    {
+      "label": "anniversary",
+      "href": "https://blog.dblp.org/tag/anniversary/"
+    },
+    {
+      "label": "api",
+      "href": "https://blog.dblp.org/tag/api/"
+    },
+    {
+      "label": "award",
+      "href": "https://blog.dblp.org/tag/award/"
+    },
+    {
+      "label": "cc-0",
+      "href": "https://blog.dblp.org/tag/cc-0/"
+    },
+    {
+      "label": "cc0",
+      "href": "https://blog.dblp.org/tag/cc0/"
+    },
+    {
+      "label": "citations",
+      "href": "https://blog.dblp.org/tag/citations/"
+    },
+    {
+      "label": "colloquium",
+      "href": "https://blog.dblp.org/tag/colloquium/"
+    },
+    {
+      "label": "corrections",
+      "href": "https://blog.dblp.org/tag/corrections/"
+    },
+    {
+      "label": "curation",
+      "href": "https://blog.dblp.org/tag/curation/"
+    },
+    {
+      "label": "data quality",
+      "href": "https://blog.dblp.org/tag/data-quality/"
+    },
+    {
+      "label": "dataset",
+      "href": "https://blog.dblp.org/tag/dataset/"
+    },
+    {
+      "label": "disambiguation",
+      "href": "https://blog.dblp.org/tag/disambiguation/"
+    },
+    {
+      "label": "doi",
+      "href": "https://blog.dblp.org/tag/doi/"
+    },
+    {
+      "label": "donations",
+      "href": "https://blog.dblp.org/tag/donations/"
+    },
+    {
+      "label": "drops",
+      "href": "https://blog.dblp.org/tag/drops/"
+    },
+    {
+      "label": "DTD",
+      "href": "https://blog.dblp.org/tag/dtd/"
+    },
+    {
+      "label": "employer",
+      "href": "https://blog.dblp.org/tag/employer/"
+    },
+    {
+      "label": "feature",
+      "href": "https://blog.dblp.org/tag/feature/"
+    },
+    {
+      "label": "gender",
+      "href": "https://blog.dblp.org/tag/gender/"
+    },
+    {
+      "label": "dblp computer science bibliography",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "University of Trier",
+      "href": "https://www.uni-trier.de/?L=2"
+    },
+    {
+      "label": "Schloss Dagstuhl – Leibniz Center for Informatics",
+      "href": "https://www.dagstuhl.de/en/"
+    },
+    {
+      "label": "check out our F.A.Q.",
+      "href": "https://dblp.org/faq/"
+    },
+    {
+      "label": "",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "",
+      "href": "https://dagstuhl.de"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Read more",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Results and Findings from the 2025/2026 dblp User Survey",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "Read more",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "News",
+      "href": "https://blog.dblp.org/category/news/"
+    },
+    {
+      "label": "dblp dump releases now have a DOI",
+      "href": "https://blog.dblp.org/2024/12/02/dblp-dump-releases-now-have-a-doi/"
+    },
+    {
+      "label": "Read more",
+      "href": "https://blog.dblp.org/2024/12/02/dblp-dump-releases-now-have-a-doi/"
+    },
+    {
+      "label": "Dagstuhl",
+      "href": "https://dagstuhl.de"
+    },
+    {
+      "label": "dblp",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/dblp_org"
+    },
+    {
+      "label": "ThemeIsle",
+      "href": "https://themeisle.com"
+    }
+  ]
+}

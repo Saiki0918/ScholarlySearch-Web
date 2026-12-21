@@ -1,0 +1,107 @@
+// 标题的渐变动画
+@keyframes gradient-flow {
+  0% {
+    background-position: 0 100%;
+  }
+
+  50% {
+    background-position: 100% 100%;
+  }
+
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+// 顶部边框的流光动画
+@keyframes border-flow {
+  0% {
+    left: 50%;
+    width: 0;
+  }
+
+  100% {
+    left: 0;
+    width: 100%;
+  }
+}
+
+// 左右摇晃
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-15deg);
+  }
+
+  75% {
+    transform: rotate(15deg);
+  }
+}
+
+// 右侧滑入
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+// 上下进入
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-opacity {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 定义旋转动画 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 边框流光动画
+@property --field-card-highlight-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes field-card-highlight {
+  from {
+    --field-card-highlight-angle: 0deg;
+  }
+
+  to {
+    --field-card-highlight-angle: 1turn;
+  }
+}

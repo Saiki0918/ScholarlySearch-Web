@@ -1,0 +1,881 @@
+[
+  {
+    "label": "Zenodo expanded types",
+    "endpoint": "https://zenodo.org/api/records",
+    "params": {
+      "q": "machine learning",
+      "size": 1
+    },
+    "started_at": "2026-11-05T06:05:05.853744+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": {
+      "samples": [
+        {
+          "id": 13342593,
+          "title": "plastic-waste-database/GDP_FDI_Dataset: GDP_FDI",
+          "resource_type": {
+            "title": "Software",
+            "type": "software"
+          }
+        }
+      ],
+      "aggregations": {
+        "publication_date": {
+          "buckets": [
+            {
+              "key": "2000",
+              "doc_count": 106,
+              "label": "2000",
+              "is_selected": false
+            },
+            {
+              "key": "2001",
+              "doc_count": 135,
+              "label": "2001",
+              "is_selected": false
+            },
+            {
+              "key": "2002",
+              "doc_count": 133,
+              "label": "2002",
+              "is_selected": false
+            },
+            {
+              "key": "2003",
+              "doc_count": 147,
+              "label": "2003",
+              "is_selected": false
+            },
+            {
+              "key": "2004",
+              "doc_count": 179,
+              "label": "2004",
+              "is_selected": false
+            },
+            {
+              "key": "2005",
+              "doc_count": 236,
+              "label": "2005",
+              "is_selected": false
+            },
+            {
+              "key": "2006",
+              "doc_count": 199,
+              "label": "2006",
+              "is_selected": false
+            },
+            {
+              "key": "2007",
+              "doc_count": 728,
+              "label": "2007",
+              "is_selected": false
+            },
+            {
+              "key": "2008",
+              "doc_count": 788,
+              "label": "2008",
+              "is_selected": false
+            },
+            {
+              "key": "2009",
+              "doc_count": 748,
+              "label": "2009",
+              "is_selected": false
+            },
+            {
+              "key": "2010",
+              "doc_count": 1067,
+              "label": "2010",
+              "is_selected": false
+            },
+            {
+              "key": "2011",
+              "doc_count": 905,
+              "label": "2011",
+              "is_selected": false
+            },
+            {
+              "key": "2012",
+              "doc_count": 1206,
+              "label": "2012",
+              "is_selected": false
+            },
+            {
+              "key": "2013",
+              "doc_count": 1419,
+              "label": "2013",
+              "is_selected": false
+            },
+            {
+              "key": "2014",
+              "doc_count": 1798,
+              "label": "2014",
+              "is_selected": false
+            },
+            {
+              "key": "2015",
+              "doc_count": 2206,
+              "label": "2015",
+              "is_selected": false
+            },
+            {
+              "key": "2016",
+              "doc_count": 2817,
+              "label": "2016",
+              "is_selected": false
+            },
+            {
+              "key": "2017",
+              "doc_count": 4255,
+              "label": "2017",
+              "is_selected": false
+            },
+            {
+              "key": "2018",
+              "doc_count": 6344,
+              "label": "2018",
+              "is_selected": false
+            },
+            {
+              "key": "2019",
+              "doc_count": 8111,
+              "label": "2019",
+              "is_selected": false
+            },
+            {
+              "key": "2020",
+              "doc_count": 10825,
+              "label": "2020",
+              "is_selected": false
+            },
+            {
+              "key": "2021",
+              "doc_count": 14210,
+              "label": "2021",
+              "is_selected": false
+            },
+            {
+              "key": "2022",
+              "doc_count": 18610,
+              "label": "2022",
+              "is_selected": false
+            },
+            {
+              "key": "2023",
+              "doc_count": 25230,
+              "label": "2023",
+              "is_selected": false
+            },
+            {
+              "key": "2024",
+              "doc_count": 35793,
+              "label": "2024",
+              "is_selected": false
+            },
+            {
+              "key": "2025",
+              "doc_count": 68427,
+              "label": "2025",
+              "is_selected": false
+            },
+            {
+              "key": "2026",
+              "doc_count": 125222,
+              "label": "2026",
+              "is_selected": false
+            }
+          ],
+          "label": "Publication date"
+        },
+        "access_status": {
+          "buckets": [
+            {
+              "key": "open",
+              "doc_count": 322926,
+              "label": "Open",
+              "is_selected": false
+            },
+            {
+              "key": "restricted",
+              "doc_count": 8856,
+              "label": "Restricted",
+              "is_selected": false
+            },
+            {
+              "key": "embargoed",
+              "doc_count": 640,
+              "label": "Embargoed",
+              "is_selected": false
+            }
+          ],
+          "label": "Access status"
+        },
+        "resource_type": {
+          "buckets": [
+            {
+              "key": "publication",
+              "doc_count": 251798,
+              "label": "Publication",
+              "is_selected": false,
+              "inner": {
+                "buckets": [
+                  {
+                    "key": "publication-article",
+                    "doc_count": 138484,
+                    "label": "Journal article",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-preprint",
+                    "doc_count": 22735,
+                    "label": "Preprint",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-conferencepaper",
+                    "doc_count": 22668,
+                    "label": "Conference paper",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-report",
+                    "doc_count": 8133,
+                    "label": "Report",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-journal",
+                    "doc_count": 5689,
+                    "label": "Journal",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-book",
+                    "doc_count": 5284,
+                    "label": "Book",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-other",
+                    "doc_count": 4816,
+                    "label": "Other",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-section",
+                    "doc_count": 3882,
+                    "label": "Book chapter",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-workingpaper",
+                    "doc_count": 3344,
+                    "label": "Working paper",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "publication-dissertation",
+                    "doc_count": 2910,
+                    "label": "Thesis",
+                    "is_selected": false
+                  }
+                ]
+              }
+            },
+            {
+              "key": "dataset",
+              "doc_count": 37936,
+              "label": "Dataset",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            },
+            {
+              "key": "software",
+              "doc_count": 22032,
+              "label": "Software",
+              "is_selected": false,
+              "inner": {
+                "buckets": [
+                  {
+                    "key": "software-computationalnotebook",
+                    "doc_count": 1022,
+                    "label": "Computational notebook",
+                    "is_selected": false
+                  }
+                ]
+              }
+            },
+            {
+              "key": "presentation",
+              "doc_count": 5755,
+              "label": "Presentation",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            },
+            {
+              "key": "other",
+              "doc_count": 3761,
+              "label": "Other",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            },
+            {
+              "key": "image",
+              "doc_count": 2768,
+              "label": "Image",
+              "is_selected": false,
+              "inner": {
+                "buckets": [
+                  {
+                    "key": "image-figure",
+                    "doc_count": 1318,
+                    "label": "Figure",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "image-photo",
+                    "doc_count": 573,
+                    "label": "Photo",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "image-other",
+                    "doc_count": 165,
+                    "label": "Other",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "image-diagram",
+                    "doc_count": 161,
+                    "label": "Diagram",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "image-plot",
+                    "doc_count": 36,
+                    "label": "Plot",
+                    "is_selected": false
+                  },
+                  {
+                    "key": "image-drawing",
+                    "doc_count": 31,
+                    "label": "Drawing",
+                    "is_selected": false
+                  }
+                ]
+              }
+            },
+            {
+              "key": "poster",
+              "doc_count": 2577,
+              "label": "Poster",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            },
+            {
+              "key": "model",
+              "doc_count": 1969,
+              "label": "Model",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            },
+            {
+              "key": "lesson",
+              "doc_count": 1919,
+              "label": "Lesson",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            },
+            {
+              "key": "video",
+              "doc_count": 1029,
+              "label": "Video/Audio",
+              "is_selected": false,
+              "inner": {
+                "buckets": []
+              }
+            }
+          ],
+          "label": "Resource types"
+        },
+        "subject": {
+          "buckets": [
+            {
+              "key": "Machine Learning",
+              "doc_count": 10208,
+              "label": "Machine Learning",
+              "is_selected": false
+            },
+            {
+              "key": "machine learning",
+              "doc_count": 8180,
+              "label": "machine learning",
+              "is_selected": false
+            },
+            {
+              "key": "Artificial Intelligence",
+              "doc_count": 6664,
+              "label": "Artificial Intelligence",
+              "is_selected": false
+            },
+            {
+              "key": "Machine learning",
+              "doc_count": 5665,
+              "label": "Machine learning",
+              "is_selected": false
+            },
+            {
+              "key": "Deep Learning",
+              "doc_count": 4394,
+              "label": "Deep Learning",
+              "is_selected": false
+            },
+            {
+              "key": "Artificial intelligence",
+              "doc_count": 3605,
+              "label": "Artificial intelligence",
+              "is_selected": false
+            },
+            {
+              "key": "deep learning",
+              "doc_count": 3132,
+              "label": "deep learning",
+              "is_selected": false
+            },
+            {
+              "key": "Deep learning",
+              "doc_count": 2969,
+              "label": "Deep learning",
+              "is_selected": false
+            },
+            {
+              "key": "artificial intelligence",
+              "doc_count": 2706,
+              "label": "artificial intelligence",
+              "is_selected": false
+            },
+            {
+              "key": "Biodiversity",
+              "doc_count": 2629,
+              "label": "Biodiversity",
+              "is_selected": false
+            }
+          ],
+          "label": "Subjects"
+        },
+        "file_type": {
+          "buckets": [
+            {
+              "key": "pdf",
+              "doc_count": 249620,
+              "label": "PDF",
+              "is_selected": false
+            },
+            {
+              "key": "zip",
+              "doc_count": 39726,
+              "label": "ZIP",
+              "is_selected": false
+            },
+            {
+              "key": "docx",
+              "doc_count": 9910,
+              "label": "DOCX",
+              "is_selected": false
+            },
+            {
+              "key": "md",
+              "doc_count": 8745,
+              "label": "MD",
+              "is_selected": false
+            },
+            {
+              "key": "txt",
+              "doc_count": 7455,
+              "label": "TXT",
+              "is_selected": false
+            },
+            {
+              "key": "csv",
+              "doc_count": 7373,
+              "label": "CSV",
+              "is_selected": false
+            },
+            {
+              "key": "bin",
+              "doc_count": 7066,
+              "label": "BIN",
+              "is_selected": false
+            },
+            {
+              "key": "xlsx",
+              "doc_count": 4571,
+              "label": "XLSX",
+              "is_selected": false
+            },
+            {
+              "key": "png",
+              "doc_count": 4270,
+              "label": "PNG",
+              "is_selected": false
+            },
+            {
+              "key": "gz",
+              "doc_count": 3868,
+              "label": "GZ",
+              "is_selected": false
+            }
+          ],
+          "label": "File type"
+        }
+      }
+    },
+    "seconds": 1.95
+  },
+  {
+    "label": "HAL old search follow-up",
+    "endpoint": "https://api.archives-ouvertes.fr/search/",
+    "params": {
+      "q": "machine learning",
+      "fq": "docType_s:UNDEFINED",
+      "wt": "json",
+      "rows": 2,
+      "fl": "halId_s,title_s,docType_s,docSubType_s"
+    },
+    "started_at": "2026-11-05T06:05:05.853552+00:00",
+    "http_status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "status": "ok",
+    "data": {
+      "samples": [
+        {
+          "title_s": [
+            "Application des techniques du machine Learning dans le routage dynamique du transport en commun dans la ville de Lubumbashi : Note de lecture",
+            "Application of Machine Learning Techniques in Dynamic Public Transport Routing in the City of Lubumbashi: Review Note"
+          ],
+          "halId_s": "hal-04970677",
+          "docType_s": "UNDEFINED",
+          "docSubType_s": "PREPRINT"
+        },
+        {
+          "title_s": ["What Are Some of the Best Ways for a Machine to Learn?"],
+          "halId_s": "hal-01822073",
+          "docType_s": "UNDEFINED"
+        }
+      ],
+      "facets": null
+    },
+    "seconds": 3.47
+  },
+  {
+    "label": "HAL expanded thesis sample",
+    "endpoint": "https://api.archives-ouvertes.fr/search/",
+    "params": {
+      "q": "machine learning",
+      "fq": "docType_s:THESE",
+      "wt": "json",
+      "rows": 2,
+      "fl": "halId_s,title_s,docType_s"
+    },
+    "started_at": "2026-11-05T06:05:10.329709+00:00",
+    "http_status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "status": "ok",
+    "data": {
+      "samples": [
+        {
+          "title_s": [
+            "Human-Machine Co-Learning : interactive curriculum generation for the acquisition of motor skills",
+            "Co-apprentissage Humain-Machine : génération interactive de curriculum pour l'acquisition de compétences motrices"
+          ],
+          "halId_s": "tel-04828514",
+          "docType_s": "THESE"
+        },
+        {
+          "title_s": [
+            "Designing With Machine Learning for Interactive Music Dispositifs",
+            "Design de l’apprentissage machine pour les dispositifs interactifs musicaux"
+          ],
+          "halId_s": "tel-02935929",
+          "docType_s": "THESE"
+        }
+      ],
+      "facets": null
+    },
+    "seconds": 0.9
+  },
+  {
+    "label": "OSF collection follow-up",
+    "endpoint": "https://api.osf.io/v2/preprints/",
+    "params": {
+      "filter[title]": "cancer",
+      "page[size]": 2
+    },
+    "started_at": "2026-11-05T06:05:11.230942+00:00",
+    "http_status": 200,
+    "content_type": "application/vnd.api+json; charset=utf-8",
+    "status": "ok",
+    "data": [
+      {
+        "id": "8pvfu_v2",
+        "resource_type": "preprints",
+        "attributes": {
+          "title": "Psychological preparation in multimodal cancer prehabilitation: a systematic review and meta-synthesis of patients’ experiences",
+          "doi": null,
+          "article_doi": null,
+          "is_published": true,
+          "date_withdrawn": null
+        }
+      },
+      {
+        "id": "e49jy_v2",
+        "resource_type": "preprints",
+        "attributes": {
+          "title": "How Peer Discussion of Cervical Cancer Screening Centers on the Exam: Topic Modeling and Network Analysis Study",
+          "doi": null,
+          "article_doi": null,
+          "is_published": true,
+          "date_withdrawn": null
+        }
+      }
+    ],
+    "seconds": 1.18
+  },
+  {
+    "label": "PubMed known review sample",
+    "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+    "params": {
+      "db": "pubmed",
+      "id": "26017442",
+      "retmode": "xml"
+    },
+    "started_at": "2026-11-05T06:05:05.853921+00:00",
+    "status": "failed",
+    "error": "ReadTimeout",
+    "seconds": 10.33
+  },
+  {
+    "label": "Crossref expanded proceedings-article",
+    "endpoint": "https://api.crossref.org/works",
+    "params": {
+      "query.bibliographic": "machine learning",
+      "rows": 2,
+      "filter": "type:proceedings-article"
+    },
+    "started_at": "2026-11-05T06:05:05.853160+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": [
+      {
+        "DOI": "10.2172/2361071",
+        "title": ["Machine Learning in Spill Regulation"],
+        "type": "proceedings-article",
+        "subtype": null,
+        "container-title": ["Machine Learning in Spill Regulation"],
+        "event": {
+          "name": "Machine Learning in Spill Regulation"
+        }
+      },
+      {
+        "DOI": "10.14293/gof.23.06",
+        "title": ["Federated Machine Learning for Systems Medicine"],
+        "type": "proceedings-article",
+        "subtype": null,
+        "container-title": ["Federated Machine Learning for Systems Medicine"],
+        "event": {
+          "name": "Genetoberfest 2023"
+        }
+      }
+    ],
+    "seconds": 1.21
+  },
+  {
+    "label": "Crossref expanded posted-content",
+    "endpoint": "https://api.crossref.org/works",
+    "params": {
+      "query.bibliographic": "machine learning",
+      "rows": 2,
+      "filter": "type:posted-content"
+    },
+    "started_at": "2026-11-05T06:05:08.062288+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": [
+      {
+        "DOI": "10.52843/cassyni.ftzlk9",
+        "title": ["Discrepancy Modeling with Physics Informed Machine Learning"],
+        "type": "posted-content",
+        "subtype": "other",
+        "container-title": null,
+        "event": null
+      },
+      {
+        "DOI": "10.62891/8e51a710",
+        "title": ["Stroke Risk Prediction Machine Learning Techniques"],
+        "type": "posted-content",
+        "subtype": "other",
+        "container-title": null,
+        "event": null
+      }
+    ],
+    "seconds": 1.59
+  },
+  {
+    "label": "Crossref expanded book-chapter",
+    "endpoint": "https://api.crossref.org/works",
+    "params": {
+      "query.bibliographic": "machine learning",
+      "rows": 2,
+      "filter": "type:book-chapter"
+    },
+    "started_at": "2026-11-05T06:05:10.656466+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": [
+      {
+        "DOI": "10.1093/oso/9780198828044.003.0003",
+        "title": ["Machine learning with sklearn"],
+        "type": "book-chapter",
+        "subtype": null,
+        "container-title": ["Fundamentals of Machine Learning"],
+        "event": null
+      },
+      {
+        "DOI": "10.1017/cbo9780511975509.007",
+        "title": ["Machine learning"],
+        "type": "book-chapter",
+        "subtype": null,
+        "container-title": ["Phase Transitions in Machine Learning"],
+        "event": null
+      }
+    ],
+    "seconds": 0.98
+  },
+  {
+    "label": "Crossref expanded report",
+    "endpoint": "https://api.crossref.org/works",
+    "params": {
+      "query.bibliographic": "machine learning",
+      "rows": 2,
+      "filter": "type:report"
+    },
+    "started_at": "2026-11-05T06:05:12.638412+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": [
+      {
+        "DOI": "10.2172/1876777",
+        "title": ["Machine Learning Tutorial - Introduction to Machine Learning [Slides]"],
+        "type": "report",
+        "subtype": null,
+        "container-title": null,
+        "event": null
+      },
+      {
+        "DOI": "10.21236/ada223732",
+        "title": ["Machine Learning"],
+        "type": "report",
+        "subtype": null,
+        "container-title": null,
+        "event": null
+      }
+    ],
+    "seconds": 1.21
+  },
+  {
+    "label": "Crossref expanded dissertation",
+    "endpoint": "https://api.crossref.org/works",
+    "params": {
+      "query.bibliographic": "machine learning",
+      "rows": 2,
+      "filter": "type:dissertation"
+    },
+    "started_at": "2026-11-05T06:05:14.855142+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": [
+      {
+        "DOI": "10.5463/thesis.1570",
+        "title": ["Efficient Machine Learning for Time-Varying Data"],
+        "type": "dissertation",
+        "subtype": null,
+        "container-title": null,
+        "event": null
+      },
+      {
+        "DOI": "10.5821/dissertation-2117-348901",
+        "title": ["Machine learning for quantum physics and quantum physics for machine learning"],
+        "type": "dissertation",
+        "subtype": null,
+        "container-title": null,
+        "event": null
+      }
+    ],
+    "seconds": 2.18
+  },
+  {
+    "label": "Crossref expanded standard",
+    "endpoint": "https://api.crossref.org/works",
+    "params": {
+      "query.bibliographic": "machine learning",
+      "rows": 2,
+      "filter": "type:standard"
+    },
+    "started_at": "2026-11-05T06:05:18.038071+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "status": "ok",
+    "data": [
+      {
+        "DOI": "10.3403/30374632u",
+        "title": ["Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML)"],
+        "type": "standard",
+        "subtype": null,
+        "container-title": null,
+        "event": null
+      },
+      {
+        "DOI": "10.3403/bsenisoiec5259",
+        "title": ["Artificial intelligence - Data quality for analytics and machine learning (ML)"],
+        "type": "standard",
+        "subtype": null,
+        "container-title": null,
+        "event": null
+      }
+    ],
+    "seconds": 1.19
+  },
+  {
+    "label": "Europe PMC follow-up small search",
+    "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "params": {
+      "query": "machine learning",
+      "format": "json",
+      "resultType": "core",
+      "pageSize": 2
+    },
+    "started_at": "2026-11-05T06:05:07.806300+00:00",
+    "status": "failed",
+    "error": "ConnectionError",
+    "seconds": 21.08
+  }
+]

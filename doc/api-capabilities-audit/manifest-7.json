@@ -1,0 +1,7 @@
+[
+  [
+    "doaj_author_query",
+    "https://doaj.org/api/search/articles/bibjson.author.name%3A%22Smith%22?pageSize=1"
+  ],
+  ["dblp_blog_api_page2", "https://blog.dblp.org/page/2/?s=API"]
+]

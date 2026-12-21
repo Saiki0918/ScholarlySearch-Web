@@ -1,0 +1,1135 @@
+{
+  "checked_at_utc": "2026-11-05T06:03:55.954829+00:00",
+  "note": "Small samples; observed types are not an exhaustive capability list.",
+  "results": [
+    {
+      "label": "OpenAlex old search",
+      "endpoint": "https://api.openalex.org/works",
+      "params": {
+        "search": "machine learning",
+        "page": 1,
+        "per-page": 10
+      },
+      "started_at": "2026-11-05T06:03:38.084498+00:00",
+      "http_status": 429,
+      "content_type": "application/json",
+      "status": "failed",
+      "error": "HTTPError",
+      "seconds": 0.99
+    },
+    {
+      "label": "arXiv old search",
+      "endpoint": "https://export.arxiv.org/api/query",
+      "params": {
+        "search_query": "all:\"machine learning\"",
+        "start": 0,
+        "max_results": 5,
+        "sortBy": "relevance",
+        "sortOrder": "descending"
+      },
+      "started_at": "2026-11-05T06:03:38.085663+00:00",
+      "http_status": 200,
+      "content_type": "application/atom+xml; charset=utf-8",
+      "status": "ok",
+      "data": [
+        {
+          "id": "http://arxiv.org/abs/2306.04338v1",
+          "title": "Changing Data Sources in the Age of Machine Learning for Official Statistics",
+          "journal_ref": "UNECE Machine Learning for Official Statistics Workshop 2023",
+          "doi": null
+        },
+        {
+          "id": "http://arxiv.org/abs/2304.02381v2",
+          "title": "Physics-Inspired Interpretability Of Machine Learning Models",
+          "journal_ref": "ICLR 2023 Workshop on Physics for Machine Learning",
+          "doi": null
+        },
+        {
+          "id": "http://arxiv.org/abs/2201.12150v2",
+          "title": "Learning Curves for Decision Making in Supervised Machine Learning: A Survey",
+          "journal_ref": "Machine Learning, Volume 113, pages 8371-8425 (2024)",
+          "doi": "10.1007/s10994-024-06619-7"
+        },
+        {
+          "id": "http://arxiv.org/abs/2303.15563v1",
+          "title": "Privacy-preserving machine learning for healthcare: open challenges and future perspectives",
+          "journal_ref": "Trustworthy Machine Learning for Healthcare. TML4H 2023. Lecture Notes in Computer Science, vol 13932",
+          "doi": "10.1007/978-3-031-39539-0_3"
+        },
+        {
+          "id": "http://arxiv.org/abs/2602.11092v2",
+          "title": "MerLin: A Discovery Engine for Photonic and Hybrid Quantum Machine Learning",
+          "journal_ref": "IJCNN SS07 Quantum Machine Learning Algorithms and Applications, IEEE WCCI 2026",
+          "doi": null
+        }
+      ],
+      "seconds": 1.86
+    },
+    {
+      "label": "DBLP old search",
+      "endpoint": "https://dblp.org/search/publ/api",
+      "params": {
+        "q": "machine learning",
+        "format": "json",
+        "f": 0,
+        "h": 10
+      },
+      "started_at": "2026-11-05T06:03:39.071555+00:00",
+      "http_status": 202,
+      "content_type": "text/html; charset=utf-8",
+      "status": "failed",
+      "error": "JSONDecodeError",
+      "seconds": 1.05
+    },
+    {
+      "label": "DOAJ old search",
+      "endpoint": "https://doaj.org/api/search/articles/machine%20learning",
+      "params": {
+        "page": 1,
+        "pageSize": 5
+      },
+      "started_at": "2026-11-05T06:03:39.946733+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "status": "ok",
+      "data": [
+        {
+          "id": "000122f776cb4f27b0f575971a4bed38",
+          "title": "A feature selection and scoring scheme for dimensionality reduction in a machine learning task",
+          "journal": {
+            "volume": "7",
+            "number": "1",
+            "country": "NG",
+            "issns": ["2714-2817", "2714-4704"],
+            "publisher": "Nigerian Society of Physical Sciences",
+            "language": ["EN"],
+            "title": "Journal of Nigerian Society of Physical Sciences"
+          },
+          "keys": [
+            "abstract",
+            "author",
+            "identifier",
+            "journal",
+            "keywords",
+            "link",
+            "month",
+            "subject",
+            "title",
+            "year"
+          ]
+        },
+        {
+          "id": "000134bd78f94c829350f855e4f681d0",
+          "title": "Machine learning-based diagnostic prediction of minimal change disease: model development study",
+          "journal": {
+            "volume": "14",
+            "number": "1",
+            "country": "GB",
+            "issns": ["2045-2322"],
+            "publisher": "Nature Portfolio",
+            "language": ["EN"],
+            "title": "Scientific Reports"
+          },
+          "keys": [
+            "abstract",
+            "author",
+            "end_page",
+            "identifier",
+            "journal",
+            "link",
+            "month",
+            "start_page",
+            "subject",
+            "title",
+            "year"
+          ]
+        },
+        {
+          "id": "00013831f2754d1eae195f60ab31f584",
+          "title": "Occupancy Prediction Using Low-Cost and Low-Resolution Heat Sensors for Smart Offices",
+          "journal": {
+            "volume": "20",
+            "number": "19",
+            "country": "CH",
+            "issns": ["1424-8220"],
+            "publisher": "MDPI AG",
+            "language": ["EN"],
+            "title": "Sensors"
+          },
+          "keys": [
+            "abstract",
+            "author",
+            "identifier",
+            "journal",
+            "keywords",
+            "link",
+            "month",
+            "start_page",
+            "subject",
+            "title",
+            "year"
+          ]
+        },
+        {
+          "id": "00017d67480c4314a41af376f01f0239",
+          "title": "Effect of Word Sense Disambiguation on Neural Machine Translation: A Case Study in Korean",
+          "journal": {
+            "volume": "6",
+            "country": "US",
+            "issns": ["2169-3536"],
+            "publisher": "IEEE",
+            "language": ["EN"],
+            "title": "IEEE Access"
+          },
+          "keys": [
+            "abstract",
+            "author",
+            "end_page",
+            "identifier",
+            "journal",
+            "keywords",
+            "link",
+            "start_page",
+            "subject",
+            "title",
+            "year"
+          ]
+        },
+        {
+          "id": "000249aec8ad4f8e8e499a8329ea34d0",
+          "title": "Integrating task-state electroencephalography and motor function for intelligent assessment of recovery status from prolonged disorders of consciousness",
+          "journal": {
+            "volume": "26",
+            "number": "1",
+            "country": "GB",
+            "issns": ["1471-2377"],
+            "publisher": "BMC",
+            "language": ["EN"],
+            "title": "BMC Neurology"
+          },
+          "keys": [
+            "abstract",
+            "author",
+            "identifier",
+            "journal",
+            "keywords",
+            "link",
+            "month",
+            "subject",
+            "title",
+            "year"
+          ]
+        }
+      ],
+      "seconds": 1.79
+    },
+    {
+      "label": "Crossref old search",
+      "endpoint": "https://api.crossref.org/works",
+      "params": {
+        "query.bibliographic": "machine learning",
+        "offset": 0,
+        "rows": 5,
+        "filter": "type:journal-article"
+      },
+      "started_at": "2026-11-05T06:03:38.085294+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "status": "ok",
+      "data": [
+        {
+          "DOI": "10.1023/a:1022603230145",
+          "title": ["Research Papers in Machine Learning"],
+          "type": "journal-article",
+          "subtype": null,
+          "container-title": ["Machine Learning"],
+          "event": null
+        },
+        {
+          "DOI": "10.1023/a:1022665512030",
+          "title": ["Machine Learning: A Maturing Field"],
+          "type": "journal-article",
+          "subtype": null,
+          "container-title": ["Machine Learning"],
+          "event": null
+        },
+        {
+          "DOI": "10.1023/a:1022896407371",
+          "title": ["Machine Learning and Concept Formation"],
+          "type": "journal-article",
+          "subtype": null,
+          "container-title": ["Machine Learning"],
+          "event": null
+        },
+        {
+          "DOI": "10.1023/a:1022854429410",
+          "title": ["Editorial: Human and Machine Learning"],
+          "type": "journal-article",
+          "subtype": null,
+          "container-title": ["Machine Learning"],
+          "event": null
+        },
+        {
+          "DOI": "10.1023/a:1022661713654",
+          "title": ["Machine Learning and Qualitative Reasoning"],
+          "type": "journal-article",
+          "subtype": null,
+          "container-title": ["Machine Learning"],
+          "event": null
+        }
+      ],
+      "seconds": 3.14
+    },
+    {
+      "label": "Crossref type catalog",
+      "endpoint": "https://api.crossref.org/types",
+      "params": {},
+      "started_at": "2026-11-05T06:03:42.221723+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "status": "ok",
+      "data": [
+        {
+          "id": "book-section",
+          "label": "Book Section"
+        },
+        {
+          "id": "monograph",
+          "label": "Monograph"
+        },
+        {
+          "id": "report-component",
+          "label": "Report Component"
+        },
+        {
+          "id": "report",
+          "label": "Report"
+        },
+        {
+          "id": "peer-review",
+          "label": "Peer Review"
+        },
+        {
+          "id": "book-track",
+          "label": "Book Track"
+        },
+        {
+          "id": "journal-article",
+          "label": "Journal Article"
+        },
+        {
+          "id": "book-part",
+          "label": "Part"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        },
+        {
+          "id": "book",
+          "label": "Book"
+        },
+        {
+          "id": "journal-volume",
+          "label": "Journal Volume"
+        },
+        {
+          "id": "book-set",
+          "label": "Book Set"
+        },
+        {
+          "id": "reference-entry",
+          "label": "Reference Entry"
+        },
+        {
+          "id": "proceedings-article",
+          "label": "Proceedings Article"
+        },
+        {
+          "id": "journal",
+          "label": "Journal"
+        },
+        {
+          "id": "component",
+          "label": "Component"
+        },
+        {
+          "id": "book-chapter",
+          "label": "Book Chapter"
+        },
+        {
+          "id": "proceedings-series",
+          "label": "Proceedings Series"
+        },
+        {
+          "id": "report-series",
+          "label": "Report Series"
+        },
+        {
+          "id": "proceedings",
+          "label": "Proceedings"
+        },
+        {
+          "id": "database",
+          "label": "Database"
+        },
+        {
+          "id": "standard",
+          "label": "Standard"
+        },
+        {
+          "id": "reference-book",
+          "label": "Reference Book"
+        },
+        {
+          "id": "posted-content",
+          "label": "Posted Content"
+        },
+        {
+          "id": "journal-issue",
+          "label": "Journal Issue"
+        },
+        {
+          "id": "dissertation",
+          "label": "Dissertation"
+        },
+        {
+          "id": "grant",
+          "label": "Grant"
+        },
+        {
+          "id": "dataset",
+          "label": "Dataset"
+        },
+        {
+          "id": "book-series",
+          "label": "Book Series"
+        },
+        {
+          "id": "edited-book",
+          "label": "Edited Book"
+        }
+      ],
+      "seconds": 1.03
+    },
+    {
+      "label": "Zenodo old search",
+      "endpoint": "https://zenodo.org/api/records",
+      "params": {
+        "q": "machine learning",
+        "type": "publication",
+        "subtype": "preprint",
+        "page": 1,
+        "size": 5,
+        "sort": "bestmatch"
+      },
+      "started_at": "2026-11-05T06:03:43.256115+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "status": "ok",
+      "data": {
+        "samples": [
+          {
+            "id": 22235275,
+            "title": "Artifacts for \"Moving Off the Online Phase: Analyzing Summaries for Offline Phase Stream Clustering [Experiment, Analysis & Benchmark]\" (Part 1)",
+            "resource_type": {
+              "title": "Preprint",
+              "type": "publication",
+              "subtype": "preprint"
+            }
+          },
+          {
+            "id": 22238050,
+            "title": "Artifacts for \"Moving Off the Online Phase: Analyzing Summaries for Offline Phase Stream Clustering [Experiment, Analysis & Benchmark]\" (Part 2)",
+            "resource_type": {
+              "title": "Preprint",
+              "type": "publication",
+              "subtype": "preprint"
+            }
+          },
+          {
+            "id": 18260899,
+            "title": "Gemelo digital para el diseño y evaluación de terapias dirigidas antifibróticas en esclerodermia: enfoque multimodal en piel, epitelio y pulmón",
+            "resource_type": {
+              "title": "Preprint",
+              "type": "publication",
+              "subtype": "preprint"
+            }
+          },
+          {
+            "id": 21509145,
+            "title": "MO-CAPO: Multi-Objective Cost-Aware Prompt Optimization",
+            "resource_type": {
+              "title": "Preprint",
+              "type": "publication",
+              "subtype": "preprint"
+            }
+          },
+          {
+            "id": 23954443,
+            "title": "Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects",
+            "resource_type": {
+              "title": "Preprint",
+              "type": "publication",
+              "subtype": "preprint"
+            }
+          }
+        ],
+        "aggregations": {
+          "publication_date": {
+            "buckets": [
+              {
+                "key": "2002",
+                "doc_count": 1,
+                "label": "2002",
+                "is_selected": false
+              },
+              {
+                "key": "2003",
+                "doc_count": 0,
+                "label": "2003",
+                "is_selected": false
+              },
+              {
+                "key": "2004",
+                "doc_count": 1,
+                "label": "2004",
+                "is_selected": false
+              },
+              {
+                "key": "2005",
+                "doc_count": 0,
+                "label": "2005",
+                "is_selected": false
+              },
+              {
+                "key": "2006",
+                "doc_count": 2,
+                "label": "2006",
+                "is_selected": false
+              },
+              {
+                "key": "2007",
+                "doc_count": 0,
+                "label": "2007",
+                "is_selected": false
+              },
+              {
+                "key": "2008",
+                "doc_count": 2,
+                "label": "2008",
+                "is_selected": false
+              },
+              {
+                "key": "2009",
+                "doc_count": 1,
+                "label": "2009",
+                "is_selected": false
+              },
+              {
+                "key": "2010",
+                "doc_count": 2,
+                "label": "2010",
+                "is_selected": false
+              },
+              {
+                "key": "2011",
+                "doc_count": 2,
+                "label": "2011",
+                "is_selected": false
+              },
+              {
+                "key": "2012",
+                "doc_count": 1,
+                "label": "2012",
+                "is_selected": false
+              },
+              {
+                "key": "2013",
+                "doc_count": 15,
+                "label": "2013",
+                "is_selected": false
+              },
+              {
+                "key": "2014",
+                "doc_count": 5,
+                "label": "2014",
+                "is_selected": false
+              },
+              {
+                "key": "2015",
+                "doc_count": 5,
+                "label": "2015",
+                "is_selected": false
+              },
+              {
+                "key": "2016",
+                "doc_count": 16,
+                "label": "2016",
+                "is_selected": false
+              },
+              {
+                "key": "2017",
+                "doc_count": 27,
+                "label": "2017",
+                "is_selected": false
+              },
+              {
+                "key": "2018",
+                "doc_count": 27,
+                "label": "2018",
+                "is_selected": false
+              },
+              {
+                "key": "2019",
+                "doc_count": 39,
+                "label": "2019",
+                "is_selected": false
+              },
+              {
+                "key": "2020",
+                "doc_count": 72,
+                "label": "2020",
+                "is_selected": false
+              },
+              {
+                "key": "2021",
+                "doc_count": 178,
+                "label": "2021",
+                "is_selected": false
+              },
+              {
+                "key": "2022",
+                "doc_count": 141,
+                "label": "2022",
+                "is_selected": false
+              },
+              {
+                "key": "2023",
+                "doc_count": 232,
+                "label": "2023",
+                "is_selected": false
+              },
+              {
+                "key": "2024",
+                "doc_count": 372,
+                "label": "2024",
+                "is_selected": false
+              },
+              {
+                "key": "2025",
+                "doc_count": 3947,
+                "label": "2025",
+                "is_selected": false
+              },
+              {
+                "key": "2026",
+                "doc_count": 17646,
+                "label": "2026",
+                "is_selected": false
+              }
+            ],
+            "label": "Publication date"
+          },
+          "access_status": {
+            "buckets": [
+              {
+                "key": "open",
+                "doc_count": 22007,
+                "label": "Open",
+                "is_selected": false
+              },
+              {
+                "key": "restricted",
+                "doc_count": 671,
+                "label": "Restricted",
+                "is_selected": false
+              },
+              {
+                "key": "embargoed",
+                "doc_count": 57,
+                "label": "Embargoed",
+                "is_selected": false
+              }
+            ],
+            "label": "Access status"
+          },
+          "resource_type": {
+            "buckets": [
+              {
+                "key": "publication",
+                "doc_count": 22735,
+                "label": "Publication",
+                "is_selected": false,
+                "inner": {
+                  "buckets": [
+                    {
+                      "key": "publication-preprint",
+                      "doc_count": 22735,
+                      "label": "Preprint",
+                      "is_selected": false
+                    }
+                  ]
+                }
+              }
+            ],
+            "label": "Resource types"
+          },
+          "subject": {
+            "buckets": [
+              {
+                "key": "machine learning",
+                "doc_count": 1581,
+                "label": "machine learning",
+                "is_selected": false
+              },
+              {
+                "key": "AI",
+                "doc_count": 1221,
+                "label": "AI",
+                "is_selected": false
+              },
+              {
+                "key": "Artificial Intelligence",
+                "doc_count": 1085,
+                "label": "Artificial Intelligence",
+                "is_selected": false
+              },
+              {
+                "key": "Machine Learning",
+                "doc_count": 1083,
+                "label": "Machine Learning",
+                "is_selected": false
+              },
+              {
+                "key": "research",
+                "doc_count": 991,
+                "label": "research",
+                "is_selected": false
+              },
+              {
+                "key": "Artificial intelligence",
+                "doc_count": 811,
+                "label": "Artificial intelligence",
+                "is_selected": false
+              },
+              {
+                "key": "artificial intelligence",
+                "doc_count": 744,
+                "label": "artificial intelligence",
+                "is_selected": false
+              },
+              {
+                "key": "Machine learning",
+                "doc_count": 643,
+                "label": "Machine learning",
+                "is_selected": false
+              },
+              {
+                "key": "large language models",
+                "doc_count": 353,
+                "label": "large language models",
+                "is_selected": false
+              },
+              {
+                "key": "quantum computing",
+                "doc_count": 353,
+                "label": "quantum computing",
+                "is_selected": false
+              }
+            ],
+            "label": "Subjects"
+          },
+          "file_type": {
+            "buckets": [
+              {
+                "key": "pdf",
+                "doc_count": 19075,
+                "label": "PDF",
+                "is_selected": false
+              },
+              {
+                "key": "md",
+                "doc_count": 1841,
+                "label": "MD",
+                "is_selected": false
+              },
+              {
+                "key": "zip",
+                "doc_count": 1619,
+                "label": "ZIP",
+                "is_selected": false
+              },
+              {
+                "key": "docx",
+                "doc_count": 1182,
+                "label": "DOCX",
+                "is_selected": false
+              },
+              {
+                "key": "txt",
+                "doc_count": 760,
+                "label": "TXT",
+                "is_selected": false
+              },
+              {
+                "key": "tex",
+                "doc_count": 661,
+                "label": "TEX",
+                "is_selected": false
+              },
+              {
+                "key": "py",
+                "doc_count": 451,
+                "label": "PY",
+                "is_selected": false
+              },
+              {
+                "key": "png",
+                "doc_count": 362,
+                "label": "PNG",
+                "is_selected": false
+              },
+              {
+                "key": "bin",
+                "doc_count": 269,
+                "label": "BIN",
+                "is_selected": false
+              },
+              {
+                "key": "json",
+                "doc_count": 250,
+                "label": "JSON",
+                "is_selected": false
+              }
+            ],
+            "label": "File type"
+          }
+        }
+      },
+      "seconds": 2.29
+    },
+    {
+      "label": "Europe PMC old search",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "params": {
+        "query": "cancer",
+        "format": "json",
+        "resultType": "core",
+        "page": 1,
+        "pageSize": 5
+      },
+      "started_at": "2026-11-05T06:03:38.085840+00:00",
+      "http_status": 503,
+      "content_type": "application/json",
+      "status": "failed",
+      "error": "HTTPError",
+      "seconds": 0.88
+    },
+    {
+      "label": "bioRxiv via Europe PMC",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "params": {
+        "query": "(cancer) AND SRC:PPR AND PUBLISHER:\"bioRxiv\"",
+        "format": "json",
+        "resultType": "core",
+        "page": 1,
+        "pageSize": 2
+      },
+      "started_at": "2026-11-05T06:03:39.969082+00:00",
+      "http_status": 503,
+      "content_type": "application/json",
+      "status": "failed",
+      "error": "HTTPError",
+      "seconds": 1.48
+    },
+    {
+      "label": "medRxiv via Europe PMC",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "params": {
+        "query": "(cancer) AND SRC:PPR AND PUBLISHER:\"medRxiv\"",
+        "format": "json",
+        "resultType": "core",
+        "page": 1,
+        "pageSize": 2
+      },
+      "started_at": "2026-11-05T06:03:42.446631+00:00",
+      "http_status": 503,
+      "content_type": "application/json",
+      "status": "failed",
+      "error": "HTTPError",
+      "seconds": 0.97
+    },
+    {
+      "label": "ChemRxiv via Europe PMC",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "params": {
+        "query": "(cancer) AND SRC:PPR AND PUBLISHER:\"ChemRxiv\"",
+        "format": "json",
+        "resultType": "core",
+        "page": 1,
+        "pageSize": 2
+      },
+      "started_at": "2026-11-05T06:03:44.414605+00:00",
+      "http_status": 503,
+      "content_type": "application/json",
+      "status": "failed",
+      "error": "HTTPError",
+      "seconds": 1.2
+    },
+    {
+      "label": "Research Square via Europe PMC",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "params": {
+        "query": "(cancer) AND SRC:PPR AND PUBLISHER:\"Research Square\"",
+        "format": "json",
+        "resultType": "core",
+        "page": 1,
+        "pageSize": 2
+      },
+      "started_at": "2026-11-05T06:03:46.619770+00:00",
+      "http_status": 503,
+      "content_type": "application/json",
+      "status": "failed",
+      "error": "HTTPError",
+      "seconds": 0.97
+    },
+    {
+      "label": "HAL old search plus type field",
+      "endpoint": "https://api.archives-ouvertes.fr/search/",
+      "params": {
+        "q": "machine learning",
+        "fq": "docType_s:UNDEFINED",
+        "wt": "json",
+        "start": 0,
+        "rows": 5,
+        "sort": "score desc",
+        "fl": "halId_s,title_s,docType_s,docSubType_s"
+      },
+      "started_at": "2026-11-05T06:03:41.734562+00:00",
+      "status": "failed",
+      "error": "ReadTimeout",
+      "seconds": 10.74
+    },
+    {
+      "label": "HAL unrestricted type facets",
+      "endpoint": "https://api.archives-ouvertes.fr/search/",
+      "params": {
+        "q": "*:*",
+        "wt": "json",
+        "rows": 0,
+        "facet": "true",
+        "facet.field": "docType_s",
+        "facet.limit": 100
+      },
+      "started_at": "2026-11-05T06:03:53.478555+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "status": "ok",
+      "data": {
+        "samples": [],
+        "facets": {
+          "facet_queries": {},
+          "facet_fields": {
+            "docType_s": [
+              "ART",
+              2275377,
+              "COMM",
+              1097394,
+              "COUV",
+              415175,
+              "THESE",
+              190761,
+              "OUV",
+              126981,
+              "MEM",
+              99510,
+              "UNDEFINED",
+              96375,
+              "POSTER",
+              84565,
+              "OTHER",
+              82221,
+              "REPORT",
+              80844,
+              "IMG",
+              71963,
+              "ISSUE",
+              18553,
+              "BLOG",
+              17083,
+              "NOTICE",
+              16904,
+              "PROCEEDINGS",
+              16826,
+              "HDR",
+              10553,
+              "PATENT",
+              8881,
+              "VIDEO",
+              5986,
+              "LECTURE",
+              5264,
+              "REPORT_LABO",
+              5205,
+              "TRAD",
+              4340,
+              "REPORT_MAST",
+              3413,
+              "REPORT_LPRO",
+              2747,
+              "REPORT_LICE",
+              2701,
+              "SOFTWARE",
+              2214,
+              "PRESCONF",
+              918,
+              "SON",
+              858,
+              "CREPORT",
+              851,
+              "MAP",
+              597,
+              "REPORT_DOCT",
+              581,
+              "REPORT_ETAB",
+              491,
+              "REPORT_FORM",
+              270,
+              "REPORT_GMAST",
+              222,
+              "NOTE",
+              144,
+              "SYNTHESE",
+              125,
+              "REPORT_FPROJ",
+              115,
+              "ETABTHESE",
+              110,
+              "REPORT_GLICE",
+              91,
+              "REPACT",
+              77,
+              "MEMLIC",
+              41,
+              "REPORT_RFOINT",
+              24,
+              "REPORT_COOR",
+              20,
+              "REPORT_RETABINT",
+              11
+            ]
+          },
+          "facet_ranges": {},
+          "facet_intervals": {},
+          "facet_heatmaps": {}
+        }
+      },
+      "seconds": 1.57
+    },
+    {
+      "label": "PubMed search",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "params": {
+        "db": "pubmed",
+        "term": "cancer",
+        "retstart": 0,
+        "retmax": 5,
+        "retmode": "json"
+      },
+      "started_at": "2026-11-05T06:03:45.544894+00:00",
+      "status": "failed",
+      "error": "ReadTimeout",
+      "seconds": 10.33
+    },
+    {
+      "label": "OSF old search",
+      "endpoint": "https://api.osf.io/v2/preprints/",
+      "params": {
+        "filter[title]": "learning",
+        "page": 1,
+        "page[size]": 2
+      },
+      "started_at": "2026-11-05T06:03:40.123454+00:00",
+      "status": "failed",
+      "error": "ReadTimeout",
+      "seconds": 11.16
+    },
+    {
+      "label": "PsyArXiv old search",
+      "endpoint": "https://api.osf.io/v2/providers/preprints/psyarxiv/preprints/",
+      "params": {
+        "filter[title]": "learning",
+        "page": 1,
+        "page[size]": 2
+      },
+      "started_at": "2026-11-05T06:03:52.282212+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.api+json; charset=utf-8",
+      "status": "ok",
+      "data": [
+        {
+          "id": "vbufs_v2",
+          "resource_type": "preprints",
+          "attributes": {
+            "title": "Unlearning Modal Existential Constructions in L2 English: Implicational Universals and Frequency",
+            "doi": null,
+            "article_doi": null,
+            "is_published": true,
+            "date_withdrawn": null
+          }
+        },
+        {
+          "id": "t5x2s_v1",
+          "resource_type": "preprints",
+          "attributes": {
+            "title": "Reinforcement learning processes underlying the onset and maintenance of compulsive ritualistic behavior",
+            "doi": null,
+            "article_doi": null,
+            "is_published": true,
+            "date_withdrawn": null
+          }
+        }
+      ],
+      "seconds": 1.63
+    },
+    {
+      "label": "SocArXiv old search",
+      "endpoint": "https://api.osf.io/v2/providers/preprints/socarxiv/preprints/",
+      "params": {
+        "filter[title]": "learning",
+        "page": 1,
+        "page[size]": 2
+      },
+      "started_at": "2026-11-05T06:03:54.910676+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.api+json; charset=utf-8",
+      "status": "ok",
+      "data": [
+        {
+          "id": "w893r_v1",
+          "resource_type": "preprints",
+          "attributes": {
+            "title": "How Much Active Learning? A Rapid Systematic Review of Contextual Moderators and an Evidence-Weighted Dosage Model for Political Science Teaching",
+            "doi": null,
+            "article_doi": null,
+            "is_published": true,
+            "date_withdrawn": null
+          }
+        },
+        {
+          "id": "hdp7t_v2",
+          "resource_type": "preprints",
+          "attributes": {
+            "title": "Learning from Abroad? Citizen Preferences for International Policy Models",
+            "doi": null,
+            "article_doi": null,
+            "is_published": true,
+            "date_withdrawn": null
+          }
+        }
+      ],
+      "seconds": 1.04
+    }
+  ]
+}

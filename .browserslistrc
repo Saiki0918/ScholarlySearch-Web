@@ -1,0 +1,8 @@
+# Browsers that project support
+
+>0.3%,
+last 2 versions,
+Firefox ESR,
+not dead # 添加后看不到明显效果，新版浏览器内大部分css都已经支持
+not op_mini all, 
+fully supports es6

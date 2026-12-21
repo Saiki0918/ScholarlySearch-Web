@@ -1,0 +1,53 @@
+// this is a custom root style
+@use './mixins/utils.scss' as *;
+
+* {
+  box-sizing: inherit;
+}
+
+:root {
+  --ml-scrollbar: var(--ml-scrollbar-bg);
+  --ml-scrollbar-hover: var(--ml-scrollbar-bg-hover);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  background-color: var(--ml-white);
+  color: var(--ml-text-color-primary);
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+
+  &-thumb {
+    background-color: var(--ml-scrollbar);
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 6px;
+
+    &:hover {
+      background-color: var(--ml-scrollbar-hover);
+    }
+  }
+
+  &-track {
+    background-color: transparent;
+  }
+}
+
+
+button {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    outline: none;
+  }
+}

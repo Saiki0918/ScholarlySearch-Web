@@ -1,0 +1,187 @@
+
+.el-message {
+   /* 基础颜色 */
+  --message-bg: var(--ml-el-message-bg);
+  --message-border: var(--ml-el-message-border);
+  --message-text: var(--ml-el-message-text);
+  --message-close: var(--ml-el-message-close);
+  --message-close-hover: var(--ml-el-message-close-hover);
+  --message-shadow: var(--ml-el-message-shadow);
+  --message-shadow-soft: var(--ml-el-message-shadow-soft);
+  --message-shadow-highlight: var(--ml-el-message-shadow-highlight);
+
+  /* 状态颜色 */
+  --message-success: var(--ml-el-message-success);
+  --message-success-border: var(--ml-el-message-success-border);
+  --message-info: var(--ml-el-message-info);
+  --message-info-border: var(--ml-el-message-info-border);
+  --message-warning: var(--ml-el-message-warning);
+  --message-error: var(--ml-el-message-error);
+
+  /* 警告 */
+  --message-warning-bg: var(--ml-el-message-warning-bg);
+  --message-warning-border: var(--ml-el-message-warning-border);
+  --message-warning-text: var(--ml-el-message-warning-text);
+  --message-warning-shadow: var(--ml-el-message-warning-shadow);
+  --message-warning-icon-shadow: var(--ml-el-message-warning-icon-shadow);
+
+  /* 错误 */
+  --message-error-bg: var(--ml-el-message-error-bg);
+  --message-error-border: var(--ml-el-message-error-border);
+  --message-error-text: var(--ml-el-message-error-text);
+  --message-error-shadow: var(--ml-el-message-error-shadow);
+  --message-error-icon-shadow: var(--ml-el-message-error-icon-shadow);
+
+  min-width: 0 !important;
+  width: max-content;
+  max-width: 480px;
+  padding: 11px 18px 11px 14px !important;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--message-border) !important;
+  border-radius: 999px !important;
+  background: var(--message-bg) !important;
+  box-shadow:
+    0 6px 18px var(--message-shadow),
+    0 1px 4px var(--message-shadow-soft),
+    inset 0 1px 0 var(--message-shadow-highlight) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+
+  /* 图标 */
+  .el-message__icon {
+    width: auto;
+    height: auto;
+    margin: 0 9px 0 0 !important;
+    flex-shrink: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  /* 内容 */
+  .el-message__content {
+    min-width: 0;
+    padding: 0 !important;
+    color: var(--message-text) !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: 0.1px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* 关闭按钮 */
+  .el-message__closeBtn {
+    position: static;
+    top: auto;
+    right: auto;
+    margin-left: 12px;
+    flex-shrink: 0;
+    color: var(--message-close);
+    font-size: 13px;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      color: var(--message-close-hover);
+      transform: scale(1.12);
+    }
+  }
+
+  /* 成功：保持白色，只突出图标 */
+  &--success {
+    background: var(--message-bg) !important;
+    border-color: var(--message-success-border) !important;
+
+    .el-message__icon {
+      color: var(--message-success) !important;
+    }
+  }
+
+  /* 信息：保持白色，只突出图标 */
+  &--info {
+    background: var(--message-bg) !important;
+    border-color: var(--message-info-border) !important;
+
+    .el-message__icon {
+      color: var(--message-info) !important;
+    }
+  }
+
+  /* 警告：轻微暖色背景 */
+  &--warning {
+    background: var(--message-warning-bg) !important;
+    border-color: var(--message-warning-border) !important;
+    box-shadow:
+      0 6px 18px var(--message-warning-shadow),
+      0 1px 4px var(--message-shadow-soft),
+      inset 0 1px 0 var(--message-shadow-highlight) !important;
+
+    .el-message__icon {
+      color: var(--message-warning) !important;
+      filter: drop-shadow(0 1px 2px var(--message-warning-icon-shadow));
+    }
+
+    .el-message__content {
+      color: var(--message-warning-text) !important;
+    }
+  }
+
+  /* 错误：轻微红色背景 */
+  &--error {
+    background: var(--message-error-bg) !important;
+    border-color: var(--message-error-border) !important;
+    box-shadow:
+      0 6px 18px var(--message-error-shadow),
+      0 1px 4px var(--message-shadow-soft),
+      inset 0 1px 0 var(--message-shadow-highlight) !important;
+
+    .el-message__icon {
+      color: var(--message-error) !important;
+      filter: drop-shadow(0 1px 2px var(--message-error-icon-shadow));
+    }
+
+    .el-message__content {
+      color: var(--message-error-text) !important;
+    }
+  }
+}
+
+/* ==================== 进入动画 ==================== */
+
+.el-message-fade-enter-active {
+  animation: message-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+/* ==================== 离开动画 ==================== */
+
+.el-message-fade-leave-active {
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.16s ease-out;
+  will-change: opacity, transform;
+}
+
+.el-message-fade-leave-to {
+  opacity: 0;
+  transform: translate3d(-50%, -8px, 0);
+}
+
+/* ==================== 进入过渡 ==================== */
+
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, -10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}

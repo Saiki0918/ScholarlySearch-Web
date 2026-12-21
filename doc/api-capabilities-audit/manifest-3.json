@@ -1,0 +1,11 @@
+[
+  ["osf_spec", "https://developer.osf.io/swagger.json"],
+  ["dblp_faq", "https://dblp.org/faq/"],
+  ["dblp_api_faq", "https://dblp.org/faq/13501473.html"],
+  ["dblp_types", "https://dblp.org/faq/16154937.html"],
+  ["chemrxiv_home", "https://chemrxiv.org/"],
+  ["chemrxiv_discovery_2", "https://www.bing.com/search?q=ChemRxiv+API+%E6%96%87%E6%A1%A3"],
+  ["epmc_doc", "https://europepmc.org/RestfulWebService"],
+  ["psyarxiv_home", "https://psyarxiv.com"],
+  ["zenodo_types", "https://zenodo.org/api/vocabularies/resourcetypes?size=100"]
+]

@@ -1,0 +1,236 @@
+{
+  "key": "researchsquare",
+  "url": "https://www.researchsquare.com/",
+  "checked_at_utc": "2026-11-05T06:58:16.977039+00:00",
+  "status": 200,
+  "final_url": "https://www.researchsquare.com/",
+  "content_type": "text/html; charset=utf-8",
+  "title": "Home | Research Square",
+  "text": "Home | Research Square\nBrowse\nPreprints\nIn Review\nJournals\nCOVID-19 Preprints\nAJE Video Bytes\nResearch Tools\nResearch Promotion\nAJE Professional Editing\nAJE Rubriq\nAbout\nPreprint Platform\nIn Review\nEditorial Policies\nHelp Center\nSign In\nSubmit a Preprint\nShare early.\nImprove your manuscript.\nMake an impact.\nSubmit a preprint\nSatellite image of the Sundarbans in Bangladesh\n.\nNASA image created by Jesse Allen, Earth Observatory, using data obtained from the University of Maryland’s Global Land Cover Facility.\n[Public domain]\nFeatured Preprints\nBrowse preprints\nLoading...\nBrowse preprints\nRecent Videos\nOrder a video\nBrowse videos\nLearn how Research Square Videos can boost the impact of your research\nBrowse videos\nFeatured Subjects\nAnesthesiology & Pain Medicine\nCancer Biology\nComputational Biology\nDentistry\nDevelopmental Biology\nEpigenetics & Genomics\nGeneral Microbiology\nInfectious Diseases\nInternal Medicine\nNeurology\nOncology\nPediatrics\nPhysiology\nPsychology\nStructural Biology\nHow can we support your research?\nContact Us\nResearch Square lets you share your work early, gain feedback from the community, and start making changes to your manuscript prior to peer review in a journal.\nAs a division of Research Square Company, we’re committed to making research communication faster, fairer, and more useful. We do this by developing innovative software and high quality services for the global research community. Our growing team is made up of researchers and industry professionals working together to solve the most critical problems facing scientific publishing.\nAlso discoverable on\nPlatform\nAbout\nIn Review\nEditorial Policies\nHelp Center\nResources\nAuthor Services\nAccessibility\nAPI Access\nRSS feed\nManage Cookie Preferences\n© Research Square\n2026\n| ISSN 2693-5015 (online)\nPrivacy Policy\nTerms of Service\nDo Not Sell My Personal Information",
+  "links": [
+    {
+      "label": "",
+      "href": "/"
+    },
+    {
+      "label": "Preprints",
+      "href": "/browse"
+    },
+    {
+      "label": "In Review Journals",
+      "href": "/journals"
+    },
+    {
+      "label": "COVID-19 Preprints",
+      "href": "/coronavirus"
+    },
+    {
+      "label": "AJE Video Bytes",
+      "href": "/browse?articleType=Video"
+    },
+    {
+      "label": "Research Promotion",
+      "href": "/researchers/promotion"
+    },
+    {
+      "label": "AJE Professional Editing",
+      "href": "/researchers/editing"
+    },
+    {
+      "label": "AJE Rubriq",
+      "href": "/researchers/rubriq"
+    },
+    {
+      "label": "Preprint Platform",
+      "href": "/researchers/preprints"
+    },
+    {
+      "label": "In Review",
+      "href": "/researchers/in-review"
+    },
+    {
+      "label": "Editorial Policies",
+      "href": "/legal/editorial"
+    },
+    {
+      "label": "Help Center",
+      "href": "https://support.researchsquare.com"
+    },
+    {
+      "label": "Sign In",
+      "href": "/login"
+    },
+    {
+      "label": "Submit a Preprint",
+      "href": "/submit"
+    },
+    {
+      "label": "Submit a preprint",
+      "href": "/submit"
+    },
+    {
+      "label": "NASA image created by Jesse Allen, Earth Observatory, using data obtained from the University of Maryland’s Global Land Cover Facility.",
+      "href": "https://commons.wikimedia.org/wiki/File:Sundarbans.jpg"
+    },
+    {
+      "label": "Browse preprints",
+      "href": "/browse"
+    },
+    {
+      "label": "Browse preprints",
+      "href": "/browse"
+    },
+    {
+      "label": "Order a video",
+      "href": "/researchers/promotion"
+    },
+    {
+      "label": "Browse videos",
+      "href": "/browse?articleType=Video"
+    },
+    {
+      "label": "Learn how Research Square Videos can boost the impact of your research",
+      "href": "/researchers/promotion"
+    },
+    {
+      "label": "Browse videos",
+      "href": "https://vimeo.com/researchsquare/albums"
+    },
+    {
+      "label": "Anesthesiology & Pain Medicine",
+      "href": "/browse?subjectArea=Anesthesiology%20%26%20Pain%20Medicine"
+    },
+    {
+      "label": "Cancer Biology",
+      "href": "/browse?subjectArea=Cancer%20Biology"
+    },
+    {
+      "label": "Computational Biology",
+      "href": "/browse?subjectArea=Computational%20Biology"
+    },
+    {
+      "label": "Dentistry",
+      "href": "/browse?subjectArea=Dentistry"
+    },
+    {
+      "label": "Developmental Biology",
+      "href": "/browse?subjectArea=Developmental%20Biology"
+    },
+    {
+      "label": "Epigenetics & Genomics",
+      "href": "/browse?subjectArea=Epigenetics%20%26%20Genomics"
+    },
+    {
+      "label": "General Microbiology",
+      "href": "/browse?subjectArea=General%20Microbiology"
+    },
+    {
+      "label": "Infectious Diseases",
+      "href": "/browse?subjectArea=Infectious%20Diseases"
+    },
+    {
+      "label": "Internal Medicine",
+      "href": "/browse?subjectArea=Internal%20Medicine"
+    },
+    {
+      "label": "Neurology",
+      "href": "/browse?subjectArea=Neurology"
+    },
+    {
+      "label": "Oncology",
+      "href": "/browse?subjectArea=Oncology"
+    },
+    {
+      "label": "Pediatrics",
+      "href": "/browse?subjectArea=Pediatrics"
+    },
+    {
+      "label": "Physiology",
+      "href": "/browse?subjectArea=Physiology"
+    },
+    {
+      "label": "Psychology",
+      "href": "/browse?subjectArea=Psychology"
+    },
+    {
+      "label": "Structural Biology",
+      "href": "/browse?subjectArea=Structural%20Biology"
+    },
+    {
+      "label": "Contact Us",
+      "href": "https://support.researchsquare.com/"
+    },
+    {
+      "label": "",
+      "href": "/"
+    },
+    {
+      "label": "",
+      "href": "https://twitter.com/researchsquare"
+    },
+    {
+      "label": "",
+      "href": "https://www.facebook.com/researchsquare"
+    },
+    {
+      "label": "",
+      "href": "https://www.youtube.com/c/researchsquare"
+    },
+    {
+      "label": "",
+      "href": "https://www.instagram.com/researchsquarecompany/"
+    },
+    {
+      "label": "",
+      "href": "https://www.linkedin.com/company/research-square-co"
+    },
+    {
+      "label": "Also discoverable on",
+      "href": "https://www.researcher-app.com/?utm_source=researchsquare&utm_medium=referral&utm_campaign=&utm_content=logo"
+    },
+    {
+      "label": "About",
+      "href": "/researchers/preprints"
+    },
+    {
+      "label": "In Review",
+      "href": "/researchers/in-review"
+    },
+    {
+      "label": "Editorial Policies",
+      "href": "/legal/editorial"
+    },
+    {
+      "label": "Help Center",
+      "href": "https://support.researchsquare.com"
+    },
+    {
+      "label": "Author Services",
+      "href": "/researchers"
+    },
+    {
+      "label": "Accessibility",
+      "href": "/accessibility"
+    },
+    {
+      "label": "API Access",
+      "href": "/request-api"
+    },
+    {
+      "label": "RSS feed",
+      "href": "/rss.xml"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/legal/privacy"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/legal/terms-of-service"
+    },
+    {
+      "label": "Do Not Sell My Personal Information",
+      "href": "/legal/do-not-sell-my-personal-information"
+    }
+  ]
+}

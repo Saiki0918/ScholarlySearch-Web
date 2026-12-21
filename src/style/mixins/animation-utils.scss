@@ -1,0 +1,76 @@
+// 滚动遮挡效果
+@mixin scroll-effect($showSize: 40px, $start: true) {
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-effect linear both;
+    animation-timeline: scroll(self);
+
+    @if ($start) {
+      animation-direction: alternate;
+    }
+  }
+
+  @keyframes scroll-effect {
+    0%,
+    100% {
+      mask-image: linear-gradient(180deg,
+          #000 calc(100% - $showSize),
+          transparent 100%);
+    }
+
+    1%,
+    99% {
+      mask-image: linear-gradient(180deg,
+          transparent 0%,
+          #000 $showSize,
+          #000 calc(100% - $showSize),
+          transparent 100%);
+    }
+  }
+}
+
+// 上下进入动画 单次
+@mixin fade-in-up($duration: 0.3s, $delay: 0s) {
+  animation: fade-in-up $duration ease-out forwards;
+  animation-delay: $delay;
+}
+
+// 浅入浅出动画 单次
+@mixin fade-opacity($duration: 0.3s, $delay: 0s) {
+  animation: fade-opacity $duration ease-out forwards;
+  animation-delay: $delay;
+}
+
+// 边框流光动画
+@mixin border-flow($showAnimation: true) {
+  --ml-filed-card-highlight-start: #bfdbfe;
+  --ml-filed-card-highlight-center: #2563eb;
+  --ml-filed-card-highlight-end: #60a5fa;
+  --ml-filed-card-highlight-mask: #000;
+
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--field-card-highlight-angle),
+      transparent 0 58%,
+      var(--ml-filed-card-highlight-start) 68%,
+      var(--ml-filed-card-highlight-center) 78%,
+      var(--ml-filed-card-highlight-end) 88%,
+      transparent 100%
+    );
+    mask:
+      linear-gradient(var(--ml-filed-card-highlight-mask) 0 0) content-box,
+      linear-gradient(var(--ml-filed-card-highlight-mask) 0 0);
+    mask-composite: exclude;
+    @if $showAnimation {
+      opacity: 1;
+      animation: field-card-highlight 3s linear infinite;
+    }
+  }
+}

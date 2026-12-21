@@ -1,0 +1,11 @@
+[
+  ["openalex_source_types", "https://help.openalex.org/data/source-types/"],
+  ["dblp_blog_api", "https://blog.dblp.org/?s=API"],
+  ["dblp_dtd", "https://dblp.org/xml/dblp.dtd"],
+  ["epmc_swagger", "https://www.ebi.ac.uk/europepmc/webservices/rest/swagger.json"],
+  ["epmc_repos", "https://api.github.com/orgs/EuropePMC/repos?per_page=100"],
+  ["pubmed_api", "https://www.ncbi.nlm.nih.gov/home/develop/api/"],
+  ["nlmcatalog", "https://www.ncbi.nlm.nih.gov/nlmcatalog/journals/"],
+  ["osf_psyarxiv", "https://api.osf.io/v2/providers/preprints/psyarxiv/"],
+  ["osf_socarxiv", "https://api.osf.io/v2/providers/preprints/socarxiv/"]
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "platform": "OpenAlex",
+    "file": "openalex_endpoints.json",
+    "url": "https://help.openalex.org/api/endpoints/",
+    "http_status": 200,
+    "assessment": "有效：完整端点索引"
+  },
+  {
+    "platform": "OpenAlex",
+    "file": "openalex_types.json",
+    "url": "https://help.openalex.org/data/work-types/",
+    "http_status": 200,
+    "assessment": "有效：25 项 works 类型"
+  },
+  {
+    "platform": "OpenAlex",
+    "file": "openalex_source_types.json",
+    "url": "https://help.openalex.org/data/source-types/",
+    "http_status": 200,
+    "assessment": "有效：6 项来源类型及 metadata 例外说明"
+  },
+  {
+    "platform": "Crossref",
+    "file": "crossref_readme.json",
+    "url": "https://raw.githubusercontent.com/CrossRef/rest-api-doc/master/README.md",
+    "http_status": 200,
+    "assessment": "有效：官方 REST README"
+  },
+  {
+    "platform": "Crossref",
+    "file": "crossref_types.json",
+    "url": "https://api.crossref.org/types",
+    "http_status": 200,
+    "assessment": "有效：30 项类型 JSON"
+  },
+  {
+    "platform": "arXiv",
+    "file": "arxiv.json",
+    "url": "https://info.arxiv.org/help/api/user-manual.html",
+    "http_status": 200,
+    "assessment": "有效：完整 API 手册"
+  },
+  {
+    "platform": "Europe PMC",
+    "file": "epmc_fields.json",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json",
+    "http_status": 200,
+    "assessment": "有效：143 个字段原值"
+  },
+  {
+    "platform": "Europe PMC",
+    "file": "epmc_tools.json",
+    "url": "https://api.github.com/repos/EuropePMC/epmc-tools/contents/README.md",
+    "http_status": 200,
+    "assessment": "有效：官方组织工具仓库 README，提及文章／资助／标注 API"
+  },
+  {
+    "platform": "Europe PMC",
+    "file": "epmc_doc.json",
+    "url": "https://europepmc.org/RestfulWebService",
+    "http_status": 403,
+    "assessment": "未取得正文：REST 官网文档 403"
+  },
+  {
+    "platform": "Europe PMC",
+    "file": "epmc_help.json",
+    "url": "https://europepmc.org/Help",
+    "http_status": 403,
+    "assessment": "未取得正文：Help 403"
+  },
+  {
+    "platform": "PubMed",
+    "file": "pubmed.json",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/help/",
+    "http_status": 200,
+    "assessment": "有效：Help，82 项类型与 51 项字段"
+  },
+  {
+    "platform": "PubMed",
+    "file": "pubmed_eutils.json",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+    "http_status": 200,
+    "assessment": "非有效手册：验证码页"
+  },
+  {
+    "platform": "DBLP",
+    "file": "dblp_blog_updates.json",
+    "url": "https://blog.dblp.org/2020/08/18/new-dblp-url-scheme-and-api-changes/",
+    "http_status": 200,
+    "assessment": "有效：作者书目与单篇导出 API"
+  },
+  {
+    "platform": "DBLP",
+    "file": "dblp_blog_sparql.json",
+    "url": "https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/",
+    "http_status": 200,
+    "assessment": "有效：SPARQL API 官方说明"
+  },
+  {
+    "platform": "DBLP",
+    "file": "dblp_api_faq.json",
+    "url": "https://dblp.org/faq/13501473.html",
+    "http_status": 202,
+    "assessment": "非有效文档：反爬页；简单搜索参数／类型标签未核实"
+  },
+  {
+    "platform": "DBLP",
+    "file": "dblp_venue_api.json",
+    "url": "https://dblp.org/search/venue/api?q=Nature&format=json&h=1",
+    "http_status": 202,
+    "assessment": "非有效业务响应：反爬页"
+  },
+  {
+    "platform": "DBLP",
+    "file": "dblp_author_api.json",
+    "url": "https://dblp.org/search/author/api?q=Knuth&format=json&h=1",
+    "http_status": null,
+    "assessment": "未取得业务响应：超时"
+  },
+  {
+    "platform": "DOAJ",
+    "file": "doaj.json",
+    "url": "https://doaj.org/api/v4/docs",
+    "http_status": 200,
+    "assessment": "有效：API v4 搜索使用说明"
+  },
+  {
+    "platform": "DOAJ",
+    "file": "doaj_author_query.json",
+    "url": "https://doaj.org/api/search/articles/bibjson.author.name%3A%22Smith%22?pageSize=1",
+    "http_status": 200,
+    "assessment": "有效：官方 API 作者字段查询小样本，pageSize=1"
+  },
+  {
+    "platform": "OSF",
+    "file": "osf_spec.json",
+    "url": "https://developer.osf.io/swagger.json",
+    "http_status": 200,
+    "assessment": "有效：完整 API 规范；从规范提取顶层集合和过滤字段"
+  },
+  {
+    "platform": "PsyArXiv",
+    "file": "osf_psyarxiv.json",
+    "url": "https://api.osf.io/v2/providers/preprints/psyarxiv/",
+    "http_status": 200,
+    "assessment": "有效：官方 provider 记录"
+  },
+  {
+    "platform": "SocArXiv",
+    "file": "osf_socarxiv.json",
+    "url": "https://api.osf.io/v2/providers/preprints/socarxiv/",
+    "http_status": 200,
+    "assessment": "有效：官方 provider 记录"
+  },
+  {
+    "platform": "SocArXiv",
+    "file": "socarxiv_faq.json",
+    "url": "https://socopen.org/frequently-asked-questions/",
+    "http_status": 200,
+    "assessment": "有效：3 个稿件阶段"
+  },
+  {
+    "platform": "HAL",
+    "file": "hal.json",
+    "url": "https://api.archives-ouvertes.fr/docs/search",
+    "http_status": 200,
+    "assessment": "有效：Search API 说明"
+  },
+  {
+    "platform": "HAL",
+    "file": "hal_ref.json",
+    "url": "https://api.archives-ouvertes.fr/docs/ref",
+    "http_status": 200,
+    "assessment": "有效：11 个参考目录"
+  },
+  {
+    "platform": "HAL",
+    "file": "hal_types.json",
+    "url": "https://api.archives-ouvertes.fr/ref/doctype/?wt=json&rows=100",
+    "http_status": 200,
+    "assessment": "有效：31 顶层类型及完整子类关系"
+  },
+  {
+    "platform": "HAL",
+    "file": "hal_fields.json",
+    "url": "https://api.archives-ouvertes.fr/docs/search/?schema=fields#fields",
+    "http_status": 200,
+    "assessment": "有效：完整字段模型"
+  },
+  {
+    "platform": "Zenodo",
+    "file": "zenodo.json",
+    "url": "https://developers.zenodo.org/",
+    "http_status": 200,
+    "assessment": "有效：开发文档；含旧版类型与资源搜索方向"
+  },
+  {
+    "platform": "Zenodo",
+    "file": "zenodo_types.json",
+    "url": "https://zenodo.org/api/vocabularies/resourcetypes?size=100",
+    "http_status": 200,
+    "assessment": "有效：当前完整 43 项资源类型词表，无下一页"
+  }
+]

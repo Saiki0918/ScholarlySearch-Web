@@ -1,0 +1,324 @@
+{
+  "key": "socarxiv_faq",
+  "url": "https://socopen.org/frequently-asked-questions/",
+  "checked_at_utc": "2026-11-05T07:00:13.596885+00:00",
+  "status": 200,
+  "final_url": "https://socopen.org/frequently-asked-questions/",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "FAQ – SocOpen: Home of SocArXiv",
+  "text": "FAQ – SocOpen: Home of SocArXiv\nSkip to content\nSocOpen: Home of SocArXiv\nPrimary Menu\nWelcome\nNews and essays\nModeration Policy\nAI Policy\nMedia\nFAQ\nContact\nFAQ\nHere is a\nbasic how-to guide\nto using SocArXiv. This offers step-by-step instructions for uploading a paper, attaching supplemental materials, uploading a new version of the paper if you revise it, and linking your paper to the published version in a journal.\nFor more information, here are answers to the questions we get most often. Please let us know if your question isn’t answered here!\nWhat is SocArXiv?\nHow do I upload a paper?\nWhat is SocArXiv’s moderation policy?\nWhat is open access?\nWhat is a preprint?\nWhat can I post to SocArXiv?\nHow should I license my work on SocArXiv?\nWhat about other research materials?\nDoes a specific journal I have in mind allow me to share preprints in SocArXiv?\nDoes Google Scholar index SocArXiv?\nDo papers that are upload to SocArXiv receive a Digital Object Identifier?\nWhat are the benefits of using SocArXiv?\nWhat is the legal status of SocArXiv?\nHow can we make sure that SocArXiv isn’t just bought up by Elsevier or some other company the way SSRN was?\nWhat are the Center for Open Science and the Open Science Framework?\nWhy use SocArXiv versus other sites?\nCan I withdraw a paper already posted?\nWhat is SocArXiv?\nSocArXiv\n, open archive of the social sciences, is a partner of the nonprofit\nCenter for Open Science (COS)\nand is housed at the University of Maryland. SocArXiv provides a free and publicly accessible platform for social scientists to upload working papers, pre-prints, published papers, data, and code. SocArXiv\nis dedicated to opening up social science, to reach more people more effectively, to improve research, and build the future of scholarly communication.\nSince the development of SocArXiv was first announced in July 2016, researchers have deposited about 5000 papers.\nHow do I upload a paper?\nYou can go straight to\nSocArXiv.org\nand click on “Add a Preprint,” and follow the instructions. (If you haven’t yet, you will need to create a free account on the Open Science Framework as part of that process.) Here is a\nbasic how-to guide\nto using SocArXiv. For an example, here’s a\nvideo tutorial\nof someone uploading a paper.\nWhat is SocArXiv’s moderation policy?\nPapers are moderated before they appear on SocArXiv, a process we expect to take less than two days. Our policy involves a six-point checklist, confirming that papers are (1) scholarly (as well as minimally informative and complete), (2) in research areas that we support, (3) are plausibly categorized, (4) are not fraudulent, (5) are correctly attributed, (6) are in languages that we moderate, and (7) are in text-searchable formats (such as PDF or docx). In addition, we seek to accept only papers that authors have the right to share, although we do not check copyrights in the moderation process. For details, view\nthe moderation policy\n. Note that, starting in 2025, new versions are subject to moderation as well.\nWhat is open access?\nHistorically, academic journal articles are published behind “paywalls,” which means only those who have a subscription (often through their university library) or the ability to pay  can access and read them. Open access refers to the practice of making academic research publicly available for free, which means more people can access and read it.\nWhat is a “preprint”?\nA preprint is generally considered to be “a manuscript draft that has not yet been subject to formal peer review, distributed to receive early feedback on research from peers\n”\n(Source:\nOpen Research Glossary\n). Some people also refer to this as an “\nunrefereed preprint\n.” By another definition, “preprint” includes papers that have been accepted for publication in a scholarly journal, but not yet been “printed” (on paper or electronically). For example, when journals post accepted papers that have not yet been “published,” these may be called preprints as well.\nWhat can I post to SocArXiv?\nAlthough SocArXiv is part of the\nOpen Science Framework Preprints service\n, we host research papers at a number of stages in the research process:\nWorking papers: Any draft of a paper that is ready to share with interested parties, but has not yet been peer reviewed. If you are sharing your work with a group of colleagues, a conference, or a journal, this may be the perfect time to widen the circle and post it on SocArXiv.\nPreprints: Most people use this term to refer to completed papers that have not yet been peer reviewed (like working papers). However, by some definitions this includes versions of a paper that have been peer reviewed but are not yet published by a journal. However you define preprints, SocArXiv will host them.\nPost-prints: After a paper has been published by a journal, this is a version that you elect to share on our open platform. It may be a version that does not include the journal’s formatting or other changes, or it may be the publisher’s copy (or “version of record”) if you have the right to distribute it. This is the version you share when you’ve published something but it’s behind a paywall and you want anyone to be able to read it.\nHow should I license my work on SocArXiv?\nWe offer a variety of license options: Most prominently, we have No license, CC-0 1.0 Universal (public domain waiver), or CC-BY Attribution 4.0 International. Both of these CC options are excellent choices that allow reuse, adaptation, copying, and distribution, including commercially. A CC-0 option is a donation of the work to the public domain (no permission required) whereas CC-BY allows the author to retain copyright, and requires the reader to give credit to the source and to provide a link to the license terms. Both licenses promote openness, efficiency and progress by providing certainty to the user as to what reuses or adaptations can be made. Read more\nhere\n.\nWhat about other research materials?\nEvery paper on SocArXiv is automatically associated with a Project on the\nOpen Science Framework platform\n. Researchers can attach data, code, or other research materials to their papers by including them in the associated project. We also encourage sharing data and code on the Open Science Framework in the spirit of openness and transparency. (The\nhow-to guide\nincludes information on sharing research materials.)\nI have a specific journal in mind to publish in, do they allow me to share preprints in SocArXiv?\nAlmost all academic journal publishers permit sharing of preprint versions. T\nhe American Sociological Association\nexplicitly permits\nauthors to post their papers in repositories, before, during, or after they are reviewed by ASA journals. We have compiled a list of prominent sociology journals and their preprint/archive policies, and made it\navailable here\n. In addition, you can check a specific journal by looking at their website or try\nOpen Policy Finder\n, which is a database of publisher copyright and self-archiving policies.\nDoes Google Scholar index SocArXiv?\nYes, Google Scholar is successfully ingesting and linking to SocArXiv papers (and other papers on the OSF Preprints server).\nDo papers that are upload to SocArXiv receive a Digital Object Identifier?\nYes.\nIn addition, if a paper previously has a DOI from a different publisher, that information can be included when uploading it to SocArXiv, which will allow the paper to link to the latest published version. Note also that the OSF platform on which SocArXiv runs creates a persistent URL for every paper.\nWhat are the benefits of using SocArXiv?\nStable, persistent URL to use in your CV, professional portfolio, citations, etc.\nDownload statistics\nGetting your work out faster than traditional publishing\nOne place to store many outputs and materials for each project\nPromote\nsocial science without walls\nby supporting open access, open source, public goods research infrastructure.\nWhat is the legal status of SocArXiv?\nSocArXiv is a partner of the nonprofit\nCenter for Open Science (COS)\n, and SocArXiv as a web platform is hosted on the\nOSF Framework\n. As a legal entity, SocArXiv is an administrative unit at University of Maryland, College Park (UMD). Grants and donations come to UMD, and then are administered by SocArXiv Director Philip Cohen. The SocArXiv\nSteering Committee\nis actively involved in an advisory role, and volunteer working groups provide additional assistance. UMD provides fiscal oversight, ensuring that all expenses paid are justified according to University standards.\nHow can we be sure that SocArXiv isn’t just bought up by Elsevier or some other company the way SSRN was?\nYou can’t be sure, although we give your our word. However, SocArXiv does not own your papers and anyone can always continue to give them away for free, so Elsevier wouldn’t make much money trying to sell them. In addition, the whole\nCenter for Open Science system\nis backed up by “a $250,000 preservation fund for hosted data in the event that COS had to curtail or close its offices. If activated, the preservation fund will preserve and maintain read access to hosted data.”\nWhat is the Center for Open Science (COS) and the Open Science Framework (OSF)?\nCOS\nis our technology partner and the owner of\nOSF Preprints\n, the platform on which SocArXiv runs. OSF Preprints is a part of\nOSF\n, which “provides free and open source project management support for researchers across the entire research lifecycle.” It not only hosts SocArXiv papers, but also allows you to link your papers to other components of your research projects, such as data and code. You can learn more about COS by visiting their\nFAQ page\n.\nWhy use SocArXiv versus other sites?\nResearchGate, Academia.edu\nPersonal website\nYour institutional repository\nSocArXiv\nFree to upload\nyes\nyes\nyes\nyes\nFree to read\nMay require registration\nyes\nyes\nyes\nNon-profit, public-interest service\nno\nIf hosted by your university\nIf hosted by your university\nyes\nComplete metadata, including co-authors, DOI, ORCID, etc.\nmaybe\nno\nmaybe\nyes\nLink to repository for data, code, etc.\nno\nIf you build it\nmaybe\nyes\nPersistent URL across versions\n?\nno\nno\nyes\nMint DOI for your paper\n?\nno\nsome\nyes\nDownload count\nsome?\nmaybe\nmaybe\nyes\nContributing to the future of open scholarly communication\nno\nweakly\nmaybe\nyes\nCan I withdraw a paper already posted?\nGenerally, papers cannot be withdrawn once accepted, unless we have a legal obligation to remove a paper, such as if it contains private personal information or it is subject to a substantiated copyright claim. If you want to correct a paper, you should post a new version. If you no longer stand behind a paper, you may post a new version that announces the paper as withdrawn. Older versions will still be available in the version history, but the new version will be served to readers first if they follow links or references to the original paper. Our policy, with a more detailed rationale, is available\nhere\n.\nShare this:\nTweet\nShare on Reddit (Opens in new window)\nReddit\nMore\nLike\nLoading...\nWelcome\n. SocArXiv is dedicated to opening up social science, to reach people more effectively, to improve our research, and build the future.\nThis work is licensed under a\nCreative Commons Attribution 4.0 International License\n.\nFollow SocArXiv on\nBluesky\n.\nGet email updates\nEmail Address:\nFollow\nContribute\nMake a tax deductible contribution to SocArXiv through the University of Maryland:\nClick here\n.\nSocArXiv on Facebook\nSocArXiv on Facebook\nBlog at WordPress.com.\nSubscribe\nSubscribed\nSocOpen: Home of SocArXiv\nJoin 555 other subscribers\nSign me up\nHave a WordPress.com account?\nLog in now.\nSocOpen: Home of SocArXiv\nCopy shortlink\nView post in Reader\nManage subscriptions\nSign up\nLog in\nReport this content\nCollapse this bar\n%d",
+  "links": [
+    {
+      "label": "Skip to content",
+      "href": "#content"
+    },
+    {
+      "label": "",
+      "href": "https://socopen.org/"
+    },
+    {
+      "label": "SocOpen: Home of SocArXiv",
+      "href": "https://socopen.org/"
+    },
+    {
+      "label": "Welcome",
+      "href": "https://socopen.org/"
+    },
+    {
+      "label": "News and essays",
+      "href": "https://socopen.org/news-and-essays/"
+    },
+    {
+      "label": "Moderation Policy",
+      "href": "https://socopen.org/moderation-policy/"
+    },
+    {
+      "label": "AI Policy",
+      "href": "https://socopen.org/ai-policy/"
+    },
+    {
+      "label": "Media",
+      "href": "https://socopen.org/media/"
+    },
+    {
+      "label": "FAQ",
+      "href": "https://socopen.org/frequently-asked-questions/"
+    },
+    {
+      "label": "Contact",
+      "href": "https://socopen.org/contact/"
+    },
+    {
+      "label": "",
+      "href": "https://socopen.org/"
+    },
+    {
+      "label": "basic how-to guide",
+      "href": "https://docs.google.com/document/d/1b6fLVD4jnDS3AF1gCEeBWFR9SvHVU5_GpjomZThTyA8/edit?usp=sharing"
+    },
+    {
+      "label": "What is SocArXiv?",
+      "href": "#What is SocArXiv"
+    },
+    {
+      "label": "How do I upload a paper?",
+      "href": "#How do I upload a paper"
+    },
+    {
+      "label": "What is SocArXiv’s moderation policy?",
+      "href": "#What is SocArXiv's moderation policy"
+    },
+    {
+      "label": "What is open access?",
+      "href": "#What is open access"
+    },
+    {
+      "label": "What is a preprint?",
+      "href": "#What is a preprint"
+    },
+    {
+      "label": "What can I post to SocArXiv?",
+      "href": "#What can I post to SocArXiv"
+    },
+    {
+      "label": "How should I license my work on SocArXiv?",
+      "href": "#How should I license my work on SocArXiv"
+    },
+    {
+      "label": "What about other research materials?",
+      "href": "#What about other research materials"
+    },
+    {
+      "label": "Does a specific journal I have in mind allow me to share preprints in SocArXiv?",
+      "href": "#Does a specific journal I have in mind allow me to share preprints in SocArXiv"
+    },
+    {
+      "label": "Does Google Scholar index SocArXiv?",
+      "href": "#Does Google Scholar index SocArXiv"
+    },
+    {
+      "label": "Do papers that are upload to SocArXiv receive a Digital Object Identifier?",
+      "href": "#Do papers that are upload to SocArXiv receive a Digital Object Identifier"
+    },
+    {
+      "label": "What are the benefits of using SocArXiv?",
+      "href": "#What are the benefits of using SocArXiv"
+    },
+    {
+      "label": "What is the legal status of SocArXiv?",
+      "href": "#What is the legal status of SocArXiv"
+    },
+    {
+      "label": "How can we make sure that SocArXiv isn’t just bought up by Elsevier or some other company the way SSRN was?",
+      "href": "#How can we be sure that SocArXiv isn’t just bought up by Elsevier or some other company the way SSRN was"
+    },
+    {
+      "label": "What are the Center for Open Science and the Open Science Framework?",
+      "href": "#What are the Center for Open Science and the Open Science Framework"
+    },
+    {
+      "label": "Why use SocArXiv versus other sites?",
+      "href": "#Why use SocArXiv versus other sites"
+    },
+    {
+      "label": "Can I withdraw a paper already posted?",
+      "href": "#Can I withdraw a paper already posted?"
+    },
+    {
+      "label": "SocArXiv",
+      "href": "https://socopen.org/welcome/"
+    },
+    {
+      "label": "Center for Open Science (COS)",
+      "href": "https://cos.io"
+    },
+    {
+      "label": "SocArXiv.org",
+      "href": "http://SocArXiv.org"
+    },
+    {
+      "label": "basic how-to guide",
+      "href": "https://docs.google.com/document/d/1b6fLVD4jnDS3AF1gCEeBWFR9SvHVU5_GpjomZThTyA8/edit?usp=sharing"
+    },
+    {
+      "label": "video tutorial",
+      "href": "https://www.youtube.com/watch?v=QMO03K79aes"
+    },
+    {
+      "label": "the moderation policy",
+      "href": "https://socopen.org/moderation-policy/"
+    },
+    {
+      "label": "Open Research Glossary",
+      "href": "https://figshare.com/articles/Open_Research_Glossary/1482094"
+    },
+    {
+      "label": "unrefereed preprint",
+      "href": "http://biorxiv.org/content/what-unrefereed-preprint"
+    },
+    {
+      "label": "Open Science Framework Preprints service",
+      "href": "https://osf.io"
+    },
+    {
+      "label": "here",
+      "href": "https://socopen.org/2017/06/13/how-should-i-license-my-work-on-socarxiv/"
+    },
+    {
+      "label": "Open Science Framework platform",
+      "href": "https://osf.io"
+    },
+    {
+      "label": "how-to guide",
+      "href": "https://docs.google.com/document/d/1b6fLVD4jnDS3AF1gCEeBWFR9SvHVU5_GpjomZThTyA8/edit?usp=sharing"
+    },
+    {
+      "label": "explicitly permits",
+      "href": "http://www.asanet.org/research-publications/journal-resources/authors/online-article-posting-policy"
+    },
+    {
+      "label": "available here",
+      "href": "https://docs.google.com/document/d/1Knde_bJa2GXj8xiOvQXIrIzGK-ecX9V39xO5An_yXUk/edit?usp=sharing"
+    },
+    {
+      "label": "Open Policy Finder",
+      "href": "https://openpolicyfinder.jisc.ac.uk/"
+    },
+    {
+      "label": "social science without walls",
+      "href": "https://socopen.org/2017/02/15/social-science-without-walls/"
+    },
+    {
+      "label": "Center for Open Science (COS)",
+      "href": "https://cos.io"
+    },
+    {
+      "label": "OSF Framework",
+      "href": "https://osf.io"
+    },
+    {
+      "label": "Steering Committee",
+      "href": "https://socopen.org/welcome/"
+    },
+    {
+      "label": "Center for Open Science system",
+      "href": "https://osf.io/faq/"
+    },
+    {
+      "label": "COS",
+      "href": "https://cos.io"
+    },
+    {
+      "label": "OSF Preprints",
+      "href": "https://osf.io"
+    },
+    {
+      "label": "OSF",
+      "href": "https://cos.io/our-products/open-science-framework/"
+    },
+    {
+      "label": "FAQ page",
+      "href": "https://osf.io/faq/"
+    },
+    {
+      "label": "here",
+      "href": "https://docs.google.com/document/d/11Xc_2Rz6CnM2LqnTDPnrc8JaiwfPy7QDdUKVhNjx-v4/edit?usp=sharing"
+    },
+    {
+      "label": "Tweet",
+      "href": "https://twitter.com/share"
+    },
+    {
+      "label": "Share on Reddit (Opens in new window) Reddit",
+      "href": "https://socopen.org/frequently-asked-questions/?share=reddit"
+    },
+    {
+      "label": "More",
+      "href": "#"
+    },
+    {
+      "label": "",
+      "href": "https://www.pinterest.com/pin/create/link/?url=https%3A%2F%2Fsocopen.org%2Ffrequently-asked-questions%2F&media=https%3A%2F%2Fsocopen.org%2Fwp-content%2Fuploads%2F2016%2F07%2Fsocarxiv-e1542651969574.jpg%3Fw%3D96&description=FAQ"
+    },
+    {
+      "label": "Welcome",
+      "href": "https://socopen.org/welcome/"
+    },
+    {
+      "label": "",
+      "href": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "label": "Creative Commons Attribution 4.0 International License",
+      "href": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "label": "Bluesky",
+      "href": "https://bsky.app/profile/socarxiv.bsky.social"
+    },
+    {
+      "label": "Click here",
+      "href": "http://giving.umd.edu/giving/fund.php?name=socarxiv"
+    },
+    {
+      "label": "SocArXiv on Facebook",
+      "href": "https://www.facebook.com/socarxiv/"
+    },
+    {
+      "label": "SocArXiv on Facebook",
+      "href": "https://www.facebook.com/socarxiv/"
+    },
+    {
+      "label": "Blog at WordPress.com.",
+      "href": "https://wordpress.com/?ref=footer_blog"
+    },
+    {
+      "label": "Subscribe",
+      "href": ""
+    },
+    {
+      "label": "Subscribed",
+      "href": ""
+    },
+    {
+      "label": "SocOpen: Home of SocArXiv",
+      "href": "https://socopen.org"
+    },
+    {
+      "label": "Log in now.",
+      "href": "https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fsocopen.org%252Ffrequently-asked-questions%252F"
+    },
+    {
+      "label": "SocOpen: Home of SocArXiv",
+      "href": "https://socopen.org"
+    },
+    {
+      "label": "Copy shortlink",
+      "href": "https://wp.me/P7D9dL-eO"
+    },
+    {
+      "label": "View post in Reader",
+      "href": "https://wordpress.com/reader/blogs/112764593/posts/918"
+    },
+    {
+      "label": "Manage subscriptions",
+      "href": "https://subscribe.wordpress.com/"
+    },
+    {
+      "label": "Sign up",
+      "href": "https://wordpress.com/start/"
+    },
+    {
+      "label": "Log in",
+      "href": "https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fsocopen.org%252Ffrequently-asked-questions%252F"
+    },
+    {
+      "label": "Report this content",
+      "href": "https://wordpress.com/abuse/?report_url=https://socopen.org/frequently-asked-questions/"
+    },
+    {
+      "label": "Collapse this bar",
+      "href": ""
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "ts-node": {
+    "compilerOptions": {
+      "module": "ESNext"
+    },
+    "esm": true
+  },
+  "compilerOptions": {
+    /* Visit https://aka.ms/tsconfig to read more about this file */
+    "noEmit": true,
+    "sourceMap": true,
+    "incremental": true,
+    "composite": true,
+    "rootDirs": [
+      "./src"
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ESNext",
+      "ES5",
+      "ES6",
+      "DOM"
+    ],
+    // 兼容不同扩展类型
+    "resolveJsonModule": true,
+    "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": false,
+    // 兼容ES模式
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    // 兼容不同运行环境和老版本
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    // 跟随 pnpm 的链接到真实包路径，才能继续解析 Vue 的类型依赖。
+    "preserveSymlinks": false,
+    "forceConsistentCasingInFileNames": true,
+    "useDefineForClassFields": true,
+    "allowUmdGlobalAccess": true,
+    // typeScript 严格检查范围
+    "strict": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "alwaysStrict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "allowUnreachableCode": true,
+    "skipLibCheck": true,
+    // 全局申明类型
+    "types": [
+      "vite/client",
+      "element-plus/global",
+      // SVG 插件未通过 exports 暴露 client 声明，直接引用包内的类型文件。
+      "./node_modules/vite-plugin-svg-icons/client.d.ts",
+    ], // 需要根据构建工具和插件配置设置
+  },
+  "include": [
+    "./src/**/*",
+    "./src/**/*.vue",
+    "package.json",
+    "./*.ts",
+    "./*.js",
+    "./.vite-vue/**/*",
+    "./config/**/*",
+    "**/*"
+  ],
+  "exclude": [
+    "node_modules"
+  ],
+  "references": [
+    // {
+    //   "path": "./plugin/tsconfig.json"
+    // }
+  ], // 子模块{path: ''} 子模块需要编写自己的tsconfig(必须设置composite: true) 加快构建时间，让项目进行模块化开发
+}

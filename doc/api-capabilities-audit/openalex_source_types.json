@@ -1,0 +1,428 @@
+{
+  "key": "openalex_source_types",
+  "url": "https://help.openalex.org/data/source-types/",
+  "checked_at_utc": "2026-11-05T07:05:18.150606+00:00",
+  "status": 200,
+  "final_url": "https://help.openalex.org/data/source-types/",
+  "content_type": "text/html; charset=utf-8",
+  "title": "Source types – Vocabulary | OpenAlex Help Center",
+  "text": "Source types – Vocabulary | OpenAlex Help Center\nOpenAlex\nHelp\nSearch help center…\n⌘K\nSearch runs on the deployed site — it’s unavailable in local dev.\nHome\nStart\nAI\nLearn\nHow-to\nTutorials\nReference\nAccess\nData\nAPI\nOpenAlex App\nHome\nStart\nAI\nHow-to\nTutorials\nAccess\nData\nAPI\nApp\nOverview\nHow it's built\nCommon attributes\nNative\nOverview\nWorks\nOverview\nCitations\nOpen access\nMatching and merging\nExpansion corpus\nDOIs\nAttributes\nAuthors\nOverview\nDisambiguation\nORCID\nSources\nOverview\nRepositories\nAttributes\nPublishers\nFunders\nAwards\nInstitutions\nComponent\nOverview\nAuthorships\nLocations\nRaw affiliation strings\nAboutness\nOverview\nSDGs\nStudy designs\nDomains\nFields\nSubfields\nTopics\nKeywords\nConcepts (deprecated)\nVocabulary\nOverview\nWork types\nSource types\nInstitution types\nCountries\nContinents\nLanguages\nLicenses\nIndexes\nUser-created\nOverview\nCollections\nCurations\nMore\nSource lists\nData\nVocabulary\nSource types\nEg:\nsource-types/journal\nCount:\n6\nLinks:\nsources\nA\nsource type\nclassifies the kind of venue where works are hosted: a\njournal\n, a\nrepository\n, a\nconference\nproceedings, a\nbook series\n, an\nebook platform\n. Every\nsource\nhas exactly one type, exposed as its\ntype\nfield, chosen from the short controlled vocabulary below. Because a venue’s kind already exists crisply in the real world, source types are a\nvocabulary entity\n: OpenAlex doesn’t adjudicate what a source\nis\n, it just standardizes the label so you can filter and group by it reliably. Source types use short, human-readable IDs (\njournal\n,\nrepository\n) rather than the minted\nW\n/\nA\n/\nS\nscheme; a type’s full ID looks like\nhttps://openalex.org/source-types/journal\n.\nAbout\nThe vocabulary is a small, fixed set of venue kinds. OpenAlex assigns each\nsource\na single type from the list below based on its metadata and origin (journals and their ISSNs from Crossref and the\nDOAJ\n, repositories from their harvested registries, and so on). We don’t decide the boundary between a journal and a repository; we standardize the label. See the\nSources guide\nfor more.\nValues\nThe complete controlled vocabulary (live from\napi.openalex.org/source-types\n). The\ndisplay_name\nfor each type is identical to its ID.\nID\nDefinition\njournal\nPeer-reviewed periodicals like\nNature\nor\nThe Lancet\nthat publish research on a regular schedule.\nrepository\nOpen archives like Zenodo, PubMed, and Figshare where researchers deposit papers, data, and preprints.\nebook platform\nDigital platforms hosting scholarly books and monographs.\nbook series\nNumbered collections of scholarly books published under a shared series title.\nconference\nProceedings and abstracts from academic conferences, like IEEE and IOP Conference Series.\nother\nSources that don’t fit the standard categories above.\nHow books and conferences map onto these types (a book or a year’s conference is a volume of its series or platform, never a source of its own) is explained under\nBooks and conferences\n.\nOne wrinkle: you’ll also meet sources with\ntype: metadata\n— metadata-only records — even though\nmetadata\nisn’t a value in the\n/source-types\nregistry. See\nSources\nfor how it’s used.\nAttributes\nEach source type is a small object. Attributes shared with other entities are documented once on\nCommon attributes\n.\nid\nString.\nThe\nOpenAlex ID\nfor this type, e.g.\nhttps://openalex.org/source-types/journal\n. See\nCommon attributes\n.\ndisplay_name\nString.\nThe human-readable name of the type — identical to the ID’s final segment (\njournal\n,\nrepository\n). See\nCommon attributes\n.\ndescription\nString.\nA one-line definition of the type (the same text shown in the\nValues\ntable above).\nworks_count\nInteger.\nHow many\nworks\nhave a location whose source is of this type. See\nCommon attributes\n.\ncited_by_count\nInteger.\nTotal citations across all works hosted by sources of this type. See\nCommon attributes\n.\nworks_api_url\nString.\nA ready-made\nWorks\nAPI URL listing every work hosted by a source of this type, e.g.\nhttps://api.openalex.org/works?filter=locations.source.type:journal\n.\ncreated_date\nString.\nThe date this type was added to OpenAlex (\nYYYY-MM-DDTHH:MM:SS\n, an ISO 8601 date and time). See\nCommon attributes\n.\nupdated_date\nString.\nThe\nISO 8601\nUTC timestamp of the last change to this type object. See\nCommon attributes\n.\nIn the API\nThe source-types endpoint is at\napi.openalex.org/source-types\n; fetch a single type by ID at\n/source-types/journal\n. To filter\nsources\nthemselves by type, use\nfilter=type:journal\non the sources endpoint. To filter\nworks\nby the type of venue that hosts them, filter on the source’s type through a location:\nfilter=locations.source.type:repository\n(or\nprimary_location.source.type\nfor just the primary venue). See\nFiltering\nfor filter syntax and the\nendpoints index\nfor all endpoints.\nLast updated\nOctober 26, 2026\nView as Markdown\nOn this page\nAbout\nValues\nAttributes\nIn the API",
+  "links": [
+    {
+      "label": "OpenAlex Help",
+      "href": "/"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Start",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "AI",
+      "href": "/how-to/ai-assistants/"
+    },
+    {
+      "label": "How-to",
+      "href": "/how-to/"
+    },
+    {
+      "label": "Tutorials",
+      "href": "/tutorials/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "OpenAlex App",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Start",
+      "href": "/quickstart/"
+    },
+    {
+      "label": "AI",
+      "href": "/how-to/ai-assistants/"
+    },
+    {
+      "label": "How-to",
+      "href": "/how-to/"
+    },
+    {
+      "label": "Tutorials",
+      "href": "/tutorials/"
+    },
+    {
+      "label": "Access",
+      "href": "/access/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "API",
+      "href": "/api/"
+    },
+    {
+      "label": "App",
+      "href": "https://openalex.org"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/"
+    },
+    {
+      "label": "How it's built",
+      "href": "/data/how-its-built/"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/native/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/works/"
+    },
+    {
+      "label": "Citations",
+      "href": "/data/works/citations/"
+    },
+    {
+      "label": "Open access",
+      "href": "/data/works/open-access/"
+    },
+    {
+      "label": "Matching and merging",
+      "href": "/data/works/matching/"
+    },
+    {
+      "label": "Expansion corpus",
+      "href": "/data/works/corpus/"
+    },
+    {
+      "label": "DOIs",
+      "href": "/data/works/dois/"
+    },
+    {
+      "label": "Attributes",
+      "href": "/data/works/attributes/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/authors/"
+    },
+    {
+      "label": "Disambiguation",
+      "href": "/data/authors/disambiguation/"
+    },
+    {
+      "label": "ORCID",
+      "href": "/data/authors/orcid/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "Repositories",
+      "href": "/data/sources/repositories/"
+    },
+    {
+      "label": "Attributes",
+      "href": "/data/sources/attributes/"
+    },
+    {
+      "label": "Publishers",
+      "href": "/data/publishers/"
+    },
+    {
+      "label": "Funders",
+      "href": "/data/funders/"
+    },
+    {
+      "label": "Awards",
+      "href": "/data/awards/"
+    },
+    {
+      "label": "Institutions",
+      "href": "/data/institutions/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/component/"
+    },
+    {
+      "label": "Authorships",
+      "href": "/data/authorships/"
+    },
+    {
+      "label": "Locations",
+      "href": "/data/locations/"
+    },
+    {
+      "label": "Raw affiliation strings",
+      "href": "/data/raw-affiliation-strings/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/aboutness/"
+    },
+    {
+      "label": "SDGs",
+      "href": "/data/sdgs/"
+    },
+    {
+      "label": "Study designs",
+      "href": "/data/study-designs/"
+    },
+    {
+      "label": "Domains",
+      "href": "/data/domains/"
+    },
+    {
+      "label": "Fields",
+      "href": "/data/fields/"
+    },
+    {
+      "label": "Subfields",
+      "href": "/data/subfields/"
+    },
+    {
+      "label": "Topics",
+      "href": "/data/topics/"
+    },
+    {
+      "label": "Keywords",
+      "href": "/data/keywords/"
+    },
+    {
+      "label": "Concepts (deprecated)",
+      "href": "/data/concepts/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/vocabulary/"
+    },
+    {
+      "label": "Work types",
+      "href": "/data/work-types/"
+    },
+    {
+      "label": "Source types",
+      "href": "/data/source-types/"
+    },
+    {
+      "label": "Institution types",
+      "href": "/data/institution-types/"
+    },
+    {
+      "label": "Countries",
+      "href": "/data/countries/"
+    },
+    {
+      "label": "Continents",
+      "href": "/data/continents/"
+    },
+    {
+      "label": "Languages",
+      "href": "/data/languages/"
+    },
+    {
+      "label": "Licenses",
+      "href": "/data/licenses/"
+    },
+    {
+      "label": "Indexes",
+      "href": "/data/indexes/"
+    },
+    {
+      "label": "Overview",
+      "href": "/data/user-created/"
+    },
+    {
+      "label": "Collections",
+      "href": "/data/collections/"
+    },
+    {
+      "label": "Curations",
+      "href": "/data/curations/"
+    },
+    {
+      "label": "Source lists",
+      "href": "/data/source-lists/"
+    },
+    {
+      "label": "Data",
+      "href": "/data/"
+    },
+    {
+      "label": "Vocabulary",
+      "href": "/data/vocabulary/"
+    },
+    {
+      "label": "source-types/journal",
+      "href": "https://openalex.org/source-types/journal"
+    },
+    {
+      "label": "6",
+      "href": "https://openalex.org/source-types"
+    },
+    {
+      "label": "sources",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "source",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "vocabulary entity",
+      "href": "/data/vocabulary/"
+    },
+    {
+      "label": "source",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "DOAJ",
+      "href": "https://doaj.org/"
+    },
+    {
+      "label": "Sources guide",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "api.openalex.org/source-types",
+      "href": "https://api.openalex.org/source-types"
+    },
+    {
+      "label": "Books and conferences",
+      "href": "/data/sources/#books-and-conferences-the-series-is-the-source"
+    },
+    {
+      "label": "Sources",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/"
+    },
+    {
+      "label": "OpenAlex ID",
+      "href": "/data/#the-openalex-id-scheme"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/#id"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/#display_name"
+    },
+    {
+      "label": "Values",
+      "href": "#values"
+    },
+    {
+      "label": "works",
+      "href": "/data/works/"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/#works_count"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/#cited_by_count"
+    },
+    {
+      "label": "Works",
+      "href": "/data/works/"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/#created_date"
+    },
+    {
+      "label": "ISO 8601",
+      "href": "https://en.wikipedia.org/wiki/ISO_8601"
+    },
+    {
+      "label": "Common attributes",
+      "href": "/data/common-attributes/#updated_date"
+    },
+    {
+      "label": "api.openalex.org/source-types",
+      "href": "https://api.openalex.org/source-types"
+    },
+    {
+      "label": "/source-types/journal",
+      "href": "https://api.openalex.org/source-types/journal"
+    },
+    {
+      "label": "sources",
+      "href": "/data/sources/"
+    },
+    {
+      "label": "filter=type:journal",
+      "href": "https://api.openalex.org/sources?filter=type:journal"
+    },
+    {
+      "label": "works",
+      "href": "/data/works/"
+    },
+    {
+      "label": "filter=locations.source.type:repository",
+      "href": "https://api.openalex.org/works?filter=locations.source.type:repository"
+    },
+    {
+      "label": "Filtering",
+      "href": "/api/filtering/"
+    },
+    {
+      "label": "endpoints index",
+      "href": "/api/endpoints/"
+    },
+    {
+      "label": "View as Markdown",
+      "href": "/data/source-types.md"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Values",
+      "href": "#values"
+    },
+    {
+      "label": "Attributes",
+      "href": "#attributes"
+    },
+    {
+      "label": "In the API",
+      "href": "#in-the-api"
+    }
+  ]
+}

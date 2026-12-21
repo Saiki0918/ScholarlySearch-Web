@@ -1,0 +1,1080 @@
+{
+  "key": "arxiv",
+  "url": "https://info.arxiv.org/help/api/user-manual.html",
+  "checked_at_utc": "2026-11-05T06:58:09.806517+00:00",
+  "status": 200,
+  "final_url": "https://info.arxiv.org/help/api/user-manual.html",
+  "content_type": "text/html",
+  "title": "arXiv API User's Manual - arXiv info",
+  "text": "arXiv API User's Manual - arXiv info\n| arXiv e-print repository\nSkip to content\narXiv info\narXiv API User's Manual\nInitializing search\nGitHub\narXiv info\nGitHub\nHome\nAbout\nAbout\nWho we are\nGovernance\nGovernance\nBoard of Directors\nOperational Guidelines\narXiv Advisory Board\nScience Advisory Council\nEditorial Advisory Council\nInstitutions Advisory Council\nMembership\nFunding\nReports\nAccessibility\narXiv Blog\nHelp\nHelp\nSubmit an Article\nSubmit an Article\nSubmit TeX/LaTeX\nSubmit a PDF\nLegacy Submission System\nFAQ\nStatus Information\nAncillary Files (data, code, images)\nAvailability of submissions\nCategory cross listing\nEndorsement\nAdding Journal Reference and DOI\nLicenses\nMetadata for Required and Optional Fields\nSubmit a new version of a work\nOversized Submissions\nSubmit a Paper List for Conference Proceedings\nCreating tar and zip Files for Upload\nWhat is TeX\nProxy / Third Party Submission\nTranslations\nVersion Availability\nWhy Submit TeX?\nWithdraw / Retract a Submission\nFind and Read Articles\nFind and Read Articles\nSearch for articles\nViewing submissions\nEmail subscriptions for new papers\narXiv Identifier\nConfiguring your browser\nRSS Feeds\nLicenses\nPermissions and Reuse\nWhat is MathJax?\nAccounts\nAccounts\nDirections for Author Registration\nAuthor Identifiers\nORCID identifiers\nAuthority Records\nWhy isn't a Person \"Registered as an Author?\"\nBulk Access to Metadata and Full Text\nBulk Access to Metadata and Full Text\narXiv Identifier for Interacting Services\nFull Text via S3\nAPI for Metadata\nRSS Feeds\nInstitutional Repository Interoperability\nAutomated DOI and journal reference updates from publishers\nBrand\nBrand\nName and logo use\nBrand Pillars\nColors\nFonts\nLogos\nQuotes\nBranded Merchandise\nTagline\nThe arXiv Voice\nLabs\nLabs\narXivLabs: Showcase\nPolicies\nPolicies\nCode of conduct\nPrivacy policy\nIdentity, affiliation, and registration\nSubmittal agreement\nAuthority Records\nSubmission Overview\nAvailability of submissions\nContent Moderation\nLicenses\nWithdraw / Retract a Submission\nCategory cross listing\nTranslations\nNon-English submissions\nWhy Submit TeX?\nProxy / Third Party Submission\nCopyright Infringement\nCategories\narXiv Usage Stats\nTable of contents\narXiv API User's Manual\nTable of Contents\n1. Preface\n2. API QuickStart\n3. Structure of the API\n3.1. Calling the API\n3.1.1. Query Interface\n3.1.1.1. search_query and id_list logic\n3.1.1.2. start and max_results paging\n3.1.1.3. sort order for return results\n3.2. The API Response\n3.3. Outline of an Atom feed\n3.3.1. Feed Metadata\n3.3.1.1. <title>, <id>, <link> and <updated>\n3.3.1.2. OpenSearch Extension Elements\n3.3.2. Entry Metadata\n3.3.2.1. <title>, <id>, <published>, and <updated>\n3.3.2.2. <summary>, <author> and <category>\n3.3.2.3. <link>'s\n3.3.2.4. <arxiv> extension elements\n3.4. Errors\n4. Examples\n4.1. Simple Examples\n4.1.1. Perl\n4.1.2. Python\n4.1.3. Ruby\n4.1.4. PHP\n4.2. Detailed Parsing Examples\n5. Appendices\n5.1. Details of Query Construction\n5.1.1. A Note on Article Versions\n5.2. Details of Atom Results Returned\n5.3. Subject Classifications\narXiv API User's Manual\nPlease review the\nTerms of Use for arXiv APIs\nbefore using the arXiv\nAPI.\nTable of Contents\n1. Preface\n2. API QuickStart\n3. Structure of the API\n3.1. Calling the API\n3.1.1. Query Interface\n3.1.1.1. search_query and id_list\nlogic\n3.1.1.2. start and max_results paging\n3.1.1.3. sort order for return results\n3.2. The API Response\n3.3. Outline of an Atom feed\n3.3.1. Feed Metadata\n3.3.1.1. <title>, <id>, <link> and\n<updated>\n3.3.1.2. OpenSearch Extension\nElements\n3.3.2. Entry Metadata\n3.3.2.1. <title>, <id>, <published>, and\n<updated>\n3.3.2.1. <summary>, <author> and\n<category>\n3.3.2.3. <link>'s\n3.3.2.4. <arxiv> extension elements\n3.4. Errors\n4. Examples\n4.1. Simple Examples\n4.1.1. Perl\n4.1.2. Python\n4.1.3. Ruby\n4.1.4. PHP\n4.2. Detailed Parsing Examples\n5. Appendices\n5.1. Details of Query Construction\n5.1.1. A Note on Article Versions\n5.2. Details of Atom Results\nReturned\n5.3. Subject Classifications\n1. Preface\nThe arXiv API allows programmatic access to the hundreds of thousands of\ne-prints hosted on\narXiv.org\n.\nThis manual is meant to provide an introduction to using the API, as\nwell as documentation describing its details, and as such is meant to be\nread by both beginning and advanced users. To get a flavor for how the\nAPI works, see the\nAPI Quickstart\n. For more detailed\ninformation, see\nStructure of the API\n.\nFor examples of using the API from several popular programming languages\nincluding perl, python and ruby, see the\nExamples\nsection.\nFinally, the\nAppendices\ncontain an explanation of all\ninput parameters to the API, as well as the output format.\n2. API QuickStart\nThe easiest place to start with the API is by accessing it through a web\nbrowser. For examples of accessing the API through common programming\nlanguages, see the\nExamples\nsection.\nMost everyone that has read or submitted e-prints on the arXiv is\nfamiliar with the arXiv human web interface. These HTML pages can be\naccessed by opening up your web browser, and entering the following url\nin your web browser\nhttp://arxiv.org\nFrom there, the article listings can be browsed by clicking on one of\nthe many links, or you can search for articles using the search box in\nthe upper right hand side of the page. For example, if I wanted to\nsearch for articles that contain the word\nelectron\nin the title or\nabstract, I would type\nelectron\nin the search box, and click\nGo\n. If\nyou follow my example, you will see\nsomething like\nthis\n: a web\npage listing the title and authors of each result, with links to the\nabstract page, pdf, etc.\nIn its simplest form, the API can be used in exactly the same way.\nHowever, it uses a few shortcuts so there is less clicking involved. For\nexample, you can see the same search results for\nelectron\nby entering\nthe url\nhttp://export.arxiv.org/api/query?search_query=all:electron\n.\nAlternatively, you can search for articles that contain\nelectron\nAND\nproton\nwith the API by entering\nhttp://export.arxiv.org/api/query?search_query=all:electron+AND+all:proton\nWhat you see will look different from the HTML interface, but it\ncontains the same information as the search done with the human\ninterface. The reason why the results look different is that the API\nreturns results in the Atom 1.0 format, and not HTML. Since Atom is\ndefined as an XML grammar, it is much easier to digest for programs than\nHTML. The API is not intended to be used inside a web browser by itself,\nbut this is a particularly simple way to debug a program that does use\nthe API.\nYou might notice that your web browser has asked you if you want to\n“subscribe to this feed” after you enter the API url. This is because\nAtom is one of the formats used by web sites to syndicate their content.\nThese feeds are usually read with feed reader software, and are what is\ngenerated by the existing\narXiv rss feeds\n.\nThe current arXiv feeds only give you updates on new papers within the\ncategory you specify. One immediately useful thing to do with the API\nthen is to generate your own feed, based on a custom query!\nTo learn more about how to construct custom search queries with the API,\nsee the appendix on the\ndetails of query construction\n.\nTo learn about what information is returned by the API, see the section\non\nthe API response\n. To learn more about writing\nprograms to call the API, and digest the responses, we suggest starting\nwith the section on\nStructure of the API\n.\n3. Structure of the API\nIn this section, we'll go over some of the details of interacting with\nthe API. A diagram of a typical API call is shown below:\nExample: A typical API call\nRequest from url: http://export.arxiv.org/api/query  (1)\n with parameters: search_query=all:electron\n                .\n                .\n                .\nAPI server processes the request and sends the response\n                .\n                .\n                .\nResponse received by client.  (2)\nThe request can be made via HTTP GET, in which the parameters are\n    encoded in the url, or via an HTTP POST in which the parameters are\n    encoded in the HTTP request header. Most client libraries support\n    both methods.\nIf all goes well, the HTTP header will show a 200 OK status, and the\n    response body will contain the Atom response content as shown in the\nexample response\n.\n3.1. Calling the API\nAs mentioned above, the API can be called with an HTTP request of type\nGET or POST. For our purposes, the main difference is that the\nparameters are included in the url for a GET request, but not for the\nPOST request. Thus if the parameters list is unusually long, a POST\nrequest might be preferred.\nThe parameters for each of the API methods are explained below. For each\nmethod, the base url is\nhttp://export.arxiv.org/api/{method_name}?{parameters}\n3.1.1. Query Interface\nThe API query interface has\nmethod_name=query\n. The table below\noutlines the parameters that can be passed to the query interface.\nParameters are separated with the\n&\nsign in the constructed url's.\nquery\nparameters\ntype\ndefaults\nrequired\nsearch_query\nstring\nNone\nNo\nid_list\ncomma-delimited string\nNone\nNo\nstart\nint\n0\nNo\nmax_results\nint\n10\nNo\n3.1.1.1. search_query and id_list logic\nWe have already seen the use of\nsearch_query\nin the\nquickstart\nsection. The\nsearch_query\ntakes a string\nthat represents a search query used to find articles. The construction\nof\nsearch_query\nis described in the\nsearch query construction\nappendix\n. The\nid_list\ncontains a comma-delimited list\nof arXiv id's.\nThe logic of these two parameters is as follows:\nIf only\nsearch_query\nis given (\nid_list\nis blank or not given),\n    then the API will return results for each article that matches the\n    search query.\nIf only\nid_list\nis given (\nsearch_query\nis blank or not given),\n    then the API will return results for each article in\nid_list\n.\nIf\nBOTH\nsearch_query\nand\nid_list\nare given, then the API will\n    return each article in\nid_list\nthat matches\nsearch_query\n. This\n    allows the API to act as a results filter.\nThis is summarized in the following table:\nsearch_query\npresent\nid_list\npresent\nAPI returns\nyes\nno\narticles that match\nsearch_query\nno\nyes\narticles that are in\nid_list\nyes\nyes\narticles in\nid_list\nthat also match\nsearch_query\n3.1.1.2. start and max_results paging\nMany times there are hundreds of results for an API query. Rather than\ndownload information about all the results at once, the API offers a\npaging mechanism through\nstart\nand\nmax_results\nthat allows you to\ndownload chucks of the result set at a time. Within the total results\nset,\nstart\ndefines the index of the first returned result,\nusing\n0-based indexing\n.\nmax_results\nis the number of results returned by\nthe query. For example, if wanted to step through the results of a\nsearch_query\nof\nall:electron\n, we would construct the urls:\nhttp://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=10 (1)\nhttp://export.arxiv.org/api/query?search_query=all:electron&start=10&max_results=10 (2)\nhttp://export.arxiv.org/api/query?search_query=all:electron&start=20&max_results=10 (3)\nGet results 0-9\nGet results 10-19\nGet results 20-29\nDetailed examples of how to perform paging in a variety of programming\nlanguages can be found in the\nexamples\nsection.\nIn cases where the API needs to be called multiple times in a row, we encourage you to play nice and incorporate a 3 second delay in your code. The\ndetailed examples\nbelow illustrate how to do this in a variety of languages.\nBecause of speed limitations in our implementation of the API, the\nmaximum number of results returned from a single call (\nmax_results\n) is\nlimited to 30000 in slices of at most 2000 at a time, using the\nmax_results\nand\nstart\nquery parameters. For example to retrieve\nmatches 6001-8000:\nhttp://export.arxiv.org/api/query?search_query=all:electron&start=6000&max_results=2000\nLarge result sets put considerable load on the server and also take a\nlong time to render. We recommend to refine queries which return more\nthan 1,000 results, or at least request smaller slices. For bulk\nmetadata harvesting or set information, etc., the\nOAI-PMH\ninterface is more suitable. A request with\nmax_results\n>30,000 will result in an HTTP 400 error code with\nappropriate explanation. A request for 30000 results will typically take\na little over 2 minutes to return a response of over 15MB. Requests for\nfewer results are much faster and correspondingly smaller.\n3.1.1.3. sort order for return results\nThere are two options for for the result set to the API search,\nsortBy\nand\nsortOrder\n.\nsortBy\ncan be \"relevance\" (Apache Lucene's default\nRELEVANCE\nordering), \"lastUpdatedDate\", \"submittedDate\"\nsortOrder\ncan be either \"ascending\" or \"descending\"\nA sample query using these new parameters looks like:\nhttp://export.arxiv.org/api/query?search_query=ti:\"electron thermal conductivity\"&sortBy=lastUpdatedDate&sortOrder=ascending\n3.2. The API Response\nEverything returned by the API in the body of the HTTP responses is Atom\n1.0, including\nerrors\n. Atom is a grammar of XML that is\npopular in the world of content syndication, and is very similar to RSS\nfor this purpose. Typically web sites with dynamic content such as news\nsites and blogs will publish their content as Atom or RSS feeds.\nHowever, Atom is a general format that embodies the concept of a list of\nitems, and thus is well-suited to returning the arXiv search results.\n3.3. Outline of an Atom feed\nIn this section we will discuss the contents of the Atom documents\nreturned by the API. To see the full explanation of the Atom 1.0 format,\nplease see the\nAtom\nspecification\n.\nAn API response consists of an Atom\n<feed>\nelement which contains\nmetadata about the API call performed, as well as child\n<entry>\nelements which embody the metadata for each of the returned results.\nBelow we explain each of the elements and attributes. We will base our\ndiscussion on the\nsample results feed\ndiscussed in\nthe examples section.\nYou may notice that the results from the API are ordered differently that the results given by the\nHTML arXiv search interface\n. The HTML interface automatically sorts results in descending order based on the date of their submission, while the API returns results according to relevancy from the internal search engine. Thus when debugging a search query, we encourage you to use the API within a web browser, rather than the HTML search interface. If you want sorting by date, you can always do this within your programs by reading the\n<published>\ntag for each entry as explained\nbelow\n.\n3.3.1. Feed Metadata\nEvery response will contain the line:\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\nto signify that we are receiving XML 1.0 with a UTF-8 encoding.\nFollowing that line will be a line indicating that we are receiving an\nAtom feed:\n<feed xmlns=\"http://www.w3.org/2005/Atom\"\nxmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\"\nxmlns:arxiv=\"http://arxiv.org/schemas/atom\">\nYou will notice that three XML namespaces are defined. The default\nnamespace signifies that we are dealing with Atom 1.0. The other two\nnamespaces define extensions to Atom that we describe below.\n3.3.1.1. <title>, <id>, <link> and <updated>\nThe\n<title>\nelement gives the title for the feed:\n<title xmlns=\"http://www.w3.org/2005/Atom\">\n    ArXiv Query:  search_query=all:electron&amp;id_list=&amp;start=0&amp;max_results=1\n</title>\nThe title contains a canonicalized version of the query used to call the\nAPI. The canonicalization includes all parameters, using their defaults\nif they were not included, and always puts them in the order\nsearch_query\n,\nid_list\n,\nstart\n,\nmax_results\n, even if they were\nspecified in a different order in the actual query.\nThe\n<id>\nelement serves as a unique id for this query, and is useful\nif you are writing a program such as a feed reader that wants to keep\ntrack of all the feeds requested in the past. This id can then be used\nas a key in a database.\n<id xmlns=\"http://www.w3.org/2005/Atom\">\n    http://arxiv.org/api/cHxbiOdZaP56ODnBPIenZhzg5f8\n</id>\nThe id is guaranteed to be unique for each query.\nThe\n<link>\nelement provides a URL that can be used to retrieve this\nfeed again.\n<link xmlns=\"http://www.w3.org/2005/Atom\" href=\"http://arxiv.org/api/query?search_query=all:electron&amp;id_list=&amp;start=0&amp;max_results=1\" rel=\"self\" type=\"application/atom+xml\"/>\nNote that the url in the link represents the canonicalized version of\nthe query. The\n<link>\nprovides a GET requestable url, even if the\noriginal request was done via POST.\nThe\n<updated>\nelement provides the last time the contents of the feed\nwere last updated:\n<updated xmlns=\"http://www.w3.org/2005/Atom\">2007-10-08T00:00:00-04:00</updated>\nBecause the arXiv submission process works on a 24 hour submission cycle, new articles are only available to the API on the midnight\nafter\nthe articles were processed. The\n<updated>\ntag thus reflects the midnight of the day that you are calling the API.\nThis is very important\n- search results do not change until new articles are added. Therefore there is no need to call the API more than once in a day for the same query. Please cache your results. This primarily applies to production systems, and of course you are free to play around with the API while you are developing your program!\n3.3.1.2. OpenSearch Extension Elements\nThere are several extension elements defined in the OpenSearch namespace\nhttp://a9.com/-/spec/opensearch/1.1/\nOpenSearch\nis a lightweight technology\nthat acts in a similar way as the Web Services Description Language. The\nOpenSearch elements we have included allow OpenSearch enabled clients to\ndigest our results. Such clients often include search result aggregators\nand browser pluggins that allow searching from a variety of sources.\nThe OpenSearch extension elements can still be useful to you even if you\nare not writing one of these applications. The\n<opensearch:totalResults>\nelement lists how many results are in the\nresult set for the query:\n<opensearch:totalResults xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">\n   1000\n</opensearch:totalResults>\nThis can be very useful when implementing\npaging of search\nresults\n. The other two elements\n<opensearch:startIndex>\n, and\n<opensearch:itemsPerPage>\nare analogous to\nstart\n, and\nmax_results\ndiscussed above\n.\n<opensearch:startIndex xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">\n   0\n</opensearch:startIndex>\n<opensearch:itemsPerPage xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">\n   1\n</opensearch:itemsPerPage>\n3.3.2. Entry Metadata\nIf there are no errors, the\n<feed>\nelement contains 0 or more child\n<entry>\nelements with each\n<entry>\nrepresenting an article in the\nreturned results set. As explained in the\nerrors\nsection, if\nthere are errors, a single\n<entry>\nelement representing the error is\nreturned. Below the element description describes the elements for\n<entry>\n's representing arXiv articles. For a general discussion of\narXiv metadata, see the\narXiv metadata\nexplanation\n.\n3.3.2.1. <title>, <id>, <published>, and <updated>\nThe\n<title>\nelement contains the title of the article returned:\n<title xmlns=\"http://www.w3.org/2005/Atom\">\n    Multi-Electron Production at High Transverse Momenta in ep Collisions at HERA\n</title>\nThe\n<id>\nelement contains a url that resolves to the abstract page for\nthat article:\n<id xmlns=\"http://www.w3.org/2005/Atom\">\n    http://arxiv.org/abs/hep-ex/0307015\n</id>\nIf you want only the arXiv id for the article, you can remove the\nleading\nhttp://arxiv.org/abs/\nin the\n<id>\n.\nThe\n<published>\ntag contains the date in which the\nfirst\nversion of\nthis article was submitted and processed. The\n<updated>\nelement\ncontains the date on which the retrieved article was submitted and\nprocessed. If the version is version 1, then\n<published> == <updated>\n,\notherwise they are different. In the example below, the article\nretrieved was version 2, so\n<updated>\nand\n<published>\nare different\n(see the\noriginal\nquery\n).\n<published xmlns=\"http://www.w3.org/2005/Atom\">\n    2007-02-27T16:02:02-05:00\n</published>\n<updated xmlns=\"http://www.w3.org/2005/Atom\">\n    2007-06-25T17:09:59-04:00\n</updated>\n3.3.2.2. <summary>, <author> and <category>\nThe\n<summary>\nelement contains the abstract for the article:\n<summary xmlns=\"http://www.w3.org/2005/Atom\">\n    Multi-electron production is studied at high electron transverse momentum\n    in positron- and electron-proton collisions using the H1 detector at HERA.\n    The data correspond to an integrated luminosity of 115 pb-1. Di-electron\n    and tri-electron event yields are measured. Cross sections are derived in\n    a restricted phase space region dominated by photon-photon collisions. In\n    general good agreement is found with the Standard Model predictions.\n    However, for electron pair invariant masses above 100 GeV, three\n    di-electron events and three tri-electron events are observed, compared to\n    Standard Model expectations of 0.30 \\pm 0.04 and 0.23 \\pm 0.04,\n    respectively.\n</summary>\nThere is one\n<author>\nelement for each author of the paper in order of\nauthorship. Each\n<author>\nelement has a\n<name>\nsub-element which\ncontains the name of the author.\n<author xmlns=\"http://www.w3.org/2005/Atom\">\n      <name xmlns=\"http://www.w3.org/2005/Atom\">H1 Collaboration</name>\n</author>\nIf author affiliation is present, it is included as an\n<arxiv:affiliation>\nsubelement of the\n<author>\nelement as discussed\nbelow\n.\nThe\n<category>\nelement is used to describe either an arXiv, ACM, or\nMSC classification. See the\narXiv metadata\nexplanation\nfor more details about these\nclassifications. The\n<category>\nelement has two attributes,\nscheme\n,\nwhich is the categorization scheme, and\nterm\nwhich is the term used in\nthe categorization. Here is an example from the query\nhttp://export.arxiv.org/api/query?id_list=cs/9901002v1\n<category xmlns=\"http://www.w3.org/2005/Atom\" term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\"/>\n<category xmlns=\"http://www.w3.org/2005/Atom\" term=\"cs.AI\" scheme=\"http://arxiv.org/schemas/atom\"/>\n<category xmlns=\"http://www.w3.org/2005/Atom\" term=\"I.2.6\" scheme=\"http://arxiv.org/schemas/atom\"/>\nNote that in this example, there are 3 category elements, one for each\ncategory. The first two correspond to arXiv categories, and the last one\nto an ACM category. See\n<arxiv> extension\nelements\nbelow for information on how to identify\nthe arXiv primary category.\n3.3.2.3. <link>'s\nFor each entry, there are up to three\n<link>\nelements, distinguished\nby their\nrel\nand\ntitle\nattributes. The table below summarizes what\nthese links refer to\nrel\ntitle\nrefers to\nalways present\nalternate\n-\nabstract page\nyes\nrelated\npdf\npdf\nyes\nrelated\ndoi\nresolved doi\nno\nFor example:\n<link xmlns=\"http://www.w3.org/2005/Atom\" href=\"http://arxiv.org/abs/hep-ex/0307015v1\" rel=\"alternate\" type=\"text/html\"/>\n<link xmlns=\"http://www.w3.org/2005/Atom\" title=\"pdf\" href=\"http://arxiv.org/pdf/hep-ex/0307015v1\" rel=\"related\" type=\"application/pdf\"/>\n<link xmlns=\"http://www.w3.org/2005/Atom\" title=\"doi\" href=\"http://dx.doi.org/10.1529/biophysj.104.047340\" rel=\"related\"/>\n3.3.2.4. <arxiv> extension elements\nThere are several pieces of\narXiv metadata\nthat are not able to be mapped onto the standard Atom specification. We\nhave therefore defined several extension elements which live in the\narxiv\nnamespace\nhttp://arxiv.org/schemas/atom\nThe arXiv classification system supports multiple <category> tags,\nas well as a primary classification. The primary classification is a\nreplica of an Atom <category> tag, except it has the name\n<arxiv:primary_category>\n. For example, from the query\nhttp://export.arxiv.org/api/query?id_list=cs/9901002v1\n, we have\n<arxiv:primary_category xmlns:arxiv=\"http://arxiv.org/schemas/atom\" term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\"/>\nsignifying that\ncs.LG\nis the primary arXiv classification for this\ne-print.\nThe\n<arxiv:comment>\nelement contains the typical author comments found\non most arXiv articles:\n<arxiv:comment xmlns:arxiv=\"http://arxiv.org/schemas/atom\">\n   23 pages, 8 figures and 4 tables\n</arxiv:comment>\nIf the author has supplied affiliation information, then this is\nincluded as an\n<arxiv:affiliation>\nsubelement of the standard Atom\n<author>\nelement. For example, from the query\nhttp://export.arxiv.org/api/query?id_list=0710.5765v1\n, we have\n<author>\n   <name>G. G. Kacprzak</name>\n   <arxiv:affiliation xmlns:arxiv=\"http://arxiv.org/schemas/atom\">NMSU</arxiv:affiliation>\n</author>\nIf the author has provided a journal reference for the article, then\nthere will be a\n<arxiv:journal_ref>\nelement with this information:\n<arxiv:journal_ref xmlns:arxiv=\"http://arxiv.org/schemas/atom\">\n   Eur.Phys.J. C31 (2003) 17-29\n</arxiv:journal_ref>\nIf the author has provided a DOI for the article, then there will be a\n<arxiv:doi>\nelement with this information:\n<arxiv:doi xmlns:arxiv=\"http://arxiv.org/schemas/atom\">\n   10.1529/biophysj.104.047340\n</arxiv:doi>\n3.4. Errors\nErrors are returned as Atom feeds with a single entry representing the\nerror. The\n<summary>\nfor the error contains a helpful error message,\nand the\n<link>\nelement contains a url to a more detailed explanation\nof the message.\nFor example, the API call\nhttp://export.arxiv.org/api/query?id_list=1234.12345\ncontains a\nmalformed id, and results in the error\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">\n  <link xmlns=\"http://www.w3.org/2005/Atom\" href=\"http://arxiv.org/api/query?search_query=&amp;id_list=1234.12345\" rel=\"self\" type=\"application/atom+xml\"/>\n  <title xmlns=\"http://www.w3.org/2005/Atom\">ArXiv Query: search_query=&amp;id_list=1234.12345</title>\n  <id xmlns=\"http://www.w3.org/2005/Atom\">http://arxiv.org/api/kvuntZ8c9a4Eq5CF7KY03nMug+Q</id>\n  <updated xmlns=\"http://www.w3.org/2005/Atom\">2007-10-12T00:00:00-04:00</updated>\n  <opensearch:totalResults xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">1</opensearch:totalResults>\n  <opensearch:startIndex xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">0</opensearch:startIndex>\n\n  <opensearch:itemsPerPage xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">1</opensearch:itemsPerPage>\n  <entry xmlns=\"http://www.w3.org/2005/Atom\">\n    <id xmlns=\"http://www.w3.org/2005/Atom\">http://arxiv.org/api/errors#incorrect_id_format_for_1234.12345</id>\n    <title xmlns=\"http://www.w3.org/2005/Atom\">Error</title>\n    <summary xmlns=\"http://www.w3.org/2005/Atom\">incorrect id format for 1234.12345</summary>\n    <updated xmlns=\"http://www.w3.org/2005/Atom\">2007-10-12T00:00:00-04:00</updated>\n\n    <link xmlns=\"http://www.w3.org/2005/Atom\" href=\"http://arxiv.org/api/errors#incorrect_id_format_for_1234.12345\" rel=\"alternate\" type=\"text/html\"/>\n    <author xmlns=\"http://www.w3.org/2005/Atom\">\n      <name xmlns=\"http://www.w3.org/2005/Atom\">arXiv api core</name>\n    </author>\n  </entry>\n</feed>\nThe following table gives information on errors that might occur.\nSample query\nError Explanation\nhttp://export.arxiv.org/api/query?start=not_an_int\nstart\nmust be an integer\nhttp://export.arxiv.org/api/query?start=-1\nstart\nmust be >= 0\nhttp://export.arxiv.org/api/query?max_results=not_an_int\nmax_results\nmust be an integer\nhttp://export.arxiv.org/api/query?max_results=-1\nmax_results\nmust be >= 0\nhttp://export.arxiv.org/api/query?id_list=1234.1234\nmalformed id - see\narxiv identifier explanation\nhttp://export.arxiv.org/api/query?id_list=cond—mat/0709123\nmalformed id - see\narxiv identifier explanation\n4. Examples\nOnce you have familiarized yourself with the API, you should be able to\neasily write programs that call the API automatically. Most programming\nlanguages, if not all, have libraries that allow you to make HTTP\nrequests. Since Atom is growing, not all languages have libraries that\nsupport Atom parsing, so most of the programming effort will be in\ndigesting the responses you receive. The languages that we know of that\ncan easily handle calling the api via HTTP and parsing the results\ninclude:\nPerl\n(via\nLWP\n)\n    (\nexample\n)\nPython\n(via\nurllib\n)\n    (\nexample\n)\nRuby\n(via\nuri\nand\nnet::http\n)\n    (\nexample\n)\nPHP\n(via file_get_contents())\n    (\nexample\n)\n4.1. Simple Examples\nBelow we include code snippets for these languages that perform the bare\nminimum functionality - calling the api and printing the raw Atom\nresults. If your favorite language is not up here, write us with an\nexample, and we'll be glad to post it!\nAll of the simple examples produce an output which looks like:\nExample: A Typical Atom Response\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n    <feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\" xmlns:arxiv=\"http://arxiv.org/schemas/atom\">\n      <link xmlns=\"http://www.w3.org/2005/Atom\" href=\"http://arxiv.org/api/query?search_query=all:electron&amp;id_list=&amp;start=0&amp;max_results=1\" rel=\"self\" type=\"application/atom+xml\"/>\n      <title xmlns=\"http://www.w3.org/2005/Atom\">ArXiv Query: search_query=all:electron&amp;id_list=&amp;start=0&amp;max_results=1</title>\n      <id xmlns=\"http://www.w3.org/2005/Atom\">http://arxiv.org/api/cHxbiOdZaP56ODnBPIenZhzg5f8</id>\n      <updated xmlns=\"http://www.w3.org/2005/Atom\">2007-10-08T00:00:00-04:00</updated>\n      <opensearch:totalResults xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">1000</opensearch:totalResults>\n      <opensearch:startIndex xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">0</opensearch:startIndex>\n      <opensearch:itemsPerPage xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\">1</opensearch:itemsPerPage>\n      <entry xmlns=\"http://www.w3.org/2005/Atom\" xmlns:arxiv=\"http://arxiv.org/schemas/atom\">\n        <id xmlns=\"http://www.w3.org/2005/Atom\">http://arxiv.org/abs/hep-ex/0307015</id>\n        <published xmlns=\"http://www.w3.org/2005/Atom\">2003-07-07T13:46:39-04:00</published>\n        <updated xmlns=\"http://www.w3.org/2005/Atom\">2003-07-07T13:46:39-04:00</updated>\n        <title xmlns=\"http://www.w3.org/2005/Atom\">Multi-Electron Production at High Transverse Momenta in ep Collisions at\n      HERA</title>\n        <summary xmlns=\"http://www.w3.org/2005/Atom\">  Multi-electron production is studied at high electron transverse momentum in\n    positron- and electron-proton collisions using the H1 detector at HERA. The\n    data correspond to an integrated luminosity of 115 pb-1. Di-electron and\n    tri-electron event yields are measured. Cross sections are derived in a\n    restricted phase space region dominated by photon-photon collisions. In general\n    good agreement is found with the Standard Model predictions. However, for\n    electron pair invariant masses above 100 GeV, three di-electron events and\n    three tri-electron events are observed, compared to Standard Model expectations\n    of 0.30 \\pm 0.04 and 0.23 \\pm 0.04, respectively.\n    </summary>\n        <author xmlns=\"http://www.w3.org/2005/Atom\">\n          <name xmlns=\"http://www.w3.org/2005/Atom\">H1 Collaboration</name>\n        </author>\n        <arxiv:comment xmlns:arxiv=\"http://arxiv.org/schemas/atom\">23 pages, 8 figures and 4 tables</arxiv:comment>\n        <arxiv:journal_ref xmlns:arxiv=\"http://arxiv.org/schemas/atom\">Eur.Phys.J. C31 (2003) 17-29</arxiv:journal_ref>\n        <link xmlns=\"http://www.w3.org/2005/Atom\" href=\"http://arxiv.org/abs/hep-ex/0307015v1\" rel=\"alternate\" type=\"text/html\"/>\n        <link xmlns=\"http://www.w3.org/2005/Atom\" title=\"pdf\" href=\"http://arxiv.org/pdf/hep-ex/0307015v1\" rel=\"related\" type=\"application/pdf\"/>\n        <arxiv:primary_category xmlns:arxiv=\"http://arxiv.org/schemas/atom\" term=\"hep-ex\" scheme=\"http://arxiv.org/schemas/atom\"/>\n        <category term=\"hep-ex\" scheme=\"http://arxiv.org/schemas/atom\"/>\n      </entry>\n    </feed>\n4.1.1. Perl\nLWP\nis in the default perl installation on most platforms. It can be\ndownloaded and installed from\nCPAN\n.\nSample code to produce the above output is:\nuse LWP;\n    use strict;\n\n    my $url = 'http://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=1';\n    my $browser = LWP::UserAgent->new();\n    my $response = $browser->get($url);\n    print $response->content();\n4.1.2. Python\nThe\nurllib\nmodule is\npart of the\npython standard\nlibrary\n, and is included in any\ndefault installation of python. Sample code to produce the above output in Python 2.7\nis:\nimport urllib\n    url = 'http://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=1'\n    data = urllib.urlopen(url).read()\n    print data\nwheras in Python 3 an example would be:\nimport urllib.request as libreq\n    with libreq.urlopen('http://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=1') as url:\n      r = url.read()\n    print(r)\n4.1.3. Ruby\nThe\nnet/http\nand\nuri\nmodules are\npart of the\nruby standard library\n,\nand are included in any default installation of ruby. Sample code to\nproduce the above output is:\nrequire 'net/http'\n    require 'uri'\n    url = URI.parse('http://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=1')\n    res = Net::HTTP.get_response(url)\n    print res.body\n4.1.4. PHP\nThe file_get_contents() function is part of the PHP core language:\n<?php\n    $url = 'http://export.arxiv.org/api/query?search_query=all:electron&start=0&max_results=1';\n    $response = file_get_contents($url);\n    print_r($response);\n    ?>\n4.2. Detailed Parsing Examples\nThe examples above don't cover how to parse the Atom results returned to\nextract the information you might be interested in. They also don't\ncover how to do more advanced programming of the API to perform such\ntasks as downloading chunks of the full results list one page at a time.\nThe table below contains links to more detailed examples for each of the\nlanguages above, as well as to the libraries used to parse Atom.\nLanguage\nLibrary\nParsing Example\nPaging Example\nPerl\nXML::Atom\nparsing\npaging\nPython\nfeedparser\nparsing\npaging\nRuby\nfeedtools\nparsing\npaging\nPHP\nSimplePie\nparsing\npaging\n5. Appendices\n5.1. Details of Query Construction\nAs outlined in the\nStructure of the API\nsection, the\ninterface to the API is quite simple. This simplicity, combined with\nsearch_query\nconstruction, and result set filtering through\nid_list\nmakes the API a powerful tool for harvesting data from the arXiv. In\nthis section, we outline the possibilities for constructing\nsearch_query\n's to retrieve our desired article lists. We outlined how\nto use the\nid_list\nparameter to filter results sets in\nsearch_query\nand id_list logic\n.\nIn the arXiv search engine, each article is divided up into a number of\nfields that can individually be searched. For example, the titles of an\narticle can be searched, as well as the author list, abstracts, comments\nand journal reference. To search one of these fields, we simply prepend\nthe field prefix followed by a colon to our search term. For example,\nsuppose we wanted to find all articles by the author\nAdrian Del Maestro\n. We could construct the following query\nhttp://export.arxiv.org/api/query?search_query=au:del_maestro\nThis returns nine results. The following table lists the field prefixes\nfor all the fields that can be searched.\nprefix\nexplanation\nti\nTitle\nau\nAuthor\nabs\nAbstract\nco\nComment\njr\nJournal Reference\ncat\nSubject Category\nrn\nReport Number\nid\nId (use\nid_list\ninstead)\nall\nAll of the above\nNote: The\nid_list\nparameter should be used rather than\nsearch_query=id:xxx\nto properly handle article versions. In addition, note that\nall:\nsearches in each of the fields simultaneously.\nThe API provides one date filter,\nsubmittedDate\n, that allow you to select data within a given date range of when the data was submitted to arXiv. The expected format is\n[YYYYMMDDTTTT+TO+YYYYMMDDTTTT]\nwere the\nTTTT\nis provided in 24 hour time to the minute, in GMT. We could construct the following query using\nsubmittedDate\n.\nhttps://export.arxiv.org/api/query?search_query=au:del_maestro+AND+submittedDate:[202301010600+TO+202401010600]\nThe API allows advanced query construction by combining these search\nfields with Boolean operators. For example, suppose we want to find all\narticles by the author\nAdrian DelMaestro\nthat also contain the word\ncheckerboard\nin the title. We could construct the following query,\nusing the\nAND\noperator:\nhttp://export.arxiv.org/api/query?search_query=au:del_maestro+AND+ti:checkerboard\nAs expected, this query picked out the one of the nine previous results\nwith\ncheckerboard\nin the title. Note that we included\n+\nsigns in the\nurls to the API. In a url, a\n+\nsign encodes a space, which is useful\nsince spaces are not allowed in url's. It is always a good idea to\nescape the characters in your url's, which is a common feature in most\nprogramming libraries that deal with url's. Note that the\n<title>\nof\nthe returned feed has spaces in the query constructed. It is a good idea\nto look at\n<title>\nto see if you have escaped your url correctly.\nThe following table lists the three possible Boolean operators.\nAND\nOR\nANDNOT\nThe\nANDNOT\nBoolean operator is particularly useful, as it allows us to\nfilter search results based on certain fields. For example, if we wanted\nall of the articles by the author\nAdrian DelMaestro\nwith titles that\ndid not\ncontain the word\ncheckerboard\n, we could construct the\nfollowing query:\nhttp://export.arxiv.org/api/query?search_query=au:del_maestro+ANDNOT+ti:checkerboard\nAs expected, this query returns eight results.\nFinally, even more complex queries can be used by using parentheses for\ngrouping the Boolean expressions. To include parentheses in in a url,\nuse\n%28\nfor a left-parens\n(\n, and\n%29\nfor a right-parens\n)\n. For\nexample, if we wanted all of the articles by the author\nAdrian DelMaestro\nwith titles that\ndid not\ncontain the words\ncheckerboard\n, OR\nPyrochore\n, we could construct the following query:\nhttp://export.arxiv.org/api/query?search_query=au:del_maestro+ANDNOT+%28ti:checkerboard+OR+ti:Pyrochlore%29\nThis query returns three results. Notice that the\n<title>\nelement\ndisplays the parenthesis correctly meaning that we used the correct url\nescaping.\nSo far we have only used single words as the field terms to search for.\nYou can include entire phrases by enclosing the phrase in double quotes,\nescaped by\n%22\n. For example, if we wanted all of the articles by the\nauthor\nAdrian DelMaestro\nwith titles that contain\nquantum criticality\n, we could construct the following query:\nhttp://export.arxiv.org/api/query?search_query=au:del_maestro+AND+ti:%22quantum+criticality%22\nThis query returns one result, and notice that the feed\n<title>\ncontains double quotes as expected. The table below lists the two\ngrouping operators used in the API.\nsymbol\nencoding\nexplanation\n( )\n%28 %29\nUsed to group Boolean expressions for Boolean operator precedence.\ndouble quotes\n%22 %22\nUsed to group multiple words into phrases to search a particular field.\nspace\n+\nUsed to extend a\nsearch_query\nto include multiple fields.\n5.1.1. A Note on Article Versions\nEach arXiv article has a version associated with it. The first time an\narticle is posted, it is given a version number of 1. When subsequent\ncorrections are made to an article, it is resubmitted, and the version\nnumber is incremented. At any time, any version of an article may be\nretrieved.\nWhen using the API, if you want to retrieve the latest version of an\narticle, you may simply enter the arxiv id in the\nid_list\nparameter.\nIf you want to retrieve information about a specific version, you can do\nthis by appending\nvn\nto the id, where\nn\nis the version number you\nare interested in.\nFor example, to retrieve the latest version of\ncond-mat/0207270\n, you\ncould use the query\nhttp://export.arxiv.org/api/query?id_list=cond-mat/0207270\n. To\nretrieve the very first version of this article, you could use the query\nhttp://export.arxiv.org/api/query?id_list=cond-mat/0207270v1\n5.2. Details of Atom Results Returned\nThe following table lists each element of the returned Atom results. For\na more detailed explanation see\nOutline of an Atom\nFeed\n.\nelement\nexplanation\nfeed elements\n<title>\nThe title of the feed containing a canonicalized query string.\n<id>\nA unique id assigned to this query.\n<updated>\nThe last time search results for this query were updated. Set to midnight of the current day.\n<link>\nA url that will retrieve this feed via a GET request.\n<opensearch:totalResults>\nThe total number of search results for this query.\n<opensearch:startIndex>\nThe 0-based index of the first returned result in the total results list.\n<opensearch:itemsPerPage>\nThe number of results returned.\nentry elements\n<title>\nThe title of the article.\n<id>\nA url\nhttp://arxiv.org/abs/id\n<published>\nThe date that\nversion 1\nof the article was submitted.\n<updated>\nThe date that the retrieved version of the article was submitted. Same as\n<published>\nif the retrieved version is version 1.\n<summary>\nThe article abstract.\n<author>\nOne for each author. Has child element\n<name>\ncontaining the author name.\n<link>\nCan be up to 3 given url's associated with this article.\n<category>\nThe arXiv or ACM or MSC category for an article if present.\n<arxiv:primary_category>\nThe primary arXiv category.\n<arxiv:comment>\nThe authors comment if present.\n<arxiv:affiliation>\nThe author's affiliation included as a subelement of\n<author>\nif present.\n<arxiv:journal_ref>\nA journal reference if present.\n<arxiv:doi>\nA url for the resolved DOI to an external resource if present.\n5.3. Subject Classifications\nFor the complete list of arXiv subject classifications, please visit the\ntaxonomy\npage.\nWe gratefully acknowledge support from our\nmajor funders\n,\nmember institutions\n,\n        and all contributors.\nAbout\n·\nHelp\n·\nContact\n·\nSubscribe\n·\nCopyright\n·\nPrivacy\n·\nAccessibility\n·\nOperational Status\n(opens in new tab)",
+  "links": [
+    {
+      "label": "Skip to content",
+      "href": "#arxiv-api-users-manual"
+    },
+    {
+      "label": "",
+      "href": "https://arxiv.org/IgnoreMe"
+    },
+    {
+      "label": "",
+      "href": "https://arxiv.org/"
+    },
+    {
+      "label": "",
+      "href": "https://arxiv.org"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/arXiv/arxiv-docs"
+    },
+    {
+      "label": "",
+      "href": "https://arxiv.org"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/arXiv/arxiv-docs"
+    },
+    {
+      "label": "Home",
+      "href": "../../index.html"
+    },
+    {
+      "label": "About",
+      "href": "../../about/index.html"
+    },
+    {
+      "label": "Who we are",
+      "href": "../../about/people/index.html"
+    },
+    {
+      "label": "Governance",
+      "href": "../../about/governance/index.html"
+    },
+    {
+      "label": "Board of Directors",
+      "href": "../../about/governance/board_of_directors.html"
+    },
+    {
+      "label": "Operational Guidelines",
+      "href": "../../about/governance/operational_guidelines.html"
+    },
+    {
+      "label": "arXiv Advisory Board",
+      "href": "../../about/people/arxiv_advisory_board.html"
+    },
+    {
+      "label": "Science Advisory Council",
+      "href": "../../about/people/science_advisory_council.html"
+    },
+    {
+      "label": "Editorial Advisory Council",
+      "href": "../../about/people/editorial_advisory_council.html"
+    },
+    {
+      "label": "Institutions Advisory Council",
+      "href": "../../about/people/institutions_advisory_council.html"
+    },
+    {
+      "label": "Membership",
+      "href": "../../about/membership.html"
+    },
+    {
+      "label": "Funding",
+      "href": "../../about/funding.html"
+    },
+    {
+      "label": "Reports",
+      "href": "../../about/reports/index.html"
+    },
+    {
+      "label": "Accessibility",
+      "href": "../../about/accessibility.html"
+    },
+    {
+      "label": "arXiv Blog",
+      "href": "https://blog.arxiv.org/"
+    },
+    {
+      "label": "Help",
+      "href": "../index.html"
+    },
+    {
+      "label": "Submit an Article",
+      "href": "../submit/index.html"
+    },
+    {
+      "label": "Submit TeX/LaTeX",
+      "href": "../submit_tex.html"
+    },
+    {
+      "label": "Submit a PDF",
+      "href": "../submit_pdf.html"
+    },
+    {
+      "label": "Legacy Submission System",
+      "href": "../submit_legacy_differences.html"
+    },
+    {
+      "label": "FAQ",
+      "href": "../faq/index.html"
+    },
+    {
+      "label": "Status Information",
+      "href": "../submit_status.html"
+    },
+    {
+      "label": "Ancillary Files (data, code, images)",
+      "href": "../ancillary_files.html"
+    },
+    {
+      "label": "Availability of submissions",
+      "href": "../availability.html"
+    },
+    {
+      "label": "Category cross listing",
+      "href": "../cross.html"
+    },
+    {
+      "label": "Endorsement",
+      "href": "../endorsement.html"
+    },
+    {
+      "label": "Adding Journal Reference and DOI",
+      "href": "../jref.html"
+    },
+    {
+      "label": "Licenses",
+      "href": "../license/index.html"
+    },
+    {
+      "label": "Metadata for Required and Optional Fields",
+      "href": "../prep.html"
+    },
+    {
+      "label": "Submit a new version of a work",
+      "href": "../replace.html"
+    },
+    {
+      "label": "Oversized Submissions",
+      "href": "../sizes.html"
+    },
+    {
+      "label": "Submit a Paper List for Conference Proceedings",
+      "href": "../submit_index.html"
+    },
+    {
+      "label": "Creating tar and zip Files for Upload",
+      "href": "../tar.html"
+    },
+    {
+      "label": "What is TeX",
+      "href": "../tex.html"
+    },
+    {
+      "label": "Proxy / Third Party Submission",
+      "href": "../third_party_submission.html"
+    },
+    {
+      "label": "Translations",
+      "href": "../translations.html"
+    },
+    {
+      "label": "Version Availability",
+      "href": "../versions.html"
+    },
+    {
+      "label": "Why Submit TeX?",
+      "href": "../faq/whytex.html"
+    },
+    {
+      "label": "Withdraw / Retract a Submission",
+      "href": "../withdraw.html"
+    },
+    {
+      "label": "Find and Read Articles",
+      "href": "../find/index.html"
+    },
+    {
+      "label": "Search for articles",
+      "href": "../find.html"
+    },
+    {
+      "label": "Viewing submissions",
+      "href": "../view.html"
+    },
+    {
+      "label": "Email subscriptions for new papers",
+      "href": "../subscribe.html"
+    },
+    {
+      "label": "arXiv Identifier",
+      "href": "../arxiv_identifier.html"
+    },
+    {
+      "label": "Configuring your browser",
+      "href": "../config_browser.html"
+    },
+    {
+      "label": "RSS Feeds",
+      "href": "../rss.html"
+    },
+    {
+      "label": "Licenses",
+      "href": "../license/index.html"
+    },
+    {
+      "label": "Permissions and Reuse",
+      "href": "../license/reuse.html"
+    },
+    {
+      "label": "What is MathJax?",
+      "href": "../mathjax.html"
+    },
+    {
+      "label": "Accounts",
+      "href": "../accounts/index.html"
+    },
+    {
+      "label": "Directions for Author Registration",
+      "href": "../registerhelp.html"
+    },
+    {
+      "label": "Author Identifiers",
+      "href": "../author_identifiers.html"
+    },
+    {
+      "label": "ORCID identifiers",
+      "href": "../orcid.html"
+    },
+    {
+      "label": "Authority Records",
+      "href": "../authority.html"
+    },
+    {
+      "label": "Why isn't a Person \"Registered as an Author?\"",
+      "href": "../not-registered.html"
+    },
+    {
+      "label": "Bulk Access to Metadata and Full Text",
+      "href": "../bulk_data/index.html"
+    },
+    {
+      "label": "arXiv Identifier for Interacting Services",
+      "href": "../arxiv_identifier_for_services.html"
+    },
+    {
+      "label": "Full Text via S3",
+      "href": "../bulk_data_s3.html"
+    },
+    {
+      "label": "API for Metadata",
+      "href": "index.html"
+    },
+    {
+      "label": "RSS Feeds",
+      "href": "../rss.html"
+    },
+    {
+      "label": "Institutional Repository Interoperability",
+      "href": "../ir.html"
+    },
+    {
+      "label": "Automated DOI and journal reference updates from publishers",
+      "href": "../bib_feed.html"
+    },
+    {
+      "label": "Brand",
+      "href": "../../brand/index.html"
+    },
+    {
+      "label": "Name and logo use",
+      "href": "../../brand/brand-guidelines.html"
+    },
+    {
+      "label": "Brand Pillars",
+      "href": "../../brand/brand-pillars.html"
+    },
+    {
+      "label": "Colors",
+      "href": "../../brand/colors.html"
+    },
+    {
+      "label": "Fonts",
+      "href": "../../brand/fonts.html"
+    },
+    {
+      "label": "Logos",
+      "href": "../../brand/logos.html"
+    },
+    {
+      "label": "Quotes",
+      "href": "../../brand/quotes.html"
+    },
+    {
+      "label": "Branded Merchandise",
+      "href": "../../brand/swag.html"
+    },
+    {
+      "label": "Tagline",
+      "href": "../../brand/tagline.html"
+    },
+    {
+      "label": "The arXiv Voice",
+      "href": "../../brand/voice.html"
+    },
+    {
+      "label": "Labs",
+      "href": "../../labs/index.html"
+    },
+    {
+      "label": "arXivLabs: Showcase",
+      "href": "../../labs/showcase.html"
+    },
+    {
+      "label": "Policies",
+      "href": "../policies/index.html"
+    },
+    {
+      "label": "Code of conduct",
+      "href": "../policies/code_of_conduct.html"
+    },
+    {
+      "label": "Privacy policy",
+      "href": "../policies/privacy_policy.html"
+    },
+    {
+      "label": "Identity, affiliation, and registration",
+      "href": "../policies/identity_and_affiliation.html"
+    },
+    {
+      "label": "Submittal agreement",
+      "href": "../policies/submission_agreement.html"
+    },
+    {
+      "label": "Authority Records",
+      "href": "../authority.html"
+    },
+    {
+      "label": "Submission Overview",
+      "href": "../submit/index.html"
+    },
+    {
+      "label": "Availability of submissions",
+      "href": "../availability.html"
+    },
+    {
+      "label": "Content Moderation",
+      "href": "../moderation/index.html"
+    },
+    {
+      "label": "Licenses",
+      "href": "../license/index.html"
+    },
+    {
+      "label": "Withdraw / Retract a Submission",
+      "href": "../withdraw.html"
+    },
+    {
+      "label": "Category cross listing",
+      "href": "../cross.html"
+    },
+    {
+      "label": "Translations",
+      "href": "../translations.html"
+    },
+    {
+      "label": "Non-English submissions",
+      "href": "../faq/multilang.html"
+    },
+    {
+      "label": "Why Submit TeX?",
+      "href": "../faq/whytex.html"
+    },
+    {
+      "label": "Proxy / Third Party Submission",
+      "href": "../third_party_submission.html"
+    },
+    {
+      "label": "Copyright Infringement",
+      "href": "../copyright.html"
+    },
+    {
+      "label": "Categories",
+      "href": "https://arxiv.org/category_taxonomy"
+    },
+    {
+      "label": "arXiv Usage Stats",
+      "href": "../stats/index.html"
+    },
+    {
+      "label": "arXiv API User's Manual",
+      "href": "#arxiv-api-users-manual"
+    },
+    {
+      "label": "Table of Contents",
+      "href": "#table-of-contents"
+    },
+    {
+      "label": "1. Preface",
+      "href": "#1-preface"
+    },
+    {
+      "label": "2. API QuickStart",
+      "href": "#2-api-quickstart"
+    },
+    {
+      "label": "3. Structure of the API",
+      "href": "#3-structure-of-the-api"
+    },
+    {
+      "label": "3.1. Calling the API",
+      "href": "#31-calling-the-api"
+    },
+    {
+      "label": "3.1.1. Query Interface",
+      "href": "#311-query-interface"
+    },
+    {
+      "label": "3.1.1.1. search_query and id_list logic",
+      "href": "#3111-search_query-and-id_list-logic"
+    },
+    {
+      "label": "3.1.1.2. start and max_results paging",
+      "href": "#3112-start-and-max_results-paging"
+    },
+    {
+      "label": "3.1.1.3. sort order for return results",
+      "href": "#3113-sort-order-for-return-results"
+    },
+    {
+      "label": "3.2. The API Response",
+      "href": "#32-the-api-response"
+    },
+    {
+      "label": "3.3. Outline of an Atom feed",
+      "href": "#33-outline-of-an-atom-feed"
+    },
+    {
+      "label": "3.3.1. Feed Metadata",
+      "href": "#331-feed-metadata"
+    },
+    {
+      "label": "3.3.1.1. <title>, <id>, <link> and <updated>",
+      "href": "#3311-title-id-link-and-updated"
+    },
+    {
+      "label": "3.3.1.2. OpenSearch Extension Elements",
+      "href": "#3312-opensearch-extension-elements"
+    },
+    {
+      "label": "3.3.2. Entry Metadata",
+      "href": "#332-entry-metadata"
+    },
+    {
+      "label": "3.3.2.1. <title>, <id>, <published>, and <updated>",
+      "href": "#3321-title-id-published-and-updated"
+    },
+    {
+      "label": "3.3.2.2. <summary>, <author> and <category>",
+      "href": "#3322-summary-author-and-category"
+    },
+    {
+      "label": "3.3.2.3. <link>'s",
+      "href": "#3323-links"
+    },
+    {
+      "label": "3.3.2.4. <arxiv> extension elements",
+      "href": "#3324-arxiv-extension-elements"
+    },
+    {
+      "label": "3.4. Errors",
+      "href": "#34-errors"
+    },
+    {
+      "label": "4. Examples",
+      "href": "#4-examples"
+    },
+    {
+      "label": "4.1. Simple Examples",
+      "href": "#41-simple-examples"
+    },
+    {
+      "label": "4.1.1. Perl",
+      "href": "#411-perl"
+    },
+    {
+      "label": "4.1.2. Python",
+      "href": "#412-python"
+    },
+    {
+      "label": "4.1.3. Ruby",
+      "href": "#413-ruby"
+    },
+    {
+      "label": "4.1.4. PHP",
+      "href": "#414-php"
+    },
+    {
+      "label": "4.2. Detailed Parsing Examples",
+      "href": "#42-detailed-parsing-examples"
+    },
+    {
+      "label": "5. Appendices",
+      "href": "#5-appendices"
+    },
+    {
+      "label": "5.1. Details of Query Construction",
+      "href": "#51-details-of-query-construction"
+    },
+    {
+      "label": "5.1.1. A Note on Article Versions",
+      "href": "#511-a-note-on-article-versions"
+    },
+    {
+      "label": "5.2. Details of Atom Results Returned",
+      "href": "#52-details-of-atom-results-returned"
+    },
+    {
+      "label": "5.3. Subject Classifications",
+      "href": "#53-subject-classifications"
+    },
+    {
+      "label": "",
+      "href": "https://github.com/arXiv/arxiv-docs/blob/develop/source/help/api/user-manual.md"
+    },
+    {
+      "label": "Terms of Use for arXiv APIs",
+      "href": "tou.html"
+    },
+    {
+      "label": "1. Preface",
+      "href": "#_preface"
+    },
+    {
+      "label": "2. API QuickStart",
+      "href": "#Quickstart"
+    },
+    {
+      "label": "3. Structure of the API",
+      "href": "#Architecture"
+    },
+    {
+      "label": "3.1. Calling the API",
+      "href": "#_calling_the_api"
+    },
+    {
+      "label": "3.1.1. Query Interface",
+      "href": "#_query_interface"
+    },
+    {
+      "label": "3.1.1.1. search_query and id_list\nlogic",
+      "href": "#search_query_and_id_list"
+    },
+    {
+      "label": "3.1.1.2. start and max_results paging",
+      "href": "#paging"
+    },
+    {
+      "label": "3.1.1.3. sort order for return results",
+      "href": "#sort"
+    },
+    {
+      "label": "3.2. The API Response",
+      "href": "#api_response"
+    },
+    {
+      "label": "3.3. Outline of an Atom feed",
+      "href": "#atom_feed_outline"
+    },
+    {
+      "label": "3.3.1. Feed Metadata",
+      "href": "#_feed_metadata"
+    },
+    {
+      "label": "3.3.1.1. <title>, <id>, <link> and\n<updated>",
+      "href": "#_lt_title_gt_lt_id_gt_lt_link_gt_and_lt_updated_gt"
+    },
+    {
+      "label": "3.3.1.2. OpenSearch Extension\nElements",
+      "href": "#_opensearch_extension_elements"
+    },
+    {
+      "label": "3.3.2. Entry Metadata",
+      "href": "#_entry_metadata"
+    },
+    {
+      "label": "3.3.2.1. <title>, <id>, <published>, and\n<updated>",
+      "href": "#title_id_published_updated"
+    },
+    {
+      "label": "3.3.2.1. <summary>, <author> and\n<category>",
+      "href": "#_lt_summary_gt_lt_author_gt_and_lt_category_gt"
+    },
+    {
+      "label": "3.3.2.3. <link>'s",
+      "href": "#entry_links"
+    },
+    {
+      "label": "3.3.2.4. <arxiv> extension elements",
+      "href": "#extension_elements"
+    },
+    {
+      "label": "3.4. Errors",
+      "href": "#errors"
+    },
+    {
+      "label": "4. Examples",
+      "href": "#Examples"
+    },
+    {
+      "label": "4.1. Simple Examples",
+      "href": "#_simple_examples"
+    },
+    {
+      "label": "4.1.1. Perl",
+      "href": "#perl_simple_example"
+    },
+    {
+      "label": "4.1.2. Python",
+      "href": "#python_simple_example"
+    },
+    {
+      "label": "4.1.3. Ruby",
+      "href": "#ruby_simple_example"
+    },
+    {
+      "label": "4.1.4. PHP",
+      "href": "#php_simple_example"
+    },
+    {
+      "label": "4.2. Detailed Parsing Examples",
+      "href": "#detailed_examples"
+    },
+    {
+      "label": "5. Appendices",
+      "href": "#Appendices"
+    },
+    {
+      "label": "5.1. Details of Query Construction",
+      "href": "#query_details"
+    },
+    {
+      "label": "5.1.1. A Note on Article Versions",
+      "href": "#_a_note_on_article_versions"
+    },
+    {
+      "label": "5.2. Details of Atom Results\nReturned",
+      "href": "#_details_of_atom_results_returned"
+    },
+    {
+      "label": "5.3. Subject Classifications",
+      "href": "#subject_classifications"
+    },
+    {
+      "label": "arXiv.org",
+      "href": "http://arXiv.org"
+    },
+    {
+      "label": "API Quickstart",
+      "href": "#Quickstart"
+    },
+    {
+      "label": "Structure of the API",
+      "href": "#Architecture"
+    },
+    {
+      "label": "Examples",
+      "href": "#Examples"
+    },
+    {
+      "label": "Appendices",
+      "href": "#Appendices"
+    },
+    {
+      "label": "Examples",
+      "href": "#Examples"
+    },
+    {
+      "label": "http://arxiv.org",
+      "href": "http://arxiv.org"
+    },
+    {
+      "label": "something like\nthis",
+      "href": "http://arxiv.org/find/all/1/all:+electron/0/1/0/all/0/1"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=all:electron",
+      "href": "http://export.arxiv.org/api/query?search_query=all:electron"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=all:electron+AND+all:proton",
+      "href": "http://export.arxiv.org/api/query?search_query=all:electron+AND+all:proton"
+    },
+    {
+      "label": "arXiv rss feeds",
+      "href": "http://arxiv.org/help/rss"
+    },
+    {
+      "label": "details of query construction",
+      "href": "#query_details"
+    },
+    {
+      "label": "the API response",
+      "href": "#api_response"
+    },
+    {
+      "label": "Structure of the API",
+      "href": "#Architecture"
+    },
+    {
+      "label": "example response",
+      "href": "#response_example"
+    },
+    {
+      "label": "quickstart",
+      "href": "#Quickstart"
+    },
+    {
+      "label": "search query construction\nappendix",
+      "href": "#query_details"
+    },
+    {
+      "label": "examples",
+      "href": "#detailed_examples"
+    },
+    {
+      "label": "detailed examples",
+      "href": "#detailed_examples"
+    },
+    {
+      "label": "OAI-PMH",
+      "href": "../oa/index.html"
+    },
+    {
+      "label": "RELEVANCE",
+      "href": "https://lucene.apache.org/core/3_0_3/api/core/org/apache/lucene/search/Sort.html"
+    },
+    {
+      "label": "errors",
+      "href": "#errors"
+    },
+    {
+      "label": "Atom\nspecification",
+      "href": "http://www.ietf.org/rfc/rfc4287.txt"
+    },
+    {
+      "label": "sample results feed",
+      "href": "#response_example"
+    },
+    {
+      "label": "HTML arXiv search interface",
+      "href": "http://arxiv.org/find"
+    },
+    {
+      "label": "below",
+      "href": "#title_id_published_updated"
+    },
+    {
+      "label": "OpenSearch",
+      "href": "http://www.opensearch.org/Home"
+    },
+    {
+      "label": "paging of search\nresults",
+      "href": "#paging"
+    },
+    {
+      "label": "discussed above",
+      "href": "#paging"
+    },
+    {
+      "label": "errors",
+      "href": "#errors"
+    },
+    {
+      "label": "arXiv metadata\nexplanation",
+      "href": "../prep.html"
+    },
+    {
+      "label": "original\nquery",
+      "href": "http://export.arxiv.org/api/query?id_list=cond-mat/0702661v2"
+    },
+    {
+      "label": "below",
+      "href": "#extension_elements"
+    },
+    {
+      "label": "arXiv metadata\nexplanation",
+      "href": "http://arxiv.org/help/prep"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=cs/9901002v1",
+      "href": "http://export.arxiv.org/api/query?id_list=cs/9901002v1"
+    },
+    {
+      "label": "<arxiv> extension\nelements",
+      "href": "#extension_elements"
+    },
+    {
+      "label": "arXiv metadata",
+      "href": "http://arxiv.org/help/prep"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=cs/9901002v1",
+      "href": "http://export.arxiv.org/api/query?id_list=cs/9901002v1"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=0710.5765v1",
+      "href": "http://export.arxiv.org/api/query?id_list=0710.5765v1"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=1234.12345",
+      "href": "http://export.arxiv.org/api/query?id_list=1234.12345"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?start=not_an_int",
+      "href": "http://export.arxiv.org/api/query?start=not_an_int"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?start=-1",
+      "href": "http://export.arxiv.org/api/query?start=-1"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?max_results=not_an_int",
+      "href": "http://export.arxiv.org/api/query?max_results=not_an_int"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?max_results=-1",
+      "href": "http://export.arxiv.org/api/query?max_results=-1"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=1234.1234",
+      "href": "http://export.arxiv.org/api/query?id_list=1234.1234"
+    },
+    {
+      "label": "arxiv identifier explanation",
+      "href": "http://arxiv.org/help/arxiv_identifier#new"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=cond—mat/0709123",
+      "href": "http://export.arxiv.org/api/query?id_list=cond—mat/0709123"
+    },
+    {
+      "label": "arxiv identifier explanation",
+      "href": "http://arxiv.org/help/arxiv_identifier#new"
+    },
+    {
+      "label": "Perl",
+      "href": "http://www.perl.org"
+    },
+    {
+      "label": "LWP",
+      "href": "http://search.cpan.org/~gaas/libwww-perl-5.808/lib/LWP.pm"
+    },
+    {
+      "label": "example",
+      "href": "#perl_simple_example"
+    },
+    {
+      "label": "Python",
+      "href": "http://www.python.org"
+    },
+    {
+      "label": "urllib",
+      "href": "https://docs.python.org/3/library/index.html"
+    },
+    {
+      "label": "example",
+      "href": "#python_simple_example"
+    },
+    {
+      "label": "Ruby",
+      "href": "http://www.ruby-lang.org"
+    },
+    {
+      "label": "uri",
+      "href": "https://ruby-doc.org/stdlib-2.5.1/libdoc/uri/rdoc/URI.html"
+    },
+    {
+      "label": "net::http",
+      "href": "https://ruby-doc.org/stdlib-2.7.0/libdoc/net/http/rdoc/Net/HTTP.html"
+    },
+    {
+      "label": "example",
+      "href": "#ruby_simple_example"
+    },
+    {
+      "label": "PHP",
+      "href": "http://www.php.net"
+    },
+    {
+      "label": "example",
+      "href": "#php_simple_example"
+    },
+    {
+      "label": "LWP",
+      "href": "http://search.cpan.org/%3Csub%3Egaas/libwww-perl-5.808/lib/LWP.pm"
+    },
+    {
+      "label": "CPAN",
+      "href": "http://search.cpan.org/%3C/sub%3Egaas/libwww-perl-5.808/lib/LWP.pm"
+    },
+    {
+      "label": "urllib",
+      "href": "http://docs.python.org/lib/module-urllib.html"
+    },
+    {
+      "label": "python standard\nlibrary",
+      "href": "http://docs.python.org/lib/lib.html"
+    },
+    {
+      "label": "net/http",
+      "href": "http://www.ruby-doc.org/stdlib/libdoc/net/http/rdoc/index.html"
+    },
+    {
+      "label": "uri",
+      "href": "http://www.ruby-doc.org/stdlib/libdoc/uri/rdoc/"
+    },
+    {
+      "label": "ruby standard library",
+      "href": "http://www.ruby-doc.org/stdlib/"
+    },
+    {
+      "label": "XML::Atom",
+      "href": "http://search.cpan.org/~miyagawa/XML-Atom-0.27/"
+    },
+    {
+      "label": "parsing",
+      "href": "examples/perl_arXiv_parsing_example.txt"
+    },
+    {
+      "label": "paging",
+      "href": "examples/perl_arXiv_paging_example.txt"
+    },
+    {
+      "label": "feedparser",
+      "href": "https://github.com/kurtmckee/feedparser"
+    },
+    {
+      "label": "parsing",
+      "href": "examples/python_arXiv_parsing_example.txt"
+    },
+    {
+      "label": "paging",
+      "href": "examples/python_arXiv_paging_example.txt"
+    },
+    {
+      "label": "feedtools",
+      "href": "http://sporkmonger.com/2005/08/11/tutorial"
+    },
+    {
+      "label": "parsing",
+      "href": "examples/ruby_arXiv_parsing_example.txt"
+    },
+    {
+      "label": "paging",
+      "href": "examples/ruby_arXiv_paging_example.txt"
+    },
+    {
+      "label": "SimplePie",
+      "href": "http://simplepie.org/"
+    },
+    {
+      "label": "parsing",
+      "href": "examples/php_arXiv_parsing_example.txt"
+    },
+    {
+      "label": "paging",
+      "href": "examples/php_arXiv_paging_example.txt"
+    },
+    {
+      "label": "Structure of the API",
+      "href": "#Architecture"
+    },
+    {
+      "label": "search_query\nand id_list logic",
+      "href": "#search_query_and_id_list"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=au:del_maestro",
+      "href": "http://export.arxiv.org/api/query?search_query=au:del_maestro"
+    },
+    {
+      "label": "https://export.arxiv.org/api/query?search_query=au:del_maestro+AND+submittedDate:[202301010600+TO+202401010600]",
+      "href": "https://export.arxiv.org/api/query?search_query=au:del_maestro+AND+submittedDate:[202301010600+TO+202401010600]"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=au:del_maestro+AND+ti:checkerboard",
+      "href": "http://export.arxiv.org/api/query?search_query=au:del_maestro+AND+ti:checkerboard"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=au:del_maestro+ANDNOT+ti:checkerboard",
+      "href": "http://export.arxiv.org/api/query?search_query=au:del_maestro+ANDNOT+ti:checkerboard"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=au:del_maestro+ANDNOT+%28ti:checkerboard+OR+ti:Pyrochlore%29",
+      "href": "http://export.arxiv.org/api/query?search_query=au:del_maestro+ANDNOT+%28ti:checkerboard+OR+ti:Pyrochlore%29"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?search_query=au:del_maestro+AND+ti:%22quantum+criticality%22",
+      "href": "http://export.arxiv.org/api/query?search_query=au:del_maestro+AND+ti:%22quantum+criticality%22"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=cond-mat/0207270",
+      "href": "http://export.arxiv.org/api/query?id_list=cond-mat/0207270"
+    },
+    {
+      "label": "http://export.arxiv.org/api/query?id_list=cond-mat/0207270v1",
+      "href": "http://export.arxiv.org/api/query?id_list=cond-mat/0207270v1"
+    },
+    {
+      "label": "Outline of an Atom\nFeed",
+      "href": "#atom_feed_outline"
+    },
+    {
+      "label": "taxonomy",
+      "href": "https://arxiv.org/category_taxonomy"
+    },
+    {
+      "label": "major funders",
+      "href": "https://info.arxiv.org/about/major_funders.html"
+    },
+    {
+      "label": "member institutions",
+      "href": "https://info.arxiv.org/about/ourmembers.html"
+    },
+    {
+      "label": "About",
+      "href": "https://info.arxiv.org/about"
+    },
+    {
+      "label": "Help",
+      "href": "https://info.arxiv.org/help"
+    },
+    {
+      "label": "Contact",
+      "href": "https://info.arxiv.org/help/contact.html"
+    },
+    {
+      "label": "Subscribe",
+      "href": "https://info.arxiv.org/help/subscribe.html"
+    },
+    {
+      "label": "Copyright",
+      "href": "https://info.arxiv.org/help/license/index.html"
+    },
+    {
+      "label": "Privacy",
+      "href": "https://info.arxiv.org/help/policies/privacy_policy.html"
+    },
+    {
+      "label": "Accessibility",
+      "href": "https://info.arxiv.org/help/web_accessibility.html"
+    },
+    {
+      "label": "Operational Status (opens in new tab)",
+      "href": "https://status.arxiv.org/"
+    }
+  ]
+}

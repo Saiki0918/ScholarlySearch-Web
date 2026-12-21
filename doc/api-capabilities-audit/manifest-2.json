@@ -1,0 +1,30 @@
+[
+  ["openalex_endpoints", "https://help.openalex.org/api/endpoints/"],
+  ["openalex_search", "https://help.openalex.org/api/searching/"],
+  ["openalex_types", "https://help.openalex.org/data/work-types/"],
+  ["crossref_readme", "https://raw.githubusercontent.com/CrossRef/rest-api-doc/master/README.md"],
+  ["crossref_rest", "https://raw.githubusercontent.com/CrossRef/rest-api-doc/master/rest_api.md"],
+  ["crossref_types", "https://api.crossref.org/types"],
+  ["epmc_wadl", "https://www.ebi.ac.uk/europepmc/webservices/rest/application.wadl"],
+  ["epmc_fields", "https://www.ebi.ac.uk/europepmc/webservices/rest/fields?format=json"],
+  ["osf_spec", "https://developer.osf.io/swagger.json"],
+  ["hal_ref", "https://api.archives-ouvertes.fr/docs/ref"],
+  ["hal_types", "https://api.archives-ouvertes.fr/ref/doctype/?wt=json&rows=100"],
+  ["hal_fields", "https://api.archives-ouvertes.fr/docs/search/?schema=fields#fields"],
+  ["zenodo_search", "https://help.zenodo.org/guides/search/"],
+  ["researchsquare_api", "https://www.researchsquare.com/request-api"],
+  ["researchsquare_help", "https://support.researchsquare.com/"],
+  ["socarxiv_faq", "https://socopen.org/frequently-asked-questions/"],
+  [
+    "dblp_search_discovery",
+    "https://www.bing.com/search?q=site%3Adblp.org%2Ffaq+search+API+author+venue"
+  ],
+  [
+    "chemrxiv_discovery",
+    "https://www.bing.com/search?q=site%3Achemrxiv.org+public+API+documentation"
+  ],
+  [
+    "epmc_discovery",
+    "https://www.bing.com/search?q=site%3Aeuropepmc.org+RESTful+Web+Service+search+publication+types"
+  ]
+]

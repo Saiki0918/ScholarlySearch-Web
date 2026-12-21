@@ -1,0 +1,6 @@
+{
+  "key": "openalex_search",
+  "url": "https://help.openalex.org/api/searching/",
+  "checked_at_utc": "2026-11-05T07:00:03.566488+00:00",
+  "error": "ReadTimeout"
+}

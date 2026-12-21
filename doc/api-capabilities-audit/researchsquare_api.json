@@ -1,0 +1,204 @@
+{
+  "key": "researchsquare_api",
+  "url": "https://www.researchsquare.com/request-api",
+  "checked_at_utc": "2026-11-05T07:00:11.886071+00:00",
+  "status": 200,
+  "final_url": "https://www.researchsquare.com/request-api",
+  "content_type": "text/html; charset=utf-8",
+  "title": "API Access | Research Square",
+  "text": "API Access | Research Square\nBrowse\nPreprints\nIn Review\nJournals\nCOVID-19 Preprints\nAJE Video Bytes\nResearch Tools\nResearch Promotion\nAJE Professional Editing\nAJE Rubriq\nAbout\nPreprint Platform\nIn Review\nEditorial Policies\nHelp Center\nSign In\nSubmit a Preprint\nPlatform\nHome\nBrowse\nCOVID-19 Preprints\nIn Review\nJournals\nSubmit\nAbout\nPreprint Platform\nIn Review\nEditorial Policies\nContact Us\nResearch Tools\nResearch Promotion\nAJE Professional Editing\nAJE Rubriq\nSign In / Join\nfree, unlimited access\nadvanced features\neasy commenting\nAPI Access\nRequest unrestricted access to our API.\nResearch Square preprints are published under a\nCC-BY 4.0 license\n, meaning the author retains full copyright for their work. Readers and researchers are able to reuse the content under the rules of the CC-BY license. Our preprints are also available at Europe PMC and Crossref under DOI prefix 10.21203. Researchers looking to analyze our preprints would be best served using one of those sources.\nWe also provide a JSON API of the content on our platform with additional metadata if the Crossref or Europe PMC APIs do not satisfy your needs. Please fill out the below form to be granted an access token that will allow you to bypass our rate-limits and we will respond as quickly as possible.\nContact Name\n*\nContact Email\n*\nCompany Name\nCompany Website\nHow will you use the API?\n*\nSubmit\nNeed Help?\nGet support in our Help Center\nContact us, we are here to help\nResearch Square lets you share your work early, gain feedback from the community, and start making changes to your manuscript prior to peer review in a journal.\nAs a division of Research Square Company, we’re committed to making research communication faster, fairer, and more useful. We do this by developing innovative software and high quality services for the global research community. Our growing team is made up of researchers and industry professionals working together to solve the most critical problems facing scientific publishing.\nAlso discoverable on\nPlatform\nAbout\nIn Review\nEditorial Policies\nHelp Center\nResources\nAuthor Services\nAccessibility\nAPI Access\nRSS feed\nManage Cookie Preferences\n© Research Square\n2026\n| ISSN 2693-5015 (online)\nPrivacy Policy\nTerms of Service\nDo Not Sell My Personal Information",
+  "links": [
+    {
+      "label": "",
+      "href": "/"
+    },
+    {
+      "label": "Preprints",
+      "href": "/browse"
+    },
+    {
+      "label": "In Review Journals",
+      "href": "/journals"
+    },
+    {
+      "label": "COVID-19 Preprints",
+      "href": "/coronavirus"
+    },
+    {
+      "label": "AJE Video Bytes",
+      "href": "/browse?articleType=Video"
+    },
+    {
+      "label": "Research Promotion",
+      "href": "/researchers/promotion"
+    },
+    {
+      "label": "AJE Professional Editing",
+      "href": "/researchers/editing"
+    },
+    {
+      "label": "AJE Rubriq",
+      "href": "/researchers/rubriq"
+    },
+    {
+      "label": "Preprint Platform",
+      "href": "/researchers/preprints"
+    },
+    {
+      "label": "In Review",
+      "href": "/researchers/in-review"
+    },
+    {
+      "label": "Editorial Policies",
+      "href": "/legal/editorial"
+    },
+    {
+      "label": "Help Center",
+      "href": "https://support.researchsquare.com"
+    },
+    {
+      "label": "Sign In",
+      "href": "/login"
+    },
+    {
+      "label": "Submit a Preprint",
+      "href": "/submit"
+    },
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Browse",
+      "href": "/browse"
+    },
+    {
+      "label": "COVID-19 Preprints",
+      "href": "/coronavirus"
+    },
+    {
+      "label": "In Review Journals",
+      "href": "/journals"
+    },
+    {
+      "label": "Submit",
+      "href": "/submit"
+    },
+    {
+      "label": "Preprint Platform",
+      "href": "/researchers/preprints"
+    },
+    {
+      "label": "In Review",
+      "href": "/researchers/in-review"
+    },
+    {
+      "label": "Editorial Policies",
+      "href": "/legal/editorial"
+    },
+    {
+      "label": "Contact Us",
+      "href": "https://support.researchsquare.com/"
+    },
+    {
+      "label": "Research Promotion",
+      "href": "/researchers/promotion"
+    },
+    {
+      "label": "AJE Professional Editing",
+      "href": "/researchers/editing"
+    },
+    {
+      "label": "AJE Rubriq",
+      "href": "/researchers/rubriq"
+    },
+    {
+      "label": "Sign In / Join",
+      "href": "/login"
+    },
+    {
+      "label": "CC-BY 4.0 license",
+      "href": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "label": "Get support in our Help Center",
+      "href": "https://support.researchsquare.com"
+    },
+    {
+      "label": "Contact us, we are here to help",
+      "href": "https://support.researchsquare.com/"
+    },
+    {
+      "label": "",
+      "href": "/"
+    },
+    {
+      "label": "",
+      "href": "https://twitter.com/researchsquare"
+    },
+    {
+      "label": "",
+      "href": "https://www.facebook.com/researchsquare"
+    },
+    {
+      "label": "",
+      "href": "https://www.youtube.com/c/researchsquare"
+    },
+    {
+      "label": "",
+      "href": "https://www.instagram.com/researchsquarecompany/"
+    },
+    {
+      "label": "",
+      "href": "https://www.linkedin.com/company/research-square-co"
+    },
+    {
+      "label": "Also discoverable on",
+      "href": "https://www.researcher-app.com/?utm_source=researchsquare&utm_medium=referral&utm_campaign=&utm_content=logo"
+    },
+    {
+      "label": "About",
+      "href": "/researchers/preprints"
+    },
+    {
+      "label": "In Review",
+      "href": "/researchers/in-review"
+    },
+    {
+      "label": "Editorial Policies",
+      "href": "/legal/editorial"
+    },
+    {
+      "label": "Help Center",
+      "href": "https://support.researchsquare.com"
+    },
+    {
+      "label": "Author Services",
+      "href": "/researchers"
+    },
+    {
+      "label": "Accessibility",
+      "href": "/accessibility"
+    },
+    {
+      "label": "API Access",
+      "href": "/request-api"
+    },
+    {
+      "label": "RSS feed",
+      "href": "/rss.xml"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/legal/privacy"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/legal/terms-of-service"
+    },
+    {
+      "label": "Do Not Sell My Personal Information",
+      "href": "/legal/do-not-sell-my-personal-information"
+    }
+  ]
+}

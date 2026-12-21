@@ -1,0 +1,90 @@
+{
+  "key": "doaj_author_query",
+  "url": "https://doaj.org/api/search/articles/bibjson.author.name%3A%22Smith%22?pageSize=1",
+  "checked_at_utc": "2026-11-05T07:19:03.593954+00:00",
+  "status": 200,
+  "final_url": "https://doaj.org/api/search/articles/bibjson.author.name%3A%22Smith%22?pageSize=1",
+  "content_type": "application/json",
+  "data": {
+    "total": 51379,
+    "page": 1,
+    "pageSize": 1,
+    "timestamp": "2026-11-05T07:19:04.262333Z",
+    "query": "bibjson.author.name:\"Smith\"",
+    "results": [
+      {
+        "last_updated": "2025-08-19T22:25:39Z",
+        "bibjson": {
+          "identifier": [
+            {
+              "id": "10.3390/cells11193007",
+              "type": "doi"
+            },
+            {
+              "id": "2073-4409",
+              "type": "eissn"
+            }
+          ],
+          "journal": {
+            "volume": "11",
+            "number": "19",
+            "country": "CH",
+            "issns": ["2073-4409"],
+            "publisher": "MDPI AG",
+            "language": ["EN"],
+            "title": "Cells"
+          },
+          "month": "09",
+          "keywords": [
+            "hypoxia",
+            "annexin A6",
+            "triple-negative breast cancer",
+            "EGFR",
+            "Lapatinib",
+            "androgen receptor"
+          ],
+          "year": "2022",
+          "start_page": "3007",
+          "subject": [
+            {
+              "code": "QH573-671",
+              "scheme": "LCC",
+              "term": "Cytology"
+            }
+          ],
+          "author": [
+            {
+              "affiliation": "Department of Biochemistry, Cancer Biology, Neuroscience, and Pharmacology, School of Graduate Studies and Research, Meharry Medical College, Nashville, TN 37208, USA",
+              "name": "Stephen D. Williams"
+            },
+            {
+              "affiliation": "Department of Biochemistry, Cancer Biology, Neuroscience, and Pharmacology, School of Graduate Studies and Research, Meharry Medical College, Nashville, TN 37208, USA",
+              "name": "Tunde M. Smith"
+            },
+            {
+              "affiliation": "Department of Biochemistry, Cancer Biology, Neuroscience, and Pharmacology, School of Graduate Studies and Research, Meharry Medical College, Nashville, TN 37208, USA",
+              "name": "LaMonica V. Stewart"
+            },
+            {
+              "affiliation": "Department of Biochemistry, Cancer Biology, Neuroscience, and Pharmacology, School of Graduate Studies and Research, Meharry Medical College, Nashville, TN 37208, USA",
+              "name": "Amos M. Sakwe"
+            }
+          ],
+          "link": [
+            {
+              "content_type": "text/html",
+              "type": "fulltext",
+              "url": "https://www.mdpi.com/2073-4409/11/19/3007"
+            }
+          ],
+          "abstract": "Physiological changes such as hypoxia in the tumor microenvironment (TME) endow cancer cells with malignant properties, leading to tumor recurrence and rapid progression. Here, we assessed the effect of hypoxia (1% Oxygen) on the tumor suppressor Annexin A6 (AnxA6) and the response of triple-negative breast cancer (TNBC) cells to epidermal growth factor receptor (EGFR) and androgen receptor (AR) targeted therapies. We demonstrate that brief exposure of TNBC cells to hypoxia (within 24 h) is associated with down regulation of AnxA6 while > 24 h exposure cell type dependently stimulated the expression of AnxA6. Hypoxia depicted by the expression and stability of HIF-1/2α led to up regulation of the HIF target genes <i>SLC2A1</i>, <i>PGK1</i> as well as AR and the AR target genes <i>FABP-4</i> and <i>PPAR-γ</i>, but the cellular levels of AnxA6 protein decreased under prolonged hypoxia. Down regulation of AnxA6 in TNBC cells inhibited, while AnxA6 over expression enhanced the expression and cellular levels of HIF-1/2α, <i>SLC2A1</i> and <i>PGK1</i>. RNAi mediated inhibition of hypoxia induced AnxA6 expression also strongly inhibited glucose uptake and ROS production in AnxA6 expressing TNBC cells. Using a luciferase reporter assay, we confirm that short-term exposure of cells to hypoxia inhibits while prolonged exposure of cells to hypoxia enhances AnxA6 promoter activity in HEK293T cells. Compared to cells cultured under normoxia, TNBC cells were more resistant to lapatinib under hypoxic conditions, and the downregulation of AnxA6 sensitized the cells to EGFR as well as AR antagonists. These data suggest that AnxA6 is a hypoxia inducible gene and that targeting AnxA6 upregulation may be beneficial in overcoming TNBC resistance to EGFR and/or AR targeted therapies.",
+          "title": "Hypoxia-Inducible Expression of Annexin A6 Enhances the Resistance of Triple-Negative Breast Cancer Cells to EGFR and AR Antagonists"
+        },
+        "id": "000063c8bc9c456ba194653eec52b31b",
+        "created_date": "2022-10-13T13:04:04Z"
+      }
+    ],
+    "next": "https://doaj.org/api/v4/search/articles/bibjson.author.name:%22Smith%22?page=2&pageSize=1",
+    "last": "https://doaj.org/api/v4/search/articles/bibjson.author.name:%22Smith%22?page=51379&pageSize=1"
+  }
+}

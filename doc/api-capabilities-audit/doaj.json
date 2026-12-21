@@ -1,0 +1,600 @@
+{
+  "key": "doaj",
+  "url": "https://doaj.org/api/v4/docs",
+  "checked_at_utc": "2026-11-05T06:58:13.153262+00:00",
+  "status": 200,
+  "final_url": "https://doaj.org/api/v4/docs",
+  "content_type": "text/html; charset=utf-8",
+  "title": "API – DOAJ",
+  "text": "API – DOAJ\nThis website uses cookies to ensure you get the best experience.\nLearn more about DOAJ’s privacy policy.\nHide this message\nThe Directory of Open Access Journals\nDOAJ Logotype\nOpen\nGlobal\nTrusted\nMain actions\nGet Premium\nSupport\nInstitutions and libraries\nPublishers\nInstitutional and library supporters\nFunders\nPremium Mode\nApply\nApplication form\nGuide to applying\nTransparency & best practice\nPublisher information\nLicensing & copyright\nSearch\nMenu\nSecondary actions\nGet Premium\nSupport\nInstitutions and libraries\nPublishers\nInstitutional and library supporters\nFunders\nPremium Mode\nApply\nApplication form\nGuide to applying\nTransparency & best practice\nPublisher information\nLicensing & copyright\nSearch\nJournals\nArticles\nData\nAPI\nJournal CSV\nOAI-PMH\nWidgets\nPublic data dump\nOpenURL\nXML\nMetadata help\nPreservation\nAbout\nAbout DOAJ\nDOAJ at 20\nDOAJ team\nAmbassadors\nFoundation and Advisory Boards\nEditorial Policy Advisory Group\nVolunteers\nBlog\nLogin\nLogin\nQuick search\nClose\n×\nJournals\nArticles\nSearch by keywords:\nIn the field:\nIn all fields\nTitle\nISSN\nSubject\nPublisher\nCountry of publisher\nSearch\nDocs\nAPI\nThis is the current version of the DOAJ API\nThis page documents v.4.0.0 of the DOAJ API.\nBase URL:\nhttps://doaj.org/api/\nUsing this live documentation page\nThis page contains a list of all routes available via the DOAJ API. It also serves as a live demo page.\nYou can fill in the parameters needed by the API and it will construct and send a request to the live API for you, letting you see all the details you might need for your integration.\nPlease note that not all fields will be available on all records.\nFurther information on advanced usage of the routes, and FAQs, are available\nfurther down this page\n.\nAuthentication information\nAPI keys are usually only available to publishers who submit data to DOAJ. If you think you could benefit from integrating more closely with the API, please\ncontact us\n.\nIf you already have an account, please log in, click 'My Account' and 'Settings' to see your API key. If you do not see an API key then please\ncontact us\nHelp and support\nWe have 3 API groups that you can join for API announcements and discussion:\nan announcement-only group\n(e.g. we release changes, updates, a new version or we are retiring a version)\na public discussion group\nfor the public api. A public archive of discussions.\na private discussion group\nfor the publishers api, for those with API keys.\nFull API reference\nHow-To Guide on Search API\nQuery string syntax\nIf you'd like to do more complex queries than simple words or phrases, read\nhttps://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#query-string-syntax\n. The DOAJ database is built on Elasticsearch and knowing more about its query syntax will let you send more advanced queries. (This is not a prerequisite for using the DOAJ API - in the sections below, we provide instructions for the most common use cases.) If you think that what you have achieved with the API would be useful for others to know and would like us to add an example to this documentation, submit it to\nour API group\n.\nSearching inside a specific field\nWhen you are querying on a specific field you can use the json dot notation used by Elasticsearch, so for example to access the journal title of an article, you could use\nbibjson.journal.title:\"Journal of Science\"\nNote that all fields are analysed, which means that the above search does not look for the exact string \"Journal of Science\". To do that, add \".exact\" to any string field (not date or number fields) to match the exact contents:\nbibjson.journal.title.exact:\"Journal of Science\"\nSpecial characters\nAll forward slash\n/\ncharacters will be automatically escaped for you unless you escape them yourself. This means any forward slashes\n/\nwill become\n\\/\nwhich ends up encoded as\n%5C/\nin a URL. A\"naked\" backslash\n\\\nis not allowed in a URL. You can search for a DOI by giving the articles endpoint either of the following queries (they will give you the same results):\ndoi:10.3389/fpsyg.2013.00479\ndoi:10.3389%5C/fpsyg.2013.00479\nShort field names\nFor convenience we also offer shorter field names for you to use when querying. Note that\nyou cannot use the \".exact\" notation mentioned above on these substitutions\n.\nThe substitutions for journals are as follows:\ntitle - search within the journal's title\nissn - the journal's issn\npublisher - the journal's publisher (not exact match)\nlicense - the exact license\nIn addition, if you have a publisher account with the DOAJ, you may use the field \"username\" to query for your own publicly available journal records.\n        Usernames are not available in the returned journal records, and no list of usernames is available to the public;\n        you need to know your own username to use this field.  You would include \"username:myusername\" in your search.\nThe substitutions for articles are as follows:\ntitle - search within the article title\ndoi - the article's doi\nissn - the article's journal's ISSN\npublisher - the article's journal's publisher (not exact match)\nabstract - search within the article abstract\nSorting of results\nEach request can take a \"sort\" url parameter, which can be of the form of one of:\nsort=field\nsort=field:direction\nThe field again uses the dot notation.\nIf specifying the direction, it must be one of \"asc\" or \"desc\". If no direction is supplied then \"asc\" is used.\nSo for example\nsort=bibjson.title\nsort=bibjson.title:desc\nNote that for fields which may contain multiple values (i.e. arrays), the sort will use the \"smallest\" value in that field to sort by (depending on the definition of \"smallest\" for that field type)\nThe query string - advanced usage\nThe format of the query part of the URL is that of an Elasticsearch query string, as documented here:\nhttps://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#query-string-syntax\n. Elasticsearch uses Lucene under the hood.\nSome of the Elasticsearch query syntax\nhas been disabled\nin order to prevent queries which may damage performance. The disabled features are:\nWildcard searches.  You may not put a * into a query string:\nhttps://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_wildcards\nRegular expression searches.  You may not put an expression between two forward slashes\n/regex/\ninto a query string:\nhttps://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_regular_expressions\n. This is done both for performance reasons and because of the escaping of forward slashes\n/\ndescribed above.\nFuzzy Searches.  You may not use the ~ notation:\nhttps://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_fuzziness\nProximity Searches.\nhttps://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_proximity_searches\nHow-To Guide on CRUD API\nCreating articles\nDocumentation for the structure of the JSON documents that you can send to our API\n        is\nhosted on our Github repository\n.\nIf you try to create an article with a DOI or a full-text URL as another one of the articles associated with your account,\n        then the system will detect this as a duplicate. It will overwrite the old article we have with the new data you're supplying\n        via the CRUD Article Create endpoint. It works in the same way as submitting article metadata to DOAJ via XML upload or\n        manual entry with your publisher user account.\nApplications - Update Requests\nIf you wish to submit an application which is intended to provide updated information for an existing Journal you\n    have in DOAJ, then you can submit an Update Request.\nAn Update Request can be created by sending a new application record via the\nApplication CRUD\nendpoint, and including\n    the identifier of the Journal it replaces in the \"admin.current_journal\" field:\nPOST /api/applications?api_key=?????\n\n    {\n        \"admin\" : {\n            \"current_journal\" : 1234567890\n        },\n        \"bibjson : { ... }\n    }\nWhen you do this, a new application will be created, based on the pre-existing Journal.  There are a number of fields that will be\nignored\nwhen provided during an Update Request, these are:\nTitle - bibjson.title\nAlternative Title - bibjson.alternative_title\nPrint ISSN - bibjson.identifier type=pissn\nElectronic ISSN - bibjson.identifier type=eissn\nContact Name - admin.contact.name\nContact Email - admin.contact.email\nIf you need to change any of these fields, please contact us.\nOnce you have created a new Update Request, you can make changes to that via the CRUD endpoint (both Update and Delete) until an\n    administrator at DOAJ picks it up for review.  Once it is picked up for review, attempts to update or delete the Update Request will\n    be rejected by the API with a 403 (Forbidden).\nAPI FAQs\nIs there an upload limit for uploading articles, or a rate limit?\nNo, there is no limit set on how many articles you can upload, but we do have a rate limit. See below.\nThere are two ways to upload articles to DOAJ:\nOne by one via the Article CRUD API\n. This allows one article at a time but it should be possible to upload 1-2 per second, or more if you have multiple IP addresses sending them at once.\nIn batches using the Article Bulk API\n(only for authenticated users). There are no limits to how many articles are uploaded in a batch. However, processing happens synchronously so you may encounter a timeout based on how long the articles take to process in our system. The timeout is set very high: our server has 10 minutes to respond before the web server closes the connection. Your client may drop the connection sooner, however. Keep the batch sizes small to help mitigate this. We recommend around 600 kilobytes.\nThere is\na rate limit\nof two requests per second on all API routes. \"Bursts\" are permitted, which means up to five requests per user are queued by the system and are fulfilled in turn so long as they average out to two requests per second overall.\nWhen making a POST request, do we need to include any of the fields in the admin hash (e.g. in_doaj or upload_id)?\nIn applications, only the contact subfield is required in the admin section. The full list is handled in our\nvalidation structure\n.\nShould language and country be spelled out or can I use codes?\nYou can use either but using the correct\nISO-3166 two-character code\nis the most robust route. The incoming data is passed to our\nget_country_code() function\nwhich looks up from that list so a name will also work.\nHow do you identify ISSNs via POST requests?\nTo identify the correct ISSN, use \"https://doaj.org/api/search/journals/issn:XXXX-XXXX\" where XXXX-XXXX is the ISSN of your journals.\nI am seeing a \"status\": \"forbidden\", \"error\" message. Why?\nThis may be because you are trying to upload content that contains an ISSN that we don't have in DOAJ, or that belongs to another journal that isn't associated with your account. It could also be that you are sending JSON with 'DOI' instead of 'doi'. We only accept the latter.\nDo we need the last_updated or created_date to be included?\nNo, these fields are generated by the system and will be ignored if included.\nShould keywords be comma-separated as a single string (e.g. \"foo, bar\") or separate strings (e.g. [\"foo\", \"bar\"])?\nAs a list of separate strings.\nFor the link[:content_type] - what are acceptable values?\nWe expect one of [\"PDF\", \"HTML\", \"ePUB\", \"XML\"]\nAre start_page and end_page required?\nIn articles these fields are not required.\nSee this list for required fields in article uploads\n.\nVersion History\nDate changes were made live\nChanges\n21st August 2025\nv4.0.1 - Article API now normalises\nbibjson.identifier.type\nto lower-case (e.g.\nDOI\nbecomes\ndoi\n), and ignores identifier types which are not\n            explicitly managed by DOAJ (DOIs and ISSNs).\n6th March 2025\nv4.0.0 - Expose labels in\nbibjson.labels\nfor journals\n18th June 2024\nv4.0.0 - Bulk article uploads are now asynchronous\n21st March 2022\nv3.0.1 - Exposed OA Start field\nbibjson.oa_start\nfor journals and applications.\n30th September 2021\nv3.0.0 - Addition of OA Start date as a required field\nbibjson.oa_start\nin incoming applications. Corresponds to application form question\n\"When did the journal start to publish all content using an open license?\"\nJump to:\nUsing this live documentation page\nAuthentication information\nHelp and support\nFull API reference\nCRUD Applications\nCRUD Articles\nBulk API\nCrud Journals\nSearch\nHow-To Guide on Search API\nQuery string syntax\nSearching inside a specific field\nSpecial characters\nShort field names\nSorting of results\nThe query string - advanced usage\nHow-To Guide on CRUD API\nCreating articles\nApplications - Update Requests\nAPI FAQs\nVersion History\nWeChat QR code\nClose\nBack to top\nSearch\nJournals\nArticles\nData\nAPI\nJournal CSV\nOAI-PMH\nWidgets\nPublic data dump\nOpenURL\nXML\nMetadata help\nPreservation\nAbout\nAbout DOAJ\nDOAJ at 20\nDOAJ team\nAmbassadors\nFoundation and Advisory Boards\nEditorial Policy Advisory Group\nVolunteers\nBlog\nSupport\nInstitutions and libraries\nPublishers\nInstitutional and library supporters\nFunders\nPremium Mode\nApply\nApplication form\nGuide to applying\nTransparency & best practice\nPublisher information\nLicensing & copyright\nStay up to date\nBluesky\nFacebook\nGithub\nInstagram\nLinkedin\nMastodon\nWeChat\nAtom feed\nLegal & admin\nThe Directory of Open Access Journals\nDOAJ Logotype\nOpen\nGlobal\nTrusted\n© DOAJ 2026 default by all rights reserved\nunless otherwise specified\n.\nAccessibility\nPrivacy\nContact\nT&Cs\nCode of Conduct\nMedia\nIS4OA\nCottage Labs\nContent\non this site is licensed under a Creative Commons\nAttribution-ShareAlike 4.0 International (CC BY-SA 4.0) license\n.\nCopyrights and related rights for\narticle metadata\nwaived via\nCC0 1.0 Universal (CC0) Public Domain Dedication\n.\nPhotos used throughout the site by\nDavid Jorre\n,\nJean-Philippe Delberghe\n,\nJJ Ying\n,\nLuca Bravo\n,\nBrandi Redd\n, &\nChristian Perner\nfrom\nUnsplash\n.",
+  "links": [
+    {
+      "label": "Learn more about DOAJ’s privacy policy.",
+      "href": "/privacy/"
+    },
+    {
+      "label": "",
+      "href": "#maincontent"
+    },
+    {
+      "label": "The Directory of Open Access Journals DOAJ Logotype Open Global Trusted",
+      "href": "/"
+    },
+    {
+      "label": "Get Premium",
+      "href": "/docs/premium"
+    },
+    {
+      "label": "Institutions and libraries",
+      "href": "/support/"
+    },
+    {
+      "label": "Publishers",
+      "href": "/support/publisher-supporters/"
+    },
+    {
+      "label": "Institutional and library supporters",
+      "href": "/support/supporters/"
+    },
+    {
+      "label": "Funders",
+      "href": "/support/funders/"
+    },
+    {
+      "label": "Premium Mode",
+      "href": "/docs/premium"
+    },
+    {
+      "label": "Application form",
+      "href": "/apply/"
+    },
+    {
+      "label": "Guide to applying",
+      "href": "/apply/guide/"
+    },
+    {
+      "label": "Transparency & best practice",
+      "href": "/apply/transparency/"
+    },
+    {
+      "label": "Publisher information",
+      "href": "/apply/publisher-responsibilities/"
+    },
+    {
+      "label": "Licensing & copyright",
+      "href": "/apply/copyright-and-licensing/"
+    },
+    {
+      "label": "Get Premium",
+      "href": "/docs/premium"
+    },
+    {
+      "label": "Institutions and libraries",
+      "href": "/support/"
+    },
+    {
+      "label": "Publishers",
+      "href": "/support/publisher-supporters/"
+    },
+    {
+      "label": "Institutional and library supporters",
+      "href": "/support/supporters/"
+    },
+    {
+      "label": "Funders",
+      "href": "/support/funders/"
+    },
+    {
+      "label": "Premium Mode",
+      "href": "/docs/premium"
+    },
+    {
+      "label": "Application form",
+      "href": "/apply/"
+    },
+    {
+      "label": "Guide to applying",
+      "href": "/apply/guide/"
+    },
+    {
+      "label": "Transparency & best practice",
+      "href": "/apply/transparency/"
+    },
+    {
+      "label": "Publisher information",
+      "href": "/apply/publisher-responsibilities/"
+    },
+    {
+      "label": "Licensing & copyright",
+      "href": "/apply/copyright-and-licensing/"
+    },
+    {
+      "label": "Journals",
+      "href": "/search/journals"
+    },
+    {
+      "label": "Articles",
+      "href": "/search/articles"
+    },
+    {
+      "label": "API",
+      "href": "/docs/api/"
+    },
+    {
+      "label": "Journal CSV",
+      "href": "/docs/journal-csv"
+    },
+    {
+      "label": "OAI-PMH",
+      "href": "/docs/oai-pmh/"
+    },
+    {
+      "label": "Widgets",
+      "href": "/docs/widgets/"
+    },
+    {
+      "label": "Public data dump",
+      "href": "/docs/public-data-dump/"
+    },
+    {
+      "label": "OpenURL",
+      "href": "/docs/openurl/"
+    },
+    {
+      "label": "XML",
+      "href": "/docs/xml/"
+    },
+    {
+      "label": "Metadata help",
+      "href": "/docs/faq/"
+    },
+    {
+      "label": "Preservation",
+      "href": "/preservation/"
+    },
+    {
+      "label": "About DOAJ",
+      "href": "/about/"
+    },
+    {
+      "label": "DOAJ at 20",
+      "href": "/at-20/"
+    },
+    {
+      "label": "DOAJ team",
+      "href": "/about/team/"
+    },
+    {
+      "label": "Ambassadors",
+      "href": "/about/ambassadors/"
+    },
+    {
+      "label": "Foundation and Advisory Boards",
+      "href": "/about/foundation-advisory-board/"
+    },
+    {
+      "label": "Editorial Policy Advisory Group",
+      "href": "/about/editorial-policy-advisory-group/"
+    },
+    {
+      "label": "Volunteers",
+      "href": "/about/volunteers/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.doaj.org"
+    },
+    {
+      "label": "Login",
+      "href": "/account/login"
+    },
+    {
+      "label": "Login",
+      "href": "/account/login"
+    },
+    {
+      "label": "https://doaj.org/api/",
+      "href": "https://doaj.org/api/"
+    },
+    {
+      "label": "further down this page",
+      "href": "#search-api"
+    },
+    {
+      "label": "contact us",
+      "href": "/contact/"
+    },
+    {
+      "label": "contact us",
+      "href": "/contact/"
+    },
+    {
+      "label": "an announcement-only group",
+      "href": "https://groups.google.com/g/doaj-api-announcements"
+    },
+    {
+      "label": "a public discussion group",
+      "href": "https://groups.google.com/g/doaj-public-api"
+    },
+    {
+      "label": "a private discussion group",
+      "href": "https://groups.google.com/g/doaj-private-api"
+    },
+    {
+      "label": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#query-string-syntax",
+      "href": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-query-string-query"
+    },
+    {
+      "label": "our API group",
+      "href": "https://groups.google.com/g/doaj-public-api"
+    },
+    {
+      "label": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#query-string-syntax",
+      "href": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#query-string-syntax"
+    },
+    {
+      "label": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_wildcards",
+      "href": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_wildcards"
+    },
+    {
+      "label": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_regular_expressions",
+      "href": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_regular_expressions"
+    },
+    {
+      "label": "described above.",
+      "href": "#special_characters"
+    },
+    {
+      "label": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_fuzziness",
+      "href": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_fuzziness"
+    },
+    {
+      "label": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_proximity_searches",
+      "href": "https://www.elastic.co/guide/en/elasticsearch/reference/1.4/query-dsl-query-string-query.html#_proximity_searches"
+    },
+    {
+      "label": "hosted on our Github repository",
+      "href": "https://doaj.github.io/doaj-docs/master/data_models/IncomingAPIArticle"
+    },
+    {
+      "label": "Application CRUD",
+      "href": "/api/docs#!/CRUD_Applications/post_api_applications"
+    },
+    {
+      "label": "validation structure",
+      "href": "https://github.com/DOAJ/doaj/blob/f96ae3fb0c262b8c45dabd1fd5449ecf60cf6595/portality/api/current/data_objects/application.py#L64"
+    },
+    {
+      "label": "ISO-3166 two-character code",
+      "href": "https://www.iso.org/iso-3166-country-codes.html"
+    },
+    {
+      "label": "get_country_code() function",
+      "href": "https://github.com/DOAJ/doaj/blob/f96ae3fb0c262b8c45dabd1fd5449ecf60cf6595/portality/datasets.py#L128"
+    },
+    {
+      "label": "See this list for required fields in article uploads",
+      "href": "https://github.com/DOAJ/doaj/blob/f96ae3fb0c262b8c45dabd1fd5449ecf60cf6595/portality/api/current/data_objects/article.py#L96"
+    },
+    {
+      "label": "Using this live documentation page",
+      "href": "#intro"
+    },
+    {
+      "label": "Authentication information",
+      "href": "#intro_auth"
+    },
+    {
+      "label": "Help and support",
+      "href": "#intro_help"
+    },
+    {
+      "label": "Full API reference",
+      "href": "#swagger_info"
+    },
+    {
+      "label": "CRUD Applications",
+      "href": "#operations-tag-CRUD_Applications"
+    },
+    {
+      "label": "CRUD Articles",
+      "href": "#operations-tag-CRUD_Articles"
+    },
+    {
+      "label": "Bulk API",
+      "href": "#operations-tag-Bulk_API"
+    },
+    {
+      "label": "Crud Journals",
+      "href": "#operations-tag-CRUD_Journals"
+    },
+    {
+      "label": "Search",
+      "href": "#operations-tag-Search"
+    },
+    {
+      "label": "How-To Guide on Search API",
+      "href": "#search_api"
+    },
+    {
+      "label": "Query string syntax",
+      "href": "#query_syntax"
+    },
+    {
+      "label": "Searching inside a specific field",
+      "href": "#specific_field_search"
+    },
+    {
+      "label": "Special characters",
+      "href": "#special_characters"
+    },
+    {
+      "label": "Short field names",
+      "href": "#short_field_names"
+    },
+    {
+      "label": "Sorting of results",
+      "href": "#sorting"
+    },
+    {
+      "label": "The query string - advanced usage",
+      "href": "#query_string_advanced_usage"
+    },
+    {
+      "label": "How-To Guide on CRUD API",
+      "href": "#crud_api"
+    },
+    {
+      "label": "Creating articles",
+      "href": "#creating_articles"
+    },
+    {
+      "label": "Applications - Update Requests",
+      "href": "#update_requests"
+    },
+    {
+      "label": "API FAQs",
+      "href": "#api-faq"
+    },
+    {
+      "label": "Version History",
+      "href": "#version-history"
+    },
+    {
+      "label": "Back to top",
+      "href": "#"
+    },
+    {
+      "label": "Journals",
+      "href": "/search/journals"
+    },
+    {
+      "label": "Articles",
+      "href": "/search/articles"
+    },
+    {
+      "label": "API",
+      "href": "/docs/api/"
+    },
+    {
+      "label": "Journal CSV",
+      "href": "/docs/journal-csv"
+    },
+    {
+      "label": "OAI-PMH",
+      "href": "/docs/oai-pmh/"
+    },
+    {
+      "label": "Widgets",
+      "href": "/docs/widgets/"
+    },
+    {
+      "label": "Public data dump",
+      "href": "/docs/public-data-dump/"
+    },
+    {
+      "label": "OpenURL",
+      "href": "/docs/openurl/"
+    },
+    {
+      "label": "XML",
+      "href": "/docs/xml/"
+    },
+    {
+      "label": "Metadata help",
+      "href": "/docs/faq/"
+    },
+    {
+      "label": "Preservation",
+      "href": "/preservation/"
+    },
+    {
+      "label": "About DOAJ",
+      "href": "/about/"
+    },
+    {
+      "label": "DOAJ at 20",
+      "href": "/at-20/"
+    },
+    {
+      "label": "DOAJ team",
+      "href": "/about/team/"
+    },
+    {
+      "label": "Ambassadors",
+      "href": "/about/ambassadors/"
+    },
+    {
+      "label": "Foundation and Advisory Boards",
+      "href": "/about/foundation-advisory-board/"
+    },
+    {
+      "label": "Editorial Policy Advisory Group",
+      "href": "/about/editorial-policy-advisory-group/"
+    },
+    {
+      "label": "Volunteers",
+      "href": "/about/volunteers/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.doaj.org"
+    },
+    {
+      "label": "Institutions and libraries",
+      "href": "/support/"
+    },
+    {
+      "label": "Publishers",
+      "href": "/support/publisher-supporters/"
+    },
+    {
+      "label": "Institutional and library supporters",
+      "href": "/support/supporters/"
+    },
+    {
+      "label": "Funders",
+      "href": "/support/funders/"
+    },
+    {
+      "label": "Premium Mode",
+      "href": "/docs/premium"
+    },
+    {
+      "label": "Application form",
+      "href": "/apply/"
+    },
+    {
+      "label": "Guide to applying",
+      "href": "/apply/guide/"
+    },
+    {
+      "label": "Transparency & best practice",
+      "href": "/apply/transparency/"
+    },
+    {
+      "label": "Publisher information",
+      "href": "/apply/publisher-responsibilities/"
+    },
+    {
+      "label": "Licensing & copyright",
+      "href": "/apply/copyright-and-licensing/"
+    },
+    {
+      "label": "Bluesky",
+      "href": "https://bsky.app/profile/doaj.bsky.social"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/DirectoryofOpenAccessJournals/"
+    },
+    {
+      "label": "Github",
+      "href": "https://github.com/DOAJ"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/doajplus/"
+    },
+    {
+      "label": "Linkedin",
+      "href": "https://www.linkedin.com/company/directory-of-open-access-journals-doaj-/"
+    },
+    {
+      "label": "Mastodon",
+      "href": "https://masto.ai/@DOAJ"
+    },
+    {
+      "label": "WeChat",
+      "href": "#"
+    },
+    {
+      "label": "Atom feed",
+      "href": "/feed"
+    },
+    {
+      "label": "The Directory of Open Access Journals DOAJ Logotype Open Global Trusted",
+      "href": "/"
+    },
+    {
+      "label": "unless otherwise specified",
+      "href": "/terms/"
+    },
+    {
+      "label": "Accessibility",
+      "href": "/accessibility/"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    },
+    {
+      "label": "T&Cs",
+      "href": "/terms/"
+    },
+    {
+      "label": "Code of Conduct",
+      "href": "/code-of-conduct/"
+    },
+    {
+      "label": "Media",
+      "href": "/media/"
+    },
+    {
+      "label": "IS4OA",
+      "href": "https://is4oa.org/"
+    },
+    {
+      "label": "Cottage Labs",
+      "href": "https://cottagelabs.com"
+    },
+    {
+      "label": "",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "label": "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "label": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "label": "CC0 1.0 Universal (CC0) Public Domain Dedication",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "label": "David Jorre",
+      "href": "https://unsplash.com/@davidjorre"
+    },
+    {
+      "label": "Jean-Philippe Delberghe",
+      "href": "https://unsplash.com/@jipy32"
+    },
+    {
+      "label": "JJ Ying",
+      "href": "https://unsplash.com/@jjying"
+    },
+    {
+      "label": "Luca Bravo",
+      "href": "https://unsplash.com/@lucabravo"
+    },
+    {
+      "label": "Brandi Redd",
+      "href": "https://unsplash.com/@brandi1"
+    },
+    {
+      "label": "Christian Perner",
+      "href": "https://unsplash.com/@christianperner"
+    },
+    {
+      "label": "Unsplash",
+      "href": "https://unsplash.com"
+    }
+  ]
+}

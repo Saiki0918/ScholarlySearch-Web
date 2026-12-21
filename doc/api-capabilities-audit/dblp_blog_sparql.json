@@ -1,0 +1,400 @@
+{
+  "key": "dblp_blog_sparql",
+  "url": "https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/",
+  "checked_at_utc": "2026-11-05T07:09:33.873608+00:00",
+  "status": 200,
+  "final_url": "https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/",
+  "content_type": "text/html; charset=UTF-8",
+  "title": "Introducing our public SPARQL query service – blog.dblp.org",
+  "text": "Introducing our public SPARQL query service – blog.dblp.org\nToggle Navigation\nHome\nImprint\nPrivacy\nSearch for:\nIntroducing our public SPARQL query service\nPublished by\nMarcel R. Ackermann\non\nSeptember 9, 2024\nSeptember 9, 2024\nThe\ndblp Knowledge Graph (dblp KG)\nis a fully semantic view on all the data and relationships that you can find in the\ndblp computer science bibliography\n. In the recent years, the dblp team has been actively working on building the dblp KG, as we already discussed in\nseveral\nrecent\nblog posts\n.\nIt has already proven to be quite useful, as the dblp KG makes sharing dblp’s curated data and combining it with other semantic data sources easy and straightforward. But it also enables us to launch a new tool that will allow you to generate new insights well beyond the current capabilities of our prepared web pages and our simple text-based search: our brand new\ndblp SPARQL query service.\nExample query result: non-coauthors of Michael Ley with many coauthors in common.\nThe dblp SPARQL query service allows you to explore the entire\nsemantic content of dblp\n(enhanced with open citation data) in a convenient user interface. In contrast to previous approaches to semantic search on dblp, the data stock here is not merely based on a one-time snapshot of dblp data, but is\nsynchronized daily\nwith the current dblp data. Just like the regular dblp.org website, the service therefore benefits from the continuous curation and disambiguation work of the dblp team.\nGetting started\nYou can access our new SPARQL query service at\nhttps://sparql.dblp.org\n. Please note that we are currently still in the\npublic beta phase\nof the service. So be prepared for disruptions and outages while we work on getting the new website ready for the task.\nIf you are an experienced SPARQL user, you may just want to have a look at the\ndblp RDF schema\nand jump straight into the fray. For beginners, however, we prepared\na guided tour of the dblp KG\nin order show you some examples of what data you can expect to find and how you can run your first meaningful queries.\nBut we want to go a step further and enable even people with no experience (or no interest) in SPARQL at all to easily run queries. To this end, we have prepared a number of context-sensitive queries and embedded them directly in the user interface of the dblp.org website, such that they can be executed with just one click. These queries include statistics about an author’s coauthors (and non-coauthors) or finding related conferences with a big community overlap. The embedded queries also serve as examples for the capabilities of the query service, as well as a starting point for writing your own queries.\nEmbedded SPARQL queries on the dblp.org website.\nIf you happen to have any questions on using the dblp SPARQL query service, or if you want to get in touch with other users, we prepared a\nGitHub Discussions forum\nfor our dblp community. The dblp team will keep an eye on the forum and try to help with this and that problem, although our time and resources are limited. But we hope that thanks to the forum, users can help each other solving any particular problems and have the opportunity to discuss their experiences with the query service.\nThe QLever engine and UI\nThe dblp SPARQL query service is powered by\nthe QLever SPARQL engine\n, developed by\nHannah Bast\n,\nJohannes Kalmbach\n, and others at the University of Freiburg. Hannah is a long-time supporter of dblp (e.g. by providing the CompleteSearch engine that powers dblp.org), and Hannah and Johannes’ contribution was crucial to the creation of our query service.\nThe QLever engine is free and open-source software, provided under  Apache License 2.0. The engine comes with its convenient\nQLever UI\nthat makes writing SPARQL queries easy:\nThe QLever UI.\nThe interactive editor supports syntax-highlighting, context-sensitive auto-completion, and a number of keyboard shortcuts to allow for fast writing of queries.\nKlicking on “Execute” (or hitting ctrl + enter) sends the query to the backend server. QLever achieves a high execution speed on the dblp KG and often calculates results within fractions of a second, with complex queries taking a maximum of only a few seconds.\nYou can download result tables in several formats.\nSharing of queries is supported via persistent short URL handles.\nThe Qlever UI provides a graphical analysis of the query execution, listing the size requirements and execution times of individual steps. This helps you to identify bottlenecks in complex queries and to improve query performance.\nYou can select and run some illustrative examples directly from the UI.\nAdditional technical information and statistics about the index can be found right above the editor window.\nThe top-right menu provides links to further useful resources, and even links advise and data about how to set up your own instance of a dblp SPARQL query service.\nThe QLever Engine also provides a\nSPARQL endpoint API\nat\nhttps://sparql.dblp.org/sparql\n, following the SPARQL standard. QLever supports the media types\napplication/csv\n(CSV),\napplication/tab-separated-values\n(TSV),\napplication/sparql-results+json\n(JSON), as well as its own custom JSON format of MIME type\napplication/qlever-results+json\n. For example, the following\ncurl\ncall will print ten arbitrary statements as TSV in your command line.\ncurl -s https://sparql.dblp.org/sparql -H \"Accept: text/tab-separated-values\" -H \"Content-type: application/sparql-query\" --data \"SELECT * WHERE { ?subject ?predicate ?object } LIMIT 10\"\nAs with all the API services dblp provides, we ask you to please not overwhelm our live APIs with an excessive number of request. To ensure that our service is available to everyone,\nthere is some rate limiting in place to protect us from aggressive scripting. If you know that you will need a higher rate of queries, we encourage you to\nset up your own instance of a dblp SPARQL query service\nand to do all of your request locally. It really is surprisingly easy.\nOpen citation references\nThe probably biggest benefit of open knowledge graphs is that multiple data sources can be easily combined. We demonstrate this in our SPARQL query service by not only building it upon the bibliographic data from the dblp KG, but also combining it with the citation data from\nOpenCitations\n. OpenCitations is an\nawesome infrastructure that collects and aggregates citation metadata from openly available sources like Crossref or Datacite and provides the citation links under CC0 license. We have already\nintegrated OpenCitations data in the dblp website\nin the past. Now, all open citation links to and from dblp publications are also available in our query service.\nOpenCitations uses the\nCiTo Ontology\nand persistent IDs to model citation links between two documents. The documents are identified by the\nOpenCitations Meta ID (OMID)\n, which serves as an abstraction for all possible persistent identifiers (like, say, DOI and ISBN) of the same publication. Links between dblp publications and OMIDs are provided in our knowledge graph by means of the\ndblp:omid\nproperty whenever possible. Using these links, you can easily obtain citation statistics, for instance, finding the most cited publications indexed in dblp.\n## Most cited publications in dblp\r\nPREFIX dblp: <https://dblp.org/rdf/schema#>\r\nPREFIX cito: <http://purl.org/spar/cito/>\r\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\r\nPREFIX schema: <https://schema.org/>\r\nSELECT ?url (?publ as ?dblp) ?title (COUNT(?citation) as ?cites) WHERE {\r\n  ?citation cito:hasCitedEntity ?omid .\r\n  ?publ dblp:omid ?omid .\r\n  ?publ rdfs:label ?title .\r\n  ?omid schema:url ?url\r\n}\r\nGROUP BY ?url ?publ ?title\r\nORDER BY DESC(?cites)\r\nLIMIT 10\nPlease be aware that providing\nopen citation data\nis only possible if the citation references are openly shared by the publishers. Furthermore, although it is no longer a technical requirtement of OpenCitations, in practice, collecting citation data still crucially depends on DOIs. This means that open citation data in the absence of DOIs is still quite rare. At time of writing, we find that still only about 64% of all publications in dblp do have at least one reference associated (i.e., it is an object of the\ncito:hasCitingEntity\npredicate), and about 58% of all publications are themselves cited by another publication (i.e., are an object of\ncito:hasCitedEntity\n). If citation data about your publications is not openly available yet, then please consider asking your publisher to release your citation data to the public. For more information please see the\nInitiative for Open Citations (I4OC)\n. Please also note that there is no way of submitting missing references or citation data directly to dblp.\nThe bigger picture: querying beyond dblp\nSPARQL is designed to make use of a\nfederation of SPARQL endpoints\n. That is, a query can be distributed among multiple SPARQL servers on the Internet, having their partial results computed remotely, combined, and then its result listed in one common local result table. This allows for the ad-hoc combination of completely independent data sources, provided that the partial results can be joined by reusing globally shared unique identifiers. In the context of the dblp KG, such identifiers that are provided are — among others — DOI or OMID for publications, ORCID for people, or Wikidata Q identifiers for essentially any entity.\nAs an example, you can use the Wikidata Q identifiers provided for dblp authors to combine dblp KG information with biographical data available at Wikidata. For instance, the query below allows you get an impression about the gender distribution among the authors of a given journal. As dblp is not collecting any biographical information, so this is a result that you could not have achieved using dblp data alone.\n## Gender distribution among Semantic Web journal authors\r\nPREFIX dblp: <https://dblp.org/rdf/schema#>\r\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\r\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\r\nSELECT ?gender ?label (COUNT(DISTINCT ?author) as ?freq) WHERE {\r\n  ?publ dblp:publishedInStream <https://dblp.org/streams/journals/semweb> .\r\n  ?publ dblp:authoredBy ?author .\r\n  ?author dblp:wikidata ?wikiq .\r\n  SERVICE <https://query.wikidata.org/sparql> {\r\n    ?wikiq wdt:P2456 [] .\r\n    ?wikiq wdt:P21 ?gender .\r\n    ?gender rdfs:label ?label .\r\n    FILTER (lang(?label) IN (\"en\"))\r\n  }\r\n}\r\nGROUP BY ?label ?gender \r\nORDER BY DESC(?freq)\nOne severe limitation of federated queries is that they can be pretty slow. Depending on the computational strain of the remote server and the size of the remote query’s result tables, the likelihood of slow responses or even timeouts is still rather high. Overall response times are usually dominated by the slowest individual query sent. Therefore, such practical limitations must be carefully considered when designing a federated query.\nOutlook and feedback\nOur goal is to maintain and expand the dblp SPARQL query service as a cornerstone of the dblp computer science bibliography, just like our dblp website, our open APIs and our dump download releases. During the current beta phase, our priority is to test its stability and performance and to adapt the service to the needs of the community. At the same time, we are also actively working on expanding the content of the dblp KG by further utilizing more of the currently only weakly structured semantic information listed on the dblp website, like research institution entities, affiliation links of authors, as well as metadata about the date and location of conference events.\nIf you have any ideas or criticisms, or if you experience any trouble working with the query service, we will be grateful to hear about it. For any suggestions, questions or discussions about using the service, you are welcome to use our\nGitHub Discussions forum\n. If you have technical problems or questions about the QLever engine, it might be best to directly contact the developers via the\nQLever GitHub page\n. In case of general question about dblp, or if you find data errors or inconsistencies that need correction, you may of course always contact us via\ndblp(at)dagstuhl.de\n. We are looking forward to hearing from you!\nAcknowledgement\nThe dblp SPARQL query service is launching as a service of the\nNational Research Data Infrastructure (NFDI)\n, in particular of the consortia\nNDFI4DataScience\nand\nNFDIxCS\n. Parts of creating the service has been funded by grants\nGEPRIS 460234259\nand\nGEPRIS 501930651\n, as well as as part of the\nDFG-LIS project “Unknown Data”\n(\nGEPRIS 460676019\n).\nCategories:\nBlog\nFeature Spotlight\nNews\nTags:\ncc0\ncitations\nknowledge graph\nnfdi\nopen data\nquery service\nrdf\nsparql\nwebsite\n1 Comment\nInstitutions as first-class citizens: introducing affiliations in dblp – blog.dblp.org\n· September 21, 2026 at 17:15\n[…] and they are therefore also available in our SPARQL query service. […]\nComments are closed.\nRecent Posts\nInstitutions as first-class citizens: introducing affiliations in dblp\nSeptember 21, 2026\nResults and Findings from the 2025/2026 dblp User Survey\nApril 29, 2026\ndblp is humbly asking you for your kind support\nDecember 18, 2025\nCelebratory Colloquium: “2^5 years of dblp – 2^23 publications”\nSeptember 11, 2025\n8 million publications\nJuly 25, 2025\nTags\naffiliations\nanniversary\napi\naward\ncc-0\ncc0\ncitations\ncolloquium\ncorrections\ncuration\ndata quality\ndataset\ndisambiguation\ndoi\ndonations\ndrops\nDTD\nemployer\nfeature\ngender\nAbout This Site\nThe\ndblp computer science bibliography\nis the open bibliographic information service on major computer science journals and proceedings. dblp was originally founded at the\nUniversity of Trier\nand is maintained by\nSchloss Dagstuhl – Leibniz Center for Informatics\n. For more information\ncheck out our F.A.Q.\nOpinions, thoughts, and views expressed as blog articles here belong solely to the respective author, and not necessarily to the author’s employer, organization, or any other group or individual.\nVisit\nRelated Posts\nBlog\nFeature Spotlight\nInstitutions as first-class citizens: introducing affiliations in dblp\nMost scientific publications name the institutions their authors were affiliated with at the time of writing. The information is recorded alongside the author names, and it often sits in the metadata that dblp processes. We\nRead more\nBlog\nResults and Findings from the 2025/2026 dblp User Survey\nFrom November 2025 to January 2026, we once again invited you to participate in our online user survey. Our goal remained the same as in the previous survey from 2020/2021: to better understand how researchers\nRead more\nNews\ndblp is humbly asking you for your kind support\nThe dblp computer science bibliography faces a strong demand. But its net budget is shrinking. This is why we humbly ask for your kind support in the form of a donation to Schloss Dagstuhl LZI.\nRead more\nDagstuhl\ndblp\nBlog\nTwitter\nHestia | Developed by\nThemeIsle",
+  "links": [
+    {
+      "label": "",
+      "href": "https://blog.dblp.org/"
+    },
+    {
+      "label": "Home",
+      "href": "https://blog.dblp.org"
+    },
+    {
+      "label": "Imprint",
+      "href": "https://blog.dblp.org/imprint/"
+    },
+    {
+      "label": "Privacy",
+      "href": "https://blog.dblp.org/privacy/"
+    },
+    {
+      "label": "Marcel R. Ackermann",
+      "href": "https://blog.dblp.org/author/ackermann/"
+    },
+    {
+      "label": "dblp computer science bibliography",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "several",
+      "href": "https://blog.dblp.org/2022/03/02/dblp-in-rdf/"
+    },
+    {
+      "label": "recent",
+      "href": "https://blog.dblp.org/2022/09/09/updates-to-the-dblp-rdf-schema/"
+    },
+    {
+      "label": "blog posts",
+      "href": "https://blog.dblp.org/2024/06/14/the-dblp-knowledge-graph-major-extension-and-an-update-to-the-rdf-schema/"
+    },
+    {
+      "label": "",
+      "href": "https://sparql.dblp.org/JlDApR"
+    },
+    {
+      "label": "https://sparql.dblp.org",
+      "href": "https://sparql.dblp.org"
+    },
+    {
+      "label": "dblp RDF schema",
+      "href": "https://dblp.org/rdf/docu/"
+    },
+    {
+      "label": "a guided tour of the dblp KG",
+      "href": "https://github.com/dblp/kg/wiki/dblp-KG-Tutorial"
+    },
+    {
+      "label": "GitHub Discussions forum",
+      "href": "https://github.com/dblp/kg/discussions"
+    },
+    {
+      "label": "the QLever SPARQL engine",
+      "href": "https://github.com/ad-freiburg/qlever"
+    },
+    {
+      "label": "Hannah Bast",
+      "href": "https://dblp.org/pid/b/HannahBast"
+    },
+    {
+      "label": "Johannes Kalmbach",
+      "href": "https://dblp.org/pid/291/4233"
+    },
+    {
+      "label": "",
+      "href": "https://sparql.dblp.org/ZQMAw5"
+    },
+    {
+      "label": "https://sparql.dblp.org/sparql",
+      "href": "https://sparql.dblp.org/sparql"
+    },
+    {
+      "label": "set up your own instance of a dblp SPARQL query service",
+      "href": "https://github.com/dblp/kg/wiki/SPARQL-server-setup"
+    },
+    {
+      "label": "OpenCitations",
+      "href": "https://opencitations.net"
+    },
+    {
+      "label": "integrated OpenCitations data in the dblp website",
+      "href": "https://blog.dblp.org/2019/11/11/open-citation-data-and-dblp/"
+    },
+    {
+      "label": "CiTo Ontology",
+      "href": "http://purl.org/spar/cito"
+    },
+    {
+      "label": "OpenCitations Meta ID (OMID)",
+      "href": "https://doi.org/10.58079/sjfl"
+    },
+    {
+      "label": "Initiative for Open Citations (I4OC)",
+      "href": "https://i4oc.org/"
+    },
+    {
+      "label": "GitHub Discussions forum",
+      "href": "https://github.com/dblp/kg/discussions"
+    },
+    {
+      "label": "QLever GitHub page",
+      "href": "https://github.com/ad-freiburg/qlever"
+    },
+    {
+      "label": "dblp(at)dagstuhl.de",
+      "href": "mailto:dblp(at)dagstuhl.de"
+    },
+    {
+      "label": "National Research Data Infrastructure (NFDI)",
+      "href": "https://www.nfdi.de/?lang=en"
+    },
+    {
+      "label": "NDFI4DataScience",
+      "href": "https://blog.dblp.org/2021/07/02/schloss-dagstuhl-becomes-part-of-the-national-research-data-infrastructure-for-data-science-and-artificial-intelligence/"
+    },
+    {
+      "label": "NFDIxCS",
+      "href": "https://blog.dblp.org/2022/11/14/building-the-german-research-data-infrastructure-nfdi-for-and-with-computer-science/"
+    },
+    {
+      "label": "GEPRIS 460234259",
+      "href": "https://gepris.dfg.de/gepris/projekt/460234259"
+    },
+    {
+      "label": "GEPRIS 501930651",
+      "href": "https://gepris.dfg.de/gepris/projekt/501930651"
+    },
+    {
+      "label": "DFG-LIS project “Unknown Data”",
+      "href": "https://unknowndataproject.github.io/"
+    },
+    {
+      "label": "GEPRIS 460676019",
+      "href": "https://gepris.dfg.de/gepris/projekt/460676019"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "News",
+      "href": "https://blog.dblp.org/category/news/"
+    },
+    {
+      "label": "cc0",
+      "href": "https://blog.dblp.org/tag/cc0/"
+    },
+    {
+      "label": "citations",
+      "href": "https://blog.dblp.org/tag/citations/"
+    },
+    {
+      "label": "knowledge graph",
+      "href": "https://blog.dblp.org/tag/knowledge-graph/"
+    },
+    {
+      "label": "nfdi",
+      "href": "https://blog.dblp.org/tag/nfdi/"
+    },
+    {
+      "label": "open data",
+      "href": "https://blog.dblp.org/tag/open-data/"
+    },
+    {
+      "label": "query service",
+      "href": "https://blog.dblp.org/tag/query-service/"
+    },
+    {
+      "label": "rdf",
+      "href": "https://blog.dblp.org/tag/rdf/"
+    },
+    {
+      "label": "sparql",
+      "href": "https://blog.dblp.org/tag/sparql/"
+    },
+    {
+      "label": "website",
+      "href": "https://blog.dblp.org/tag/website/"
+    },
+    {
+      "label": "",
+      "href": "https://www.facebook.com/sharer.php?u=https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/"
+    },
+    {
+      "label": "",
+      "href": "https://x.com/share?url=https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/&text=Introducing%20our%20public%20SPARQL%20query%20service"
+    },
+    {
+      "label": "",
+      "href": "mailto:?subject=Introducing%20our%20public%20SPARQL%20query%20service&body=https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp – blog.dblp.org",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Results and Findings from the 2025/2026 dblp User Survey",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "dblp is humbly asking you for your kind support",
+      "href": "https://blog.dblp.org/2025/12/18/dblp-is-humbly-asking-you-for-your-kind-support/"
+    },
+    {
+      "label": "Celebratory Colloquium: “2^5 years of dblp – 2^23 publications”",
+      "href": "https://blog.dblp.org/2025/09/11/celebratory-colloquium-25-years-of-dblp-223-publications/"
+    },
+    {
+      "label": "8 million publications",
+      "href": "https://blog.dblp.org/2025/07/25/8-million-publications/"
+    },
+    {
+      "label": "affiliations",
+      "href": "https://blog.dblp.org/tag/affiliations/"
+    },
+    {
+      "label": "anniversary",
+      "href": "https://blog.dblp.org/tag/anniversary/"
+    },
+    {
+      "label": "api",
+      "href": "https://blog.dblp.org/tag/api/"
+    },
+    {
+      "label": "award",
+      "href": "https://blog.dblp.org/tag/award/"
+    },
+    {
+      "label": "cc-0",
+      "href": "https://blog.dblp.org/tag/cc-0/"
+    },
+    {
+      "label": "cc0",
+      "href": "https://blog.dblp.org/tag/cc0/"
+    },
+    {
+      "label": "citations",
+      "href": "https://blog.dblp.org/tag/citations/"
+    },
+    {
+      "label": "colloquium",
+      "href": "https://blog.dblp.org/tag/colloquium/"
+    },
+    {
+      "label": "corrections",
+      "href": "https://blog.dblp.org/tag/corrections/"
+    },
+    {
+      "label": "curation",
+      "href": "https://blog.dblp.org/tag/curation/"
+    },
+    {
+      "label": "data quality",
+      "href": "https://blog.dblp.org/tag/data-quality/"
+    },
+    {
+      "label": "dataset",
+      "href": "https://blog.dblp.org/tag/dataset/"
+    },
+    {
+      "label": "disambiguation",
+      "href": "https://blog.dblp.org/tag/disambiguation/"
+    },
+    {
+      "label": "doi",
+      "href": "https://blog.dblp.org/tag/doi/"
+    },
+    {
+      "label": "donations",
+      "href": "https://blog.dblp.org/tag/donations/"
+    },
+    {
+      "label": "drops",
+      "href": "https://blog.dblp.org/tag/drops/"
+    },
+    {
+      "label": "DTD",
+      "href": "https://blog.dblp.org/tag/dtd/"
+    },
+    {
+      "label": "employer",
+      "href": "https://blog.dblp.org/tag/employer/"
+    },
+    {
+      "label": "feature",
+      "href": "https://blog.dblp.org/tag/feature/"
+    },
+    {
+      "label": "gender",
+      "href": "https://blog.dblp.org/tag/gender/"
+    },
+    {
+      "label": "dblp computer science bibliography",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "University of Trier",
+      "href": "https://www.uni-trier.de/?L=2"
+    },
+    {
+      "label": "Schloss Dagstuhl – Leibniz Center for Informatics",
+      "href": "https://www.dagstuhl.de/en/"
+    },
+    {
+      "label": "check out our F.A.Q.",
+      "href": "https://dblp.org/faq/"
+    },
+    {
+      "label": "",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "",
+      "href": "https://dagstuhl.de"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Feature Spotlight",
+      "href": "https://blog.dblp.org/category/feature-spotlight/"
+    },
+    {
+      "label": "Institutions as first-class citizens: introducing affiliations in dblp",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Read more",
+      "href": "https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org/category/blog/"
+    },
+    {
+      "label": "Results and Findings from the 2025/2026 dblp User Survey",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "Read more",
+      "href": "https://blog.dblp.org/2026/04/29/results-and-findings-from-the-2025-2026-dblp-user-survey/"
+    },
+    {
+      "label": "News",
+      "href": "https://blog.dblp.org/category/news/"
+    },
+    {
+      "label": "dblp is humbly asking you for your kind support",
+      "href": "https://blog.dblp.org/2025/12/18/dblp-is-humbly-asking-you-for-your-kind-support/"
+    },
+    {
+      "label": "Read more",
+      "href": "https://blog.dblp.org/2025/12/18/dblp-is-humbly-asking-you-for-your-kind-support/"
+    },
+    {
+      "label": "Dagstuhl",
+      "href": "https://dagstuhl.de"
+    },
+    {
+      "label": "dblp",
+      "href": "https://dblp.org"
+    },
+    {
+      "label": "Blog",
+      "href": "https://blog.dblp.org"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://twitter.com/dblp_org"
+    },
+    {
+      "label": "ThemeIsle",
+      "href": "https://themeisle.com"
+    }
+  ]
+}

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>期刊与会议检索 · Papers Fetcher</title>
+  <style>
+    :root {
+      --canvas: #eff3f5;
+      --ink: #172c40;
+      --text: #30485c;
+      --muted: #526b7f;
+      --blue: #205879;
+      --well: #f3f7fa;
+      --tint: #e8f2fa;
+      --line: #dce6ee;
+      --input-line: #cddbe5;
+      --green: #216755;
+      --green-bg: #eaf4ef;
+      --white: #fff;
+      --metric: "Segoe UI", "Microsoft YaHei", sans-serif;
+      --serif: Cambria, Georgia, "Microsoft YaHei", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.5 "Microsoft YaHei", sans-serif; }
+    body:has(dialog[open]) { overflow: hidden; }
+    button, input, select { font: inherit; }
+    button, select { cursor: pointer; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid #4189b3; outline-offset: 3px; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    .page { max-width: 1660px; margin: auto; padding: 0 50px 24px; }
+    .masthead { height: 73px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d8e3eb; }
+    .brand { display: flex; align-items: center; gap: 12px; font: 700 24px/1 var(--metric); }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; background: var(--ink); color: #fff; border-radius: 9px; font: 24px/1 Cambria, serif; }
+    .page-nav { display: flex; align-items: center; gap: 15px; color: var(--muted); font-size: 13px; }
+    .current-section { color: var(--blue); font-size: 13px; font-weight: 600; background: #dfebf3; padding: 8px 13px; border-radius: 6px; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 21px 0 18px; letter-spacing: .01em; }
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .panel { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px #213b4f08; overflow: hidden; }
+    .panel-heading { display: flex; align-items: center; gap: 10px; padding: 16px 20px 14px; font-size: 20px; line-height: 1.3; }
+    .section-icon { width: 30px; height: 30px; display: grid; place-items: center; background: var(--tint); border-radius: 6px; }
+    .book { position: relative; width: 17px; height: 14px; }
+    .book::before, .book::after { position: absolute; top: 1px; width: 8px; height: 11px; border: 1.4px solid var(--blue); content: ""; }
+    .book::before { left: 0; border-radius: 2px 3px 0 2px; transform: skewY(7deg); }
+    .book::after { right: 0; border-radius: 3px 2px 2px 0; transform: skewY(-7deg); }
+    .calendar { position: relative; width: 16px; height: 14px; border: 1.4px solid var(--blue); border-radius: 3px; }
+    .calendar::before { position: absolute; inset: 3px 0 auto; border-top: 1.4px solid var(--blue); content: ""; }
+    .calendar::after { position: absolute; inset: -3px 3px auto; height: 4px; border-inline: 1.4px solid var(--blue); content: ""; }
+    .filters { display: grid; gap: 9px; margin: 0 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--well); }
+    .filter-row { display: grid; gap: 10px; align-items: start; }
+    .name-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .subject-row { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.35fr); }
+    .journal-details { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.02fr) minmax(0, 1fr) minmax(0, .83fr) minmax(0, .86fr); }
+    .conference-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+    .field, .select { min-width: 0; display: block; }
+    .label { display: block; margin-bottom: 4px; color: var(--text); font-size: 12px; line-height: 16px; font-weight: 600; }
+    .label small { color: var(--blue); font-size: 11px; }
+    .control { width: 100%; min-width: 0; display: block; height: 34px; padding: 5px 8px; border: 1px solid var(--input-line); border-radius: 5px; background: #fff; color: var(--ink); font-size: 13px; }
+    .control::placeholder { color: #607486; }
+    .select { position: relative; }
+    .select::after { position: absolute; right: 12px; top: 12px; width: 6px; height: 6px; border: solid #536e82; border-width: 0 1.4px 1.4px 0; transform: rotate(45deg); content: ""; pointer-events: none; }
+    select.control { appearance: none; padding-right: 24px; }
+    .range { display: grid; grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr); gap: 4px; align-items: center; text-align: center; color: var(--muted); }
+    input[type="number"] { appearance: textfield; }
+    input::-webkit-inner-spin-button { appearance: none; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend.label { padding: 0; }
+    .segments { display: inline-flex; align-items: stretch; height: 34px; padding: 2px; border: 1px solid var(--input-line); border-radius: 6px; background: #fff; }
+    .segments button { min-width: 63px; padding: 0 12px; border: 0; border-radius: 4px; background: #fff; color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .segments button[aria-pressed="true"] { background: #e1edf7; color: #194f77; font-weight: 700; }
+    .actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 2px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 5px 12px; border: 1px solid var(--input-line); border-radius: 6px; background: #fff; color: var(--text); font-size: 13px; }
+    .primary { border-color: var(--blue); background: var(--blue); color: #fff; font-weight: 600; }
+    .primary:hover { background: #194561; text-decoration: none; }
+    .search-mark { position: relative; width: 10px; height: 10px; margin-right: 2px; border: 1.4px solid currentColor; border-radius: 50%; }
+    .search-mark::after { position: absolute; right: -4px; bottom: -2px; width: 5px; height: 1.4px; background: currentColor; transform: rotate(45deg); content: ""; }
+    .table-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 51px; padding: 8px 20px; color: var(--muted); font-size: 13px; }
+    .table-toolbar strong { padding-inline: 2px; color: var(--ink); font: 700 15px/1 var(--metric); }
+    .sort { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .sort .control { height: 29px; font-size: 12px; }
+    .sort .select::after { top: 9px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    .result-table { table-layout: fixed; }
+    .journals .result-table { min-width: 570px; }
+    .conferences .result-table { min-width: 570px; }
+    thead th { background: #eff5f8; color: #486174; border-block: 1px solid #e2ebf1; font-size: 12px; font-weight: 600; }
+    .result-table :is(th, td) { padding: 7px 5px; }
+    .result-table :is(th, td):first-child { padding-left: 20px; }
+    .result-table :is(th, td):last-child { padding-right: 15px; }
+    .result-table tbody td { height: 69px; border-bottom: 1px solid #e6edf2; color: var(--text); }
+    .result-table tbody tr:hover { background: #f6fafc; }
+    .result-table .jcr-cell { background: #f7fafc; }
+    .result-table th.jcr-cell { color: #204e70; background: #e5eef5; }
+    .result-title { display: inline-block; padding: 0; border: 0; background: transparent; text-align: left; color: #205679; }
+    .result-title:hover { text-decoration: underline; }
+    .journal-name { font: 700 16px/1.17 var(--serif); }
+    .conference-name { font: 700 16px/1.25 var(--metric); }
+    .meta { display: block; margin-top: 3px; color: var(--muted); font: 12px/1.28 var(--metric); }
+    .center { text-align: center; }
+    .number, .date { font: 600 14px/1.3 var(--metric); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .date, .value-text { font-size: 12px; }
+    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .pill-list { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+    .indexed, .partition-q1, .status-upcoming { background: var(--green-bg); color: var(--green); }
+    .partition-q2, .status-next { background: #e7effa; color: #275d8b; }
+    .partition-q3 { background: #edf0f8; color: #4a577c; }
+    .partition-q4, .status-passed, .status-closed { background: #edf1f4; color: #4d6172; }
+    .status-pending { background: #f7f0dc; color: #775711; }
+    .rank { min-width: 24px; background: #e8eef9; color: #354f7e; }
+    .rank-b { background: #e9f2f8; color: #245571; }
+    .rank-c { background: #edf1f4; color: #475f73; }
+    .status-dot::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
+    .empty-value { color: var(--muted); font-size: 12px; }
+    .pager { display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: 44px; padding: 7px 16px; }
+    .pager button { min-width: 28px; height: 27px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); }
+    .pager button:disabled { color: #63778a; cursor: default; }
+    .pager span { color: var(--muted); font-size: 12px; }
+    .figure-note { margin-top: 13px; color: #4e6578; font-size: 12px; }
+
+    dialog { width: min(790px, calc(100% - 32px)); max-width: none; max-height: min(916px, calc(100dvh - 32px)); border: 1px solid #cfdee9; border-radius: 16px; padding: 0; background: #fff; color: var(--ink); box-shadow: 0 26px 80px #142d5552; overflow: hidden; }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: #1c344a66; }
+    #journal-detail { width: min(1168px, calc(100% - 40px)); }
+    .dialog-header { position: relative; padding: 20px 27px 16px; border-bottom: 1px solid var(--line); }
+    .dialog-header h2 { padding-right: 48px; font: 600 32px/1.16 var(--serif); }
+    .dialog-caption { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+    .dialog-subtitle { max-width: 94%; margin-top: 6px; color: var(--text); font-size: 13px; }
+    .close { position: absolute; top: 17px; right: 18px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #e2eaf0; border-radius: 7px; background: #f4f7fa; color: #456078; font: 21px/1 var(--metric); }
+    .dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px 27px 20px; }
+    .dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 11px; flex-shrink: 0; padding: 12px 27px; border-top: 1px solid var(--line); background: #f8fafc; }
+    .link-set { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; font-size: 13px; }
+    .link-set a { white-space: nowrap; }
+    .section-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 16px; line-height: 1.35; }
+    .section-heading::before { width: 3px; height: 14px; border-radius: 3px; background: #4d7b9d; content: ""; }
+    .section-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .section-row > span { color: var(--muted); font-size: 12px; }
+    .metric-strip { display: grid; grid-template-columns: 1fr 1fr 1.45fr; padding-block: 13px; border: 1px solid #dbe7ef; border-radius: 9px; background: #f3f8fc; }
+    .metric-strip > div { min-width: 0; padding: 0 17px; border-right: 1px solid var(--line); }
+    .metric-strip > div:last-child { border-right: 0; }
+    .metric-strip > div:nth-child(2) .metric-value { color: #216755; }
+    .metric-strip > div:nth-child(3) .metric-value { color: #435887; }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { margin-top: 3px; color: #244f70; font: 650 25px/1.3 var(--metric); font-variant-numeric: tabular-nums; }
+    .metric-foot { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .journal-info { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin: 16px 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .journal-info dd { overflow-wrap: anywhere; }
+    .subject-list { margin-top: 5px; color: var(--text); font-size: 13px; }
+    .subject-list p + p { margin-bottom: 5px; padding-left: 10px; border-left: 2px solid var(--line); color: var(--muted); }
+    .source-tags { justify-content: flex-start; margin-top: 5px; }
+    .source-tags .pill { border: 1px solid var(--line); background: var(--well); color: var(--text); }
+    .facts-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 13px; font-size: 13px; color: var(--text); }
+    .facts-list dt, .detail-note { color: var(--muted); font-size: 12px; }
+    .detail-note { margin-top: 8px; }
+    .copy-issn { padding: 0 3px; border: 0; background: none; color: var(--blue); font-size: 12px; text-decoration: underline; }
+    .other-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .other-metrics > div { padding: 9px 12px; background: #f9fbfd; border: 1px solid var(--line); border-radius: 7px; }
+    .journal-partitions { margin-top: 16px; }
+    .journal-partitions :is(th, td) { padding: 7px 11px; }
+    .journal-partitions td { border-bottom: 1px solid #e8eef3; font-size: 13px; color: var(--text); }
+    .journal-partitions :is(th, td):last-child { width: 112px; text-align: center; }
+    .provenance { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .provenance strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    .conference-title-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-right: 42px; }
+    .conference-title-row h2 { padding: 0; }
+    .conference-title-row .pill { font-size: 12px; }
+    .conference-facts { display: grid; grid-template-columns: 1fr 1.55fr 1fr; gap: 12px; margin: 0 0 14px; }
+    .conference-facts dt { margin-bottom: 3px; color: var(--muted); font-size: 12px; }
+    .conference-facts dd { font-size: 13px; font-weight: 600; color: var(--text); }
+    .countdown { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 15px; padding: 10px 15px; border: 1px solid #d2e3f0; border-left: 4px solid #3c78a0; border-radius: 7px; background: #edf5fb; }
+    .countdown h3 { color: #254c68; font-size: 14px; }
+    .countdown time { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .countdown-values { display: flex; align-items: baseline; gap: 7px; color: #234e73; white-space: nowrap; }
+    .countdown-values b { font: 700 27px/1.2 var(--metric); font-variant-numeric: tabular-nums; }
+    .countdown-values small { margin-left: 3px; font-size: 12px; color: var(--muted); }
+    .conference-schedule { margin-top: 16px; }
+    .overview { position: relative; margin: 2px 11px 6px; height: 51px; color: var(--muted); font: 12px/1.15 var(--metric); }
+    .overview-line { position: absolute; inset: 23px 0 auto; height: 3px; background: #d5e2ec; border-radius: 3px; }
+    .overview-elapsed { position: absolute; inset: 23px auto auto 0; width: var(--now); height: 3px; background: #8bacc4; border-radius: 3px; }
+    .overview-dot { position: absolute; top: 20px; left: var(--position); width: 9px; height: 9px; transform: translateX(-50%); border: 2px solid #6b99b8; border-radius: 50%; background: #fff; }
+    .overview-dot.passed { border-color: #91a5b4; }
+    .overview-dot.next { top: 19px; width: 11px; height: 11px; border-color: #286a99; background: #c8e3f5; }
+    .overview-now { position: absolute; top: 0; left: var(--now); height: 25px; transform: translateX(-50%); display: grid; place-items: start center; color: #205879; font-weight: 700; white-space: nowrap; }
+    .overview-now::after { position: absolute; left: 50%; top: 15px; height: 16px; width: 1px; background: #3c78a0; content: ""; }
+    .overview-dates { position: absolute; inset: auto 0 1px; display: flex; justify-content: space-between; }
+    .schedule { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .schedule li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: start; column-gap: 9px; padding: 7px 10px; border: 1px solid #e4ebf2; border-radius: 6px; }
+    .schedule li[data-state="next"] { border-color: #a8c7df; background: #f0f7fc; }
+    .schedule-point { width: 8px; height: 8px; margin-top: 6px; border: 1.5px solid #668da9; border-radius: 50%; }
+    .schedule li[data-state="next"] .schedule-point { background: #2d6c9c; border-color: #2d6c9c; }
+    .schedule li[data-state="passed"] .schedule-point { border-color: #9caebb; }
+    .schedule-name { font-size: 13px; font-weight: 650; color: #203b51; }
+    .schedule-date { display: block; margin-top: 2px; color: var(--muted); font: 12px/1.4 var(--metric); }
+    .schedule-note { color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    @media (max-width: 1240px) {
+      .page { max-width: 955px; padding-inline: 26px; }
+      .panels { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .page { padding-inline: 12px; }
+      .masthead { height: 60px; }
+      .brand { font-size: 18px; gap: 8px; }
+      .page-nav { gap: 8px; font-size: 11px; }
+      .current-section { font-size: 11px; }
+      h1 { font-size: 24px; }
+      .panel-heading { padding-left: 13px; }
+      .filters { margin-inline: 11px; padding-inline: 9px; }
+      .subject-row, .journal-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .conference-details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .table-toolbar { padding-inline: 12px; }
+      .segments button { min-width: 0; padding-inline: 8px; }
+      #journal-detail { width: calc(100% - 24px); }
+      :is(.dialog-header, .dialog-body, .dialog-footer) { padding-inline: 14px; }
+      .dialog-header h2 { font-size: 25px; }
+      .journal-info, .conference-facts { grid-template-columns: 1fr; gap: 9px; }
+      .other-metrics { grid-template-columns: repeat(2, 1fr); }
+      .metric-strip > div { padding-inline: 8px; }
+      .metric-value { font-size: 20px; }
+      .schedule li { column-gap: 5px; padding-inline: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">P</span>Papers Fetcher</div>
+      <nav class="page-nav" aria-label="主导航示意"><span>论文检索</span><span class="current-section" aria-current="page">期刊与会议</span></nav>
+    </header>
+    <main>
+      <h1>期刊与会议检索</h1>
+      <div class="panels">
+        <section class="panel journals" aria-labelledby="journal-heading">
+          <h2 class="panel-heading" id="journal-heading"><span class="section-icon" aria-hidden="true"><i class="book"></i></span>期刊检索</h2>
+          <form class="filters" id="journal-filters" aria-label="期刊筛选">
+            <div class="filter-row name-row">
+              <label class="field"><span class="label">期刊名</span><input class="control" name="q" placeholder="输入期刊全名或简称"></label>
+              <label class="field"><span class="label">ISSN</span><input class="control" name="issn" placeholder="输入完整 ISSN"></label>
+            </div>
+            <div class="filter-row subject-row">
+              <label class="field"><span class="label">研究方向</span><input class="control" name="topic" placeholder="例如：人工智能"></label>
+              <label class="field"><span class="label">大类学科</span><span class="select"><select class="control" name="major"></select></span></label>
+              <label class="field"><span class="label">小类学科</span><span class="select"><select class="control" name="minor"></select></span></label>
+            </div>
+            <div class="filter-row journal-details">
+              <fieldset><legend class="label">IF 范围</legend><div class="range"><input class="control" name="minIf" type="number" min="0" step="any" placeholder="最低" aria-label="最低 IF"><span>–</span><input class="control" name="maxIf" type="number" min="0" step="any" placeholder="最高" aria-label="最高 IF"></div></fieldset>
+              <label class="field"><span class="label">SCI / SCIE 收录</span><span class="select"><select class="control" name="index"><option value="">不限</option><option>SCI</option><option>SCIE</option></select></span></label>
+              <label class="field"><span class="label">JCR 分区 <small>2025</small></span><span class="select"><select class="control" name="jcr"><option value="">不限</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option><option value="missing">暂无分区</option></select></span></label>
+              <label class="field"><span class="label">新锐分区</span><span class="select"><select class="control" name="partition"><option value="">不限</option><option value="1">1 区</option><option value="2">2 区</option><option value="3">3 区</option><option value="4">4 区</option></select></span></label>
+              <label class="field"><span class="label">OA 类型</span><span class="select"><select class="control" name="oa"><option value="">不限</option><option value="open">开放获取</option><option value="diamond">钻石开放</option><option value="hybrid">混合开放</option><option value="not_fully_open">非全开放</option></select></span></label>
+            </div>
+            <div class="actions"><button type="reset" class="btn">重置</button><button type="submit" class="btn primary"><i class="search-mark" aria-hidden="true"></i>查询期刊</button></div>
+          </form>
+          <div class="table-toolbar"><span id="journal-count" aria-live="polite"></span><label class="sort">排序 <span class="select"><select class="control" id="journal-sort" aria-label="期刊排序"><option value="if">IF 从高到低</option><option value="name">期刊名 A–Z</option></select></span></label></div>
+          <div class="table-wrap">
+            <table class="result-table" aria-label="期刊检索结果">
+              <colgroup><col style="width:42%"><col style="width:8%"><col style="width:11%"><col style="width:16%"><col style="width:12%"><col style="width:11%"></colgroup>
+              <thead><tr><th scope="col">期刊名 / ISSN</th><th scope="col" class="center">IF</th><th scope="col" class="center">收录</th><th scope="col" class="center jcr-cell">JCR 分区</th><th scope="col" class="center">新锐分区</th><th scope="col" class="center">OA 类型</th></tr></thead>
+              <tbody id="journal-results"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="journal-pager" aria-label="期刊分页"></div>
+        </section>
+        <section class="panel conferences" aria-labelledby="conference-heading">
+          <h2 class="panel-heading" id="conference-heading"><span class="section-icon" aria-hidden="true"><i class="calendar"></i></span>会议检索</h2>
+          <form class="filters" id="conference-filters" aria-label="会议筛选">
+            <label class="field"><span class="label">会议简称或全名</span><input class="control" name="q" placeholder="例如：NAACL、AAAI"></label>
+            <div class="filter-row conference-details">
+              <label class="field"><span class="label">CCF 等级</span><span class="select"><select class="control" name="rating"><option value="">不限</option><option>A</option><option>B</option><option>C</option></select></span></label>
+              <label class="field"><span class="label">会议领域</span><span class="select"><select class="control" name="field"></select></span></label>
+              <label class="field"><span class="label">届次年份</span><span class="select"><select class="control" name="year"><option value="">不限</option><option selected>2027</option></select></span></label>
+            </div>
+            <fieldset><legend class="label">投稿状态</legend><div class="segments" id="conference-status"><button type="button" data-status="" aria-pressed="true">全部</button><button type="button" data-status="upcoming" aria-pressed="false">未截止</button><button type="button" data-status="closed" aria-pressed="false">已截止</button><button type="button" data-status="pending" aria-pressed="false">待公布</button></div></fieldset>
+            <div class="actions"><button type="reset" class="btn">重置</button><button type="submit" class="btn primary"><i class="search-mark" aria-hidden="true"></i>查询会议</button></div>
+          </form>
+          <div class="table-toolbar"><span id="conference-count" aria-live="polite"></span><label class="sort">排序 <span class="select"><select class="control" id="conference-sort" aria-label="会议排序"><option value="deadline">下个投稿截止</option><option value="name">会议简称 A–Z</option></select></span></label></div>
+          <div class="table-wrap">
+            <table class="result-table" aria-label="会议检索结果">
+              <colgroup><col style="width:41%"><col style="width:8%"><col style="width:15%"><col style="width:19%"><col style="width:17%"></colgroup>
+              <thead><tr><th scope="col">会议 / 届次</th><th scope="col" class="center">CCF</th><th scope="col" class="center">投稿状态</th><th scope="col" class="center">全文截止</th><th scope="col" class="center">会期（当地）</th></tr></thead>
+              <tbody id="conference-results"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="conference-pager" aria-label="会议分页"></div>
+        </section>
+      </div>
+      <p class="figure-note">界面原型 · 使用本地库样例 · 投稿状态以 2026-11-20 10:10（北京时间）为起点</p>
+    </main>
+  </div>
+
+  <dialog id="journal-detail" aria-labelledby="journal-dialog-title">
+    <header class="dialog-header"></header>
+    <div class="dialog-body"></div>
+    <footer class="dialog-footer"></footer>
+  </dialog>
+  <dialog id="conference-detail" aria-labelledby="conference-dialog-title">
+    <header class="dialog-header"></header>
+    <div class="dialog-body"></div>
+    <footer class="dialog-footer"></footer>
+  </dialog>
+
+  <!-- 可离线点击的设计原型使用本地库的已核对样例。 -->
+  <script id="sample-data" type="application/json">
+  {"asOf":"2026-11-20T02:10:24Z","journals":[{"id":27,"name":"NATURE MEDICINE","shortName":"NAT MED","issns":["1078-8956","1546-170X"],"impactFactor":52.3,"indexes":["SCI","SCIE"],"publisher":"Nature Research","country":"United Kingdom","oaType":"not_fully_open","subjects":[{"major":"医学","minor":"生化与分子生物学"}],"scimagoAreas":["Biochemistry, Genetics and Molecular Biology","Medicine"],"scimagoCategories":[{"name":"Biochemistry, Genetics and Molecular Biology (miscellaneous)","quartile":"Q1"},{"name":"Medicine (miscellaneous)","quartile":"Q1"}],"scimagoYear":2025,"scimagoSourceId":"15819","sjr":17.496,"citeScore":73.9,"letpubPartition":1,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=606","ccf":[],"jcrPartitions":[{"jcrYear":2025,"category":"BIOCHEMISTRY & MOLECULAR BIOLOGY","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"CELL BIOLOGY","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"MEDICINE, RESEARCH & EXPERIMENTAL","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"}],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=6063&page=journalapp&view=detail"},{"id":155,"name":"Nature Machine Intelligence","shortName":"NAT MACH INTELL","issns":["2522-5839"],"impactFactor":29.8,"indexes":["SCIE"],"publisher":"Springer International Publishing","country":"Switzerland","oaType":"not_fully_open","subjects":[{"major":"计算机科学","minor":"计算机：人工智能"}],"scimagoAreas":["Computer Science"],"scimagoCategories":[{"name":"Artificial Intelligence","quartile":"Q1"},{"name":"Computer Networks and Communications","quartile":"Q1"},{"name":"Computer Vision and Pattern Recognition","quartile":"Q1"},{"name":"Human-Computer Interaction","quartile":"Q1"},{"name":"Software","quartile":"Q1"}],"scimagoYear":2025,"scimagoSourceId":"21101007236","sjr":6.902,"citeScore":40.9,"letpubPartition":1,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=1080","ccf":[],"jcrPartitions":[{"jcrYear":2025,"category":"COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"}],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=11172&page=journalapp&view=detail"},{"id":174,"name":"IEEE JOURNAL ON SELECTED AREAS IN COMMUNICATIONS","shortName":"IEEE J SEL AREA COMM","issns":["0733-8716","1558-0008"],"impactFactor":16.8,"indexes":["SCI","SCIE"],"publisher":"Institute of Electrical and Electronics Engineers Inc.","country":"United States","oaType":"not_fully_open","subjects":[{"major":"计算机科学","minor":"工程：电子与电气"}],"scimagoAreas":["Computer Science","Engineering"],"scimagoCategories":[{"name":"Computer Networks and Communications","quartile":"Q1"},{"name":"Electrical and Electronic Engineering","quartile":"Q1"}],"scimagoYear":2025,"scimagoSourceId":"18902","sjr":6.496,"citeScore":32.8,"letpubPartition":1,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=334","ccf":[{"rating":"A","field":"计算机网络","version":"2026-第七版","sourceUrl":"https://ccf.atom.im/"}],"jcrPartitions":[{"jcrYear":2025,"category":"ENGINEERING, ELECTRICAL & ELECTRONIC","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"TELECOMMUNICATIONS","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"}],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=3340&page=journalapp&view=detail"},{"id":2385,"name":"AUTONOMOUS ROBOTS","shortName":"AUTON ROBOT","issns":["0929-5593","1573-7527"],"impactFactor":6.0,"indexes":["SCI","SCIE"],"publisher":"Springer Netherlands","country":"Netherlands","oaType":"not_fully_open","subjects":[{"major":"计算机科学","minor":"计算机：人工智能"}],"scimagoAreas":["Computer Science"],"scimagoCategories":[{"name":"Artificial Intelligence","quartile":"Q1"}],"scimagoYear":2025,"scimagoSourceId":"18016","sjr":1.502,"citeScore":13.6,"letpubPartition":3,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=101","ccf":[],"jcrPartitions":[{"jcrYear":2025,"category":"COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE","quartile":"Q2","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"ROBOTICS","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"}],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=1015&page=journalapp&view=detail"},{"id":2883,"name":"IEEE Journal on Selected Areas in Information Theory","shortName":"IEEE J SEL AREAS INF","issns":["2641-8770"],"impactFactor":2.3,"indexes":null,"publisher":"Institute of Electrical and Electronics Engineers Inc.","country":"United States","oaType":"not_fully_open","subjects":[{"major":"计算机科学","minor":"计算机：信息系统"}],"scimagoAreas":["Computer Science","Engineering","Mathematics"],"scimagoCategories":[{"name":"Applied Mathematics","quartile":"Q1"},{"name":"Artificial Intelligence","quartile":"Q1"},{"name":"Computer Networks and Communications","quartile":"Q1"},{"name":"Media Technology","quartile":"Q1"}],"scimagoYear":2025,"scimagoSourceId":"21101209857","sjr":1.352,"citeScore":6.7,"letpubPartition":4,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=4422","ccf":[],"jcrPartitions":[{"jcrYear":2025,"category":"COMPUTER SCIENCE, INFORMATION SYSTEMS","quartile":"Q3","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"COMPUTER SCIENCE, THEORY & METHODS","quartile":"Q2","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"ENGINEERING, ELECTRICAL & ELECTRONIC","quartile":"Q3","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"}],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=44603&page=journalapp&view=detail"},{"id":3565,"name":"DATA MINING AND KNOWLEDGE DISCOVERY","shortName":"DATA MIN KNOWL DISC","issns":["1384-5810","1573-756X"],"impactFactor":5.5,"indexes":["SCI","SCIE"],"publisher":"Springer Netherlands","country":"Netherlands","oaType":"not_fully_open","subjects":[{"major":"计算机科学","minor":"计算机：人工智能"}],"scimagoAreas":["Computer Science"],"scimagoCategories":[{"name":"Computer Networks and Communications","quartile":"Q1"},{"name":"Computer Science Applications","quartile":"Q1"},{"name":"Information Systems","quartile":"Q1"}],"scimagoYear":2025,"scimagoSourceId":"13579","sjr":1.2,"citeScore":9.7,"letpubPartition":3,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=223","ccf":[{"rating":"B","field":"数据库/数据挖掘/内容检索","version":"2026-第七版","sourceUrl":"https://ccf.atom.im/"}],"jcrPartitions":[{"jcrYear":2025,"category":"COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE","quartile":"Q2","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"},{"jcrYear":2025,"category":"COMPUTER SCIENCE, INFORMATION SYSTEMS","quartile":"Q1","sourceUrl":"https://jcr.clarivate.com/jcr/browse-journals"}],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=2229&page=journalapp&view=detail"},{"id":26385,"name":"COMPUTATIONAL LINGUISTICS","shortName":"COMPUT LINGUIST","issns":["0891-2017"],"impactFactor":13.4,"indexes":["SCI","SCIE"],"publisher":null,"country":null,"oaType":"open","subjects":[{"major":"计算机科学","minor":"计算机：人工智能"}],"scimagoAreas":null,"scimagoCategories":null,"scimagoYear":null,"scimagoSourceId":null,"sjr":null,"citeScore":28.8,"letpubPartition":2,"sourceUrl":"https://www.letpub.com.cn/index.php?page=journalapp&view=researchfield&fieldtag=all&firstletter=&currentpage=197","ccf":[],"jcrPartitions":[],"detailUrl":"https://www.letpub.com.cn/index.php?journalid=1969&page=journalapp&view=detail"}],"conferences":[{"id":2,"shortName":"AAMAS","name":"International Conference on Autonomous Agents and Multiagent Systems","year":2027,"rating":"B","field":"AI","paperDeadlineAtUtc":"2026-12-12T11:59:59.000Z","eventDate":"May 3-7, 2027","place":"Hanoi, Vietnam","openingAtUtc":"2027-05-03T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":24.9,"acceptanceRateYear":2026,"websiteUrl":"https://warwick.ac.uk/fac/sci/dcs/aamas2027/","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"abstract","roundNote":"Main track","deadlineAtUtc":"2026-10-02T11:59:59.000Z","deadlineText":"2026-10-01 23:59:59"},{"roundNumber":1,"kind":"paper","roundNote":"Main track","deadlineAtUtc":"2026-10-09T11:59:59.000Z","deadlineText":"2026-10-08 23:59:59"},{"roundNumber":1,"kind":"rebuttal","roundNote":"Main track","deadlineAtUtc":"2026-11-25T11:59:59.000Z","deadlineText":"2026-11-24 23:59:59"},{"roundNumber":1,"kind":"decision","roundNote":"Main track","deadlineAtUtc":"2026-12-22T11:59:59.000Z","deadlineText":"2026-12-21 23:59:59"},{"roundNumber":2,"kind":"paper","roundNote":"AAAI fast track; eligible AAAI-27 Main Technical Track resubmissions only","deadlineAtUtc":"2026-12-12T11:59:59.000Z","deadlineText":"2026-12-11 23:59:59"},{"roundNumber":2,"kind":"decision","roundNote":"AAAI fast track; eligible AAAI-27 Main Technical Track resubmissions only","deadlineAtUtc":"2027-02-02T11:59:59.000Z","deadlineText":"2027-02-01 23:59:59"}]},{"id":39,"shortName":"NAACL","name":"The Annual Conference of the North American Chapter of the Association for Computational Linguistics","year":2027,"rating":"B","field":"AI","paperDeadlineAtUtc":"2026-12-24T11:59:59.000Z","eventDate":"June 1-5, 2027","place":"San Francisco, California, USA","openingAtUtc":"2027-06-01T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":23.2,"acceptanceRateYear":2024,"websiteUrl":"https://2027.naacl.org/","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"paper","roundNote":"ARR Submission","deadlineAtUtc":"2026-10-13T11:59:59.000Z","deadlineText":"2026-10-12 23:59:59"},{"roundNumber":1,"kind":"rebuttal","roundNote":"ARR Submission","deadlineAtUtc":"2026-12-01T11:59:59.000Z","deadlineText":"2026-11-30 23:59:59"},{"roundNumber":2,"kind":"paper","roundNote":"NAACL commitment after ARR meta-reviews; reviewed papers only","deadlineAtUtc":"2026-12-24T11:59:59.000Z","deadlineText":"2026-12-23 23:59:59"},{"roundNumber":2,"kind":"decision","roundNote":"NAACL commitment after ARR meta-reviews; reviewed papers only","deadlineAtUtc":"2027-02-11T11:59:59.000Z","deadlineText":"2027-02-10 23:59:59"}]},{"id":4,"shortName":"ACL","name":"Annual Meeting of the Association for Computational Linguistics","year":2027,"rating":"A","field":"AI","paperDeadlineAtUtc":"2027-01-05T11:59:59.000Z","eventDate":"August 20-22, 2027","place":"Kyoto, Japan","openingAtUtc":"2027-08-20T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":18.9,"acceptanceRateYear":2026,"websiteUrl":"https://2027.aclweb.org/","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"paper","roundNote":"ARR Submission","deadlineAtUtc":"2027-01-05T11:59:59.000Z","deadlineText":"2027-01-04 23:59:59"}]},{"id":1,"shortName":"AAAI","name":"AAAI Conference on Artificial Intelligence","year":2027,"rating":"A","field":"AI","paperDeadlineAtUtc":"2026-07-29T11:59:59.000Z","eventDate":"February 16-23, 2027","place":"Montréal, Québec, Canada","openingAtUtc":"2027-02-16T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":17.6,"acceptanceRateYear":2026,"websiteUrl":"https://aaai.org/conference/aaai/aaai-27/","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"abstract","roundNote":null,"deadlineAtUtc":"2026-07-22T11:59:59.000Z","deadlineText":"2026-07-21 23:59:59"},{"roundNumber":1,"kind":"paper","roundNote":null,"deadlineAtUtc":"2026-07-29T11:59:59.000Z","deadlineText":"2026-07-28 23:59:59"},{"roundNumber":1,"kind":"rebuttal","roundNote":null,"deadlineAtUtc":"2026-11-01T11:59:59.000Z","deadlineText":"2026-10-31 23:59:59"},{"roundNumber":1,"kind":"decision","roundNote":null,"deadlineAtUtc":"2026-12-01T11:59:59.000Z","deadlineText":"2026-11-30 23:59:59"}]},{"id":6,"shortName":"AISTATS","name":"International Conference on Artificial Intelligence and Statistics","year":2027,"rating":"C","field":"AI","paperDeadlineAtUtc":"2026-10-07T11:59:59.000Z","eventDate":"May 3-6, 2027","place":"Montréal, Canada","openingAtUtc":"2027-05-03T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":28.1,"acceptanceRateYear":2026,"websiteUrl":"https://virtual.aistats.org/Conferences/2027","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"abstract","roundNote":null,"deadlineAtUtc":"2026-09-30T11:59:59.000Z","deadlineText":"2026-09-29 23:59:59"},{"roundNumber":1,"kind":"paper","roundNote":null,"deadlineAtUtc":"2026-10-07T11:59:59.000Z","deadlineText":"2026-10-06 23:59:59"},{"roundNumber":1,"kind":"rebuttal","roundNote":null,"deadlineAtUtc":"2026-11-23T11:59:59.000Z","deadlineText":"2026-11-22 23:59:59"},{"roundNumber":1,"kind":"decision","roundNote":null,"deadlineAtUtc":"2027-01-21T11:59:59.000Z","deadlineText":"2027-01-20 23:59:59"}]},{"id":13,"shortName":"CVPR","name":"IEEE/CVF Conference on Computer Vision and Pattern Recognition","year":2027,"rating":"A","field":"AI","paperDeadlineAtUtc":"2026-11-17T11:59:59.000Z","eventDate":"June 22-25, 2027","place":"Seattle, WA, United States","openingAtUtc":"2027-06-22T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":25.4,"acceptanceRateYear":2026,"websiteUrl":"https://cvpr.thecvf.com/Conferences/2027","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"abstract","roundNote":null,"deadlineAtUtc":"2026-11-11T11:59:59.000Z","deadlineText":"2026-11-10 23:59:59"},{"roundNumber":1,"kind":"paper","roundNote":null,"deadlineAtUtc":"2026-11-17T11:59:59.000Z","deadlineText":"2026-11-16 23:59:59"},{"roundNumber":1,"kind":"rebuttal","roundNote":null,"deadlineAtUtc":"2027-02-02T11:59:59.000Z","deadlineText":"2027-02-01 23:59:59"},{"roundNumber":1,"kind":"decision","roundNote":null,"deadlineAtUtc":"2027-02-26T11:59:59.000Z","deadlineText":"2027-02-25 23:59:59"}]},{"id":164,"shortName":"ICDCS","name":"IEEE International Conference on Distributed Computing Systems","year":2027,"rating":"B","field":"DS","paperDeadlineAtUtc":"2027-01-14T11:59:59.000Z","eventDate":"July 5-8, 2027","place":"Melbourne, Australia","openingAtUtc":"2027-07-05T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":null,"acceptanceRateYear":null,"websiteUrl":"https://icdcs2027.icdcs.org/","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"abstract","roundNote":null,"deadlineAtUtc":"2027-01-07T11:59:59.000Z","deadlineText":"2027-01-06 23:59:59"},{"roundNumber":1,"kind":"paper","roundNote":null,"deadlineAtUtc":"2027-01-14T11:59:59.000Z","deadlineText":"2027-01-13 23:59:59"},{"roundNumber":1,"kind":"decision","roundNote":null,"deadlineAtUtc":"2027-04-19T11:59:59.000Z","deadlineText":"2027-04-18 23:59:59"}]},{"id":313,"shortName":"USENIX Security","name":"USENIX Security Symposium","year":2027,"rating":"A","field":"SC","paperDeadlineAtUtc":"2027-01-27T11:59:59.000Z","eventDate":"August 11-13, 2027","place":"Denver, CO, USA","openingAtUtc":"2027-08-11T20:00:00.000Z","openingIsDerived":true,"acceptanceRate":12.0,"acceptanceRateYear":2026,"websiteUrl":"https://www.usenix.org/conference/usenixsecurity27","fetchedAt":"2026-11-19T08:39:18.713Z","deadlines":[{"roundNumber":1,"kind":"abstract","roundNote":"Cycle 1 Deadline","deadlineAtUtc":"2026-08-19T11:59:59.000Z","deadlineText":"2026-08-18 23:59:59"},{"roundNumber":1,"kind":"paper","roundNote":"Cycle 1 Deadline","deadlineAtUtc":"2026-08-26T11:59:59.000Z","deadlineText":"2026-08-25 23:59:59"},{"roundNumber":1,"kind":"rebuttal","roundNote":"Cycle 1 Deadline","deadlineAtUtc":"2026-11-13T11:59:59.000Z","deadlineText":"2026-11-12 23:59:59"},{"roundNumber":1,"kind":"decision","roundNote":"Cycle 1 Deadline","deadlineAtUtc":"2026-12-04T11:59:59.000Z","deadlineText":"2026-12-03 23:59:59"},{"roundNumber":2,"kind":"abstract","roundNote":"Cycle 2 Deadline","deadlineAtUtc":"2027-01-20T11:59:59.000Z","deadlineText":"2027-01-19 23:59:59"},{"roundNumber":2,"kind":"paper","roundNote":"Cycle 2 Deadline","deadlineAtUtc":"2027-01-27T11:59:59.000Z","deadlineText":"2027-01-26 23:59:59"},{"roundNumber":2,"kind":"rebuttal","roundNote":"Cycle 2 Deadline","deadlineAtUtc":"2027-04-16T11:59:59.000Z","deadlineText":"2027-04-15 23:59:59"},{"roundNumber":2,"kind":"decision","roundNote":"Cycle 2 Deadline","deadlineAtUtc":"2027-05-07T11:59:59.000Z","deadlineText":"2027-05-06 23:59:59"}]}]}
+  </script>
+  <script>
+    const sample = JSON.parse(document.getElementById("sample-data").textContent);
+    const exampleStart = Date.parse(sample.asOf);
+    const started = performance.now();
+    const jcrYear = 2025;
+    const pageSize = 6;
+    const fieldNames = { AI: "人工智能", DS: "计算机体系结构", SC: "网络与信息安全" };
+    const oaNames = { open: "开放获取", diamond: "钻石开放", hybrid: "混合开放", not_fully_open: "非全开放" };
+    const journalTitles = {
+      27: "Nature Medicine", 174: "IEEE Journal on Selected Areas in Communications",
+      2385: "Autonomous Robots", 3565: "Data Mining and Knowledge Discovery", 26385: "Computational Linguistics",
+    };
+    const nodeLabels = { abstract: "摘要截止", paper: "全文截止", rebuttal: "作者回复截止", decision: "录用结果通知", opening: "会议开始" };
+    const statusLabels = { upcoming: "未截止", closed: "已截止", pending: "待公布" };
+    const monthNumbers = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+    const dateTime = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+    const byId = id => document.getElementById(id);
+    const now = () => exampleStart + performance.now() - started;
+    const text = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    const lower = value => String(value ?? "").trim().toLowerCase();
+    const sortedUnique = values => [...new Set(values)].sort();
+    const asTime = iso => iso ? Date.parse(iso) : null;
+    const beijing = time => dateTime.format(time);
+    const day = time => beijing(time).slice(0, 10);
+    const dateLabel = time => text(beijing(time)) + "（北京时间）";
+    const journalName = journal => journalTitles[journal.id] || journal.name;
+    const jcrRows = journal => journal.jcrPartitions.filter(row => row.jcrYear === jcrYear);
+    const jcrValues = journal => sortedUnique(jcrRows(journal).map(row => row.quartile).filter(Boolean));
+    const empty = '<span class="empty-value">暂无</span>';
+    const badge = (value, type) => '<span class="pill ' + type + '">' + text(value) + '</span>';
+    const quartile = value => value ? badge(value, "partition-" + lower(value)) : "无分区";
+    const description = (label, value) => "<dt>" + text(label) + "</dt><dd>" + value + "</dd>";
+
+    function externalLink(url, label, className = "") {
+      if (!url) return "";
+      let link;
+      try {
+        link = new URL(url);
+      } catch {
+        return "";
+      }
+      if (link.protocol !== "https:" && link.protocol !== "http:") return "";
+      return '<a class="' + className + '" href="' + text(link.href) + '" target="_blank" rel="noopener noreferrer">' + text(label) + ' ↗</a>';
+    }
+
+    function eventDate(edition, compact = false) {
+      const match = /^([A-Z][a-z]+) (\d{1,2})(?:\s*-\s*([A-Z][a-z]+ )?(\d{1,2}))?, (\d{4})$/.exec(edition.eventDate ?? "");
+      if (!match || !monthNumbers[match[1]]) return edition.eventDate || "待公布";
+      const [, month, first, endMonth, last, year] = match;
+      const firstMonth = monthNumbers[month];
+      const finalMonth = endMonth ? monthNumbers[endMonth.trim()] : firstMonth;
+      const begin = firstMonth + " 月 " + first + " 日";
+      const end = finalMonth === firstMonth ? last + " 日" : finalMonth + " 月 " + last + " 日";
+      if (compact) return firstMonth + "/" + first + (last ? "–" + finalMonth + "/" + last : "");
+      return year + " 年 " + begin + (last ? "–" + end : "");
+    }
+
+    const journalForm = byId("journal-filters");
+    const journalMajor = journalForm.elements.namedItem("major");
+    const journalMinor = journalForm.elements.namedItem("minor");
+    const conferenceForm = byId("conference-filters");
+    const conferenceField = conferenceForm.elements.namedItem("field");
+    const journals = sample.journals;
+    const conferences = sample.conferences;
+    const subjectPairs = journals.flatMap(journal => journal.subjects ?? []);
+    let journalPage = 1;
+    let conferencePage = 1;
+    let conferenceStatus = "";
+    let selectedEdition = null;
+    let countdownTimer;
+
+    function fillOptions(select, options, selected = "") {
+      select.replaceChildren(new Option("不限", ""));
+      for (const [value, label] of options) select.add(new Option(label, value, value === selected, value === selected));
+    }
+
+    function fillMinorOptions() {
+      const options = sortedUnique(subjectPairs.filter(pair => !journalMajor.value || pair.major === journalMajor.value)
+        .map(pair => pair.minor).filter(Boolean));
+      fillOptions(journalMinor, options.map(value => [value, value]));
+    }
+
+    function showPage(kind, total, page, rerender) {
+      const pages = Math.max(1, Math.ceil(total / pageSize));
+      const pager = byId(kind + "-pager");
+      pager.innerHTML = '<button type="button" aria-label="上一页">‹</button><span>' + page + " / " + pages + '</span><button type="button" aria-label="下一页">›</button>';
+      const [prev, next] = pager.querySelectorAll("button");
+      prev.disabled = page === 1;
+      next.disabled = page === pages;
+      prev.onclick = () => rerender(page - 1);
+      next.onclick = () => rerender(page + 1);
+    }
+
+    function renderJournals(page = 1) {
+      journalPage = page;
+      const filters = Object.fromEntries(new FormData(journalForm));
+      const query = lower(filters.q);
+      const issn = filters.issn.replace(/[-\s]/g, "").toUpperCase();
+      const topic = lower(filters.topic);
+      const rows = journals.filter(journal => {
+        const nameMatch = !query || [journalName(journal), journal.shortName].some(value => lower(value).includes(query));
+        const issnMatch = !issn || (journal.issns ?? []).some(value => value.replace(/-/g, "").toUpperCase() === issn);
+        // 大类、小类和关键词在同一条 LetPub 学科关系中匹配。
+        const subjectMatch = !(filters.major || filters.minor || topic) || (journal.subjects ?? []).some(pair =>
+          (!filters.major || filters.major === pair.major) && (!filters.minor || filters.minor === pair.minor) &&
+          (!topic || lower(pair.major + " " + (pair.minor ?? "")).includes(topic)));
+        const byMin = !filters.minIf || (journal.impactFactor !== null && journal.impactFactor >= Number(filters.minIf));
+        const byMax = !filters.maxIf || (journal.impactFactor !== null && journal.impactFactor <= Number(filters.maxIf));
+        const partitions = jcrValues(journal);
+        const matchJcr = filters.jcr === "missing" ? !partitions.length : !filters.jcr || partitions.includes(filters.jcr);
+        return nameMatch && issnMatch && subjectMatch && byMin && byMax && matchJcr
+          && (!filters.index || journal.indexes?.includes(filters.index))
+          && (!filters.partition || Number(filters.partition) === journal.letpubPartition)
+          && (!filters.oa || filters.oa === journal.oaType);
+      });
+      rows.sort(byId("journal-sort").value === "name"
+        ? (a, b) => journalName(a).localeCompare(journalName(b), "en")
+        : (a, b) => (b.impactFactor ?? -1) - (a.impactFactor ?? -1) || a.id - b.id);
+      byId("journal-count").innerHTML = "共 <strong>" + rows.length + "</strong> 本样例期刊";
+      byId("journal-results").innerHTML = rows.slice((journalPage - 1) * pageSize, journalPage * pageSize).map(journal => {
+        const partitions = jcrValues(journal);
+        const index = filters.index || (journal.indexes?.includes("SCIE") ? "SCIE" : journal.indexes?.[0]);
+        return '<tr><td><button class="result-title journal-name" type="button" data-journal="' + journal.id + '">' + text(journalName(journal)) + '</button><span class="meta">' + text((journal.issns ?? []).join(" · ")) +
+          '</span></td><td class="center number">' + (journal.impactFactor?.toFixed(1) ?? "—") + '</td><td class="center">' + (index ? badge(index, "indexed") : empty) +
+          '</td><td class="center jcr-cell"><div class="pill-list">' + (partitions.length ? partitions.map(quartile).join("") : empty) +
+          '</div></td><td class="center value-text">' + (journal.letpubPartition ? journal.letpubPartition + " 区" : "—") +
+          '</td><td class="center value-text">' + text(oaNames[journal.oaType] || "—") + "</td></tr>";
+      }).join("") || '<tr><td colspan="6" class="center">没有符合条件的期刊</td></tr>';
+      showPage("journal", rows.length, journalPage, renderJournals);
+    }
+
+    function submissionState(edition, time) {
+      const submissions = edition.deadlines.filter(node => node.kind === "abstract" || node.kind === "paper");
+      const future = submissions.map(node => asTime(node.deadlineAtUtc)).filter(at => at !== null && at > time);
+      if (future.length) return { status: "upcoming", deadline: Math.min(...future) };
+      const pending = !submissions.length || submissions.some(node => !node.deadlineAtUtc);
+      return { status: pending ? "pending" : "closed", deadline: Infinity };
+    }
+
+    function renderConferences(page = 1) {
+      conferencePage = page;
+      const filters = Object.fromEntries(new FormData(conferenceForm));
+      const query = lower(filters.q);
+      const time = now();
+      const rows = conferences.map(edition => ({ edition, ...submissionState(edition, time) })).filter(({ edition, status }) =>
+        (!query || [edition.shortName, edition.name].some(value => lower(value).includes(query))) &&
+        (!filters.rating || edition.rating === filters.rating) && (!filters.field || edition.field === filters.field) &&
+        (!filters.year || edition.year === Number(filters.year)) && (!conferenceStatus || conferenceStatus === status));
+      rows.sort((a, b) => (byId("conference-sort").value === "deadline" ? a.deadline - b.deadline : 0) ||
+        a.edition.shortName.localeCompare(b.edition.shortName, "en") || b.edition.year - a.edition.year);
+      byId("conference-count").innerHTML = "共 <strong>" + rows.length + "</strong> 届样例会议";
+      byId("conference-results").innerHTML = rows.slice((conferencePage - 1) * pageSize, conferencePage * pageSize).map(({ edition, status }) => {
+        const at = asTime(edition.paperDeadlineAtUtc);
+        return '<tr><td><button type="button" class="result-title conference-name" data-conference="' + edition.id + '">' + text(edition.shortName) + " " + edition.year +
+          '</button><span class="meta">' + text(edition.name) + '</span></td><td class="center">' + badge(edition.rating, "rank rank-" + lower(edition.rating)) +
+          '</td><td class="center">' + badge(statusLabels[status], "status-dot status-" + status) +
+          '</td><td class="center date">' + (at !== null ? day(at) : "待公布") +
+          '</td><td class="center date">' + text(eventDate(edition, true)) + "</td></tr>";
+      }).join("") || '<tr><td colspan="5" class="center">没有符合条件的会议</td></tr>';
+      showPage("conference", rows.length, conferencePage, renderConferences);
+    }
+
+    function displayDialog(dialog, header, body, links) {
+      dialog.querySelector(".dialog-header").innerHTML = header + '<button type="button" class="close" data-close aria-label="关闭" autofocus>×</button>';
+      dialog.querySelector(".dialog-body").innerHTML = body;
+      dialog.querySelector(".dialog-footer").innerHTML = '<div class="link-set">' + links + '</div><button type="button" class="btn" data-close>关闭</button>';
+      dialog.showModal();
+      dialog.querySelector(".dialog-body").scrollTop = 0;
+    }
+
+    function partitionTable(label, year, rows, columnLabel = "分区") {
+      const content = rows.map(row => "<tr><td>" + text(row.category) + "</td><td>" + quartile(row.quartile) + "</td></tr>").join("");
+      return '<section class="journal-partitions"><div class="section-row"><h3 class="section-heading">' + label + "</h3><span>" + (year ? "指标年度 · " + year : "") +
+        '</span></div>' + (content ? '<table aria-label="' + label + '"><thead><tr><th scope="col">学科类别</th><th scope="col">' + columnLabel + '</th></tr></thead><tbody>' + content + '</tbody></table>' :
+          '<p class="detail-note">暂无该年度学科分区记录</p>') + '</section>';
+    }
+
+    function journalMetric(label, value, note) {
+      return '<div><div class="metric-label">' + text(label) + '</div><div class="metric-value">' + value +
+        '</div><div class="metric-foot">' + text(note) + "</div></div>";
+    }
+
+    function openJournal(journal) {
+      const areas = (journal.scimagoAreas ?? []).map(area => badge(area, "area-tag")).join("");
+      const subjects = (journal.subjects ?? []).map(pair => "<div><p>" + text(pair.major) + "</p>" +
+        (pair.minor ? "<p>" + text(pair.minor) + "</p>" : "") + "</div>").join("");
+      const issns = (journal.issns ?? []).map(issn => '<span>' + text(issn) + ' <button type="button" class="copy-issn" data-copy="' + text(issn) + '" aria-label="复制 ISSN ' + text(issn) + '">复制</button></span>').join("　");
+      const ccf = journal.ccf[0];
+      const partitions = jcrValues(journal);
+      const header = '<div class="dialog-caption">期刊资料</div><h2 id="journal-dialog-title">' + text(journalName(journal)) +
+        '</h2><p class="dialog-subtitle">引用缩写 · ' + text(journal.shortName || "暂无") + '</p>';
+      const body = '<div class="metric-strip">' +
+        journalMetric("期刊影响因子 IF", journal.impactFactor?.toFixed(1) ?? "—", "LetPub · 指标年度未记录") +
+        journalMetric("收录信息", text(journal.indexes?.includes("SCIE") ? "SCIE" : journal.indexes?.[0] || "—"), (journal.indexes ?? []).join("、")) +
+        journalMetric("CCF 推荐期刊", ccf ? "CCF " + text(ccf.rating) : "—", ccf ? ccf.field + " · " + ccf.version : "暂无推荐记录") +
+        '</div><div class="journal-info"><section><h3 class="section-heading">学科领域</h3>' +
+        '<p class="metric-label">LetPub 中文学科</p><div class="subject-list">' + (subjects || "暂无") +
+        '</div><p class="metric-label">SCImago 学科大类</p><div class="pill-list source-tags">' + (areas || empty) + '</div></section>' +
+        '<section><h3 class="section-heading">基本信息</h3><dl class="facts-list">' + description("ISSN", issns || "暂无") +
+        description("出版商", text(journal.publisher || "暂无")) + description("国家 / 地区", text(journal.country || "暂无")) +
+        description("OA 类型", text(journal.oaType === "not_fully_open" ? "非全开放获取" : oaNames[journal.oaType] || "暂无")) + '</dl></section></div>' +
+        '<section><h3 class="section-heading">其他期刊指标</h3><div class="other-metrics">' +
+        journalMetric("CiteScore", journal.citeScore?.toFixed(1) ?? "—", "LetPub") +
+        journalMetric("SJR", journal.sjr?.toFixed(3) ?? "—", journal.scimagoYear ? "SCImago · " + journal.scimagoYear : "SCImago") +
+        journalMetric("JCR 分区", partitions.length ? partitions.join("、") : "—", jcrYear + " 指标年度") +
+        journalMetric("LetPub 新锐分区", journal.letpubPartition ? journal.letpubPartition + " 区" : "—", "新锐期刊分区表") +
+        '</div></section>' +
+        partitionTable("SCImago 学科分区", journal.scimagoYear, (journal.scimagoCategories ?? []).map(row => ({ category: row.name, quartile: row.quartile }))) +
+        partitionTable("JCR 学科分区", jcrYear, jcrRows(journal), "JIF 分区") +
+        '<section class="provenance"><strong>数据说明与来源</strong><p>LetPub · IF、收录、CiteScore、中文学科和新锐分区。</p>' +
+        '<p>SCImago · SJR 和学科分区。JCR · ' + jcrYear + ' 指标年度的各学科 JIF 分区。</p></section>';
+      const links = externalLink(journal.detailUrl, "近期发文（LetPub）", "btn primary") +
+        externalLink(journal.sourceUrl, "LetPub 指标来源") +
+        externalLink(journal.scimagoSourceId ? "https://www.scimagojr.com/journalsearch.php?q=" + encodeURIComponent(journal.scimagoSourceId) + "&tip=sid" : null, "SCImago 来源") +
+        externalLink(jcrRows(journal)[0]?.sourceUrl, "JCR 来源") + externalLink(ccf?.sourceUrl, "CCF 目录");
+      displayDialog(byId("journal-detail"), header, body, links);
+    }
+
+    function nodeName(node) {
+      return (node.roundNumber ? "第 " + node.roundNumber + " 轮 · " : "") + nodeLabels[node.kind];
+    }
+
+    function roundNote(node, edition) {
+      if (node.kind === "opening" && edition.openingIsDerived) return "开会时刻由 CCFDDL 按会期推算";
+      const note = node.roundNote;
+      if (note === "ARR Submission") return "通过 ARR 投稿";
+      if (note === "NAACL commitment after ARR meta-reviews; reviewed papers only") return "ARR 评审后的投稿确认，仅限已评审论文";
+      return note || "";
+    }
+
+    function overview(nodes, next, time) {
+      const dated = nodes.filter(node => node.at !== null);
+      if (!dated.length) return "";
+      const start = Math.min(dated[0].at, time);
+      const end = Math.max(dated.at(-1).at, time);
+      const position = timestamp => (end === start ? 50 : 100 * (timestamp - start) / (end - start)).toFixed(2) + "%";
+      const points = dated.map(node => '<i class="overview-dot ' + (node === next ? "next" : node.at <= time ? "passed" : "") + '" style="--position:' + position(node.at) + '"></i>').join("");
+      return '<div class="overview" aria-hidden="true" style="--now:' + position(time) + '"><div class="overview-line"></div><div class="overview-elapsed"></div>' +
+        points + '<div class="overview-now">现在</div><div class="overview-dates"><span>' + day(dated[0].at) + "</span><span>" + day(dated.at(-1).at) + "</span></div></div>";
+    }
+
+    function renderConferenceSchedule(edition, time) {
+      // 详情的下一日程覆盖审稿回复、录用通知和开会，投稿筛选只使用摘要及全文时间。
+      const nodes = edition.deadlines.map(node => ({ ...node, at: asTime(node.deadlineAtUtc) }));
+      if (edition.openingAtUtc || edition.eventDate) nodes.push({ kind: "opening", at: asTime(edition.openingAtUtc) });
+      nodes.sort((a, b) => (a.at ?? Infinity) - (b.at ?? Infinity));
+      const next = nodes.find(node => node.at !== null && node.at > time);
+      const countdown = next ? '<div class="countdown"><div><div class="metric-label">下一日程</div><h3>' + text(nodeName(next)) +
+        (next.kind === "opening" && edition.openingIsDerived ? "（来源推算）" : "") +
+        '</h3><time>' + dateLabel(next.at) + '</time></div><div class="countdown-values" id="conference-countdown" role="timer"></div></div>' :
+        '<div class="countdown"><h3>' + (nodes.some(node => node.at === null) ? "后续日程待公布" : "暂无后续日程") + '</h3></div>';
+      const shownNotes = new Set();
+      const timeline = nodes.map(node => {
+        const state = node.at === null ? "pending" : node.at <= time ? "passed" : node === next ? "next" : "upcoming";
+        const status = { pending: "待公布", passed: "已过", next: "下一节点", upcoming: "未到" }[state];
+        const detail = node.at === null ? text(node.deadlineText || "时间待公布") : dateLabel(node.at);
+        const note = roundNote(node, edition);
+        const noteKey = node.roundNumber + ":" + note;
+        const showNote = note && !shownNotes.has(noteKey);
+        if (showNote) shownNotes.add(noteKey);
+        return '<li data-state="' + state + '"><i class="schedule-point" aria-hidden="true"></i><div><div class="schedule-name">' + text(nodeName(node)) +
+          '</div><span class="schedule-date">' + detail + '</span>' + (showNote ? '<div class="schedule-note">' + text(note) + '</div>' : "") +
+          '</div>' + badge(status, "status-" + state) + '</li>';
+      }).join("");
+      byId("conference-schedule").innerHTML = countdown +
+        '<div class="conference-schedule"><div class="section-row"><h3 class="section-heading">重要日程</h3><span>北京时间</span></div>' +
+        overview(nodes, next, time) + (timeline ? '<ol class="schedule">' + timeline + "</ol>" : '<p class="detail-note">暂无已公布的日程</p>') + '</div>';
+      return next?.at ?? null;
+    }
+
+    function tickCountdown() {
+      if (!selectedEdition) return;
+      const time = now();
+      if (selectedEdition.nextAt === undefined || (selectedEdition.nextAt !== null && time >= selectedEdition.nextAt)) {
+        selectedEdition.nextAt = renderConferenceSchedule(selectedEdition.edition, time);
+      }
+      const timer = byId("conference-countdown");
+      if (!timer) return;
+      const remaining = Math.max(0, Math.floor((selectedEdition.nextAt - time) / 1000));
+      const units = [[Math.floor(remaining / 86400), "天"], [Math.floor(remaining / 3600) % 24, "时"], [Math.floor(remaining / 60) % 60, "分"], [remaining % 60, "秒"]];
+      timer.innerHTML = units.map(([value, unit], index) => '<span><b>' + String(value).padStart(index ? 2 : 1, "0") + '</b><small>' + unit + '</small></span>').join("");
+    }
+
+    function openConference(edition) {
+      const header = '<div class="dialog-caption">会议日程</div><div class="conference-title-row"><h2 id="conference-dialog-title">' +
+        text(edition.shortName) + " " + edition.year + '</h2>' + badge("CCF " + edition.rating, "rank rank-" + lower(edition.rating)) +
+        badge(fieldNames[edition.field] || edition.field, "partition-q2") + '</div><p class="dialog-subtitle">' + text(edition.name) + '</p>';
+      const accepted = edition.acceptanceRate !== null && edition.acceptanceRateYear
+        ? edition.acceptanceRate.toFixed(1) + "%（" + edition.acceptanceRateYear + " 年）" : "暂无";
+      const body = '<dl class="conference-facts"><div>' + description("当地会期", text(eventDate(edition))) +
+        '</div><div>' + description("举办地点", text(edition.place || "待公布")) +
+        '</div><div>' + description("参考录用率", text(accepted)) +
+        '</div></dl><section id="conference-schedule" aria-label="会议时间线"></section>' +
+        (edition.fetchedAt ? '<p class="detail-note">日程同步于 ' + dateLabel(asTime(edition.fetchedAt)) + '</p>' : "");
+      const links = externalLink(edition.websiteUrl, "会议官网", "btn primary") +
+        externalLink("https://ccfddl.com/", "日程来源") +
+        (edition.acceptanceRate !== null ? externalLink("https://ccfddl.top/", "录用率来源") : "");
+      displayDialog(byId("conference-detail"), header, body, links);
+      selectedEdition = { edition };
+      tickCountdown();
+      countdownTimer = window.setInterval(tickCountdown, 1000);
+    }
+
+    const subjectOptions = sortedUnique(subjectPairs.map(pair => pair.major)).map(value => [value, value]);
+    fillOptions(journalMajor, subjectOptions, "计算机科学");
+    fillMinorOptions();
+    fillOptions(conferenceField, Object.entries(fieldNames), "AI");
+
+    // 两个查询表单分别维护筛选、排序和分页，互不重置。
+    journalForm.addEventListener("submit", event => { event.preventDefault(); renderJournals(); });
+    conferenceForm.addEventListener("submit", event => { event.preventDefault(); renderConferences(); });
+    journalForm.addEventListener("change", event => {
+      if (event.target === journalMajor) fillMinorOptions();
+      renderJournals();
+    });
+    conferenceForm.addEventListener("change", () => renderConferences());
+    journalForm.addEventListener("reset", () => setTimeout(() => {
+      journalMajor.value = "";
+      byId("journal-sort").value = "if";
+      fillMinorOptions();
+      renderJournals();
+    }, 0));
+    conferenceForm.addEventListener("reset", () => setTimeout(() => {
+      conferenceField.value = "";
+      conferenceForm.elements.namedItem("year").value = "";
+      byId("conference-sort").value = "deadline";
+      byId("conference-status").querySelector('button[data-status=""]').click();
+    }, 0));
+    byId("journal-sort").addEventListener("change", () => renderJournals());
+    byId("conference-sort").addEventListener("change", () => renderConferences());
+    byId("conference-status").addEventListener("click", event => {
+      const button = event.target.closest("button[data-status]");
+      if (!button) return;
+      conferenceStatus = button.dataset.status;
+      for (const item of button.parentElement.children) item.setAttribute("aria-pressed", String(item === button));
+      renderConferences();
+    });
+    byId("journal-results").addEventListener("click", event => {
+      const target = event.target.closest("[data-journal]");
+      if (target) openJournal(journals.find(journal => journal.id === Number(target.dataset.journal)));
+    });
+    byId("conference-results").addEventListener("click", event => {
+      const target = event.target.closest("[data-conference]");
+      if (target) openConference(conferences.find(edition => edition.id === Number(target.dataset.conference)));
+    });
+    for (const dialog of document.querySelectorAll("dialog")) {
+      dialog.addEventListener("click", async event => {
+        if (event.target.closest("[data-close]")) {
+          dialog.close();
+          return;
+        }
+        const bounds = dialog.getBoundingClientRect();
+        if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+        const copy = event.target.closest("[data-copy]");
+        if (copy) {
+          try {
+            await navigator.clipboard.writeText(copy.dataset.copy);
+            copy.textContent = "已复制";
+          } catch {
+            copy.textContent = "请手动复制";
+          }
+        }
+      });
+    }
+    byId("conference-detail").addEventListener("close", () => {
+      window.clearInterval(countdownTimer);
+      selectedEdition = null;
+    });
+    renderJournals();
+    renderConferences();
+  </script>
+</body>
+</html>

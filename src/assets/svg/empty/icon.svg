@@ -1,0 +1,64 @@
+<svg width="467" height="423" viewBox="0 0 467 423" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">No icon search results</title>
+  <desc id="desc">An empty state illustration for icon search with a magnifying glass, faded icon tiles, and a dashed result area.</desc>
+
+  <defs>
+    <linearGradient id="tileFill" x1="111" y1="61" x2="368" y2="335" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6F8FB"/>
+      <stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="lensFill" x1="154" y1="124" x2="306" y2="282" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F7FAFC"/>
+    </linearGradient>
+    <filter id="softShadow" x="80" y="54" width="326" height="306" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="10"/>
+      <feGaussianBlur stdDeviation="14"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.24 0 0 0 0 0.34 0 0 0 0.1 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <path d="M97 349C121 373 173 385 231 385C300 385 358 369 376 341" stroke="#E4EAF2" stroke-width="10" stroke-linecap="round"/>
+
+  <g opacity="0.62" stroke="#C9D4E2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="104" y="77" width="44" height="44" rx="10"/>
+    <path d="M215 64L239 105H191L215 64Z"/>
+    <path d="M333 91L359 106V136L333 151L307 136V106L333 91Z"/>
+    <path d="M391 191L421 220L391 249L362 220L391 191Z"/>
+    <circle cx="88" cy="228" r="21"/>
+    <path d="M114 294L146 326"/>
+    <path d="M146 294L114 326"/>
+    <path d="M322 323L354 355"/>
+    <path d="M354 323L322 355"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="119" y="111" width="229" height="184" rx="28" fill="url(#tileFill)" stroke="#D9E2EC" stroke-width="4"/>
+    <path d="M154 162H314" stroke="#D5DFEA" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+    <path d="M154 244H314" stroke="#D5DFEA" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+    <g stroke="#AEBED0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="163" y="183" width="39" height="39" rx="9"/>
+      <path d="M234 183L255 222H212L234 183Z"/>
+      <path d="M289 184L311 197V222L289 235L267 222V197L289 184Z"/>
+    </g>
+  </g>
+
+  <g stroke="#303238" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="219" cy="220" r="75" fill="url(#lensFill)" stroke-width="12"/>
+    <path d="M273 274L335 336" stroke-width="16"/>
+    <path d="M187 220H251" stroke-width="12"/>
+    <path d="M219 188V252" stroke-width="12"/>
+    <path d="M181 174C194 161 211 154 230 154" stroke-width="9"/>
+  </g>
+
+  <g stroke="#8FA1B6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M179 305L206 332"/>
+    <path d="M206 305L179 332"/>
+    <path d="M285 98L309 122"/>
+    <path d="M309 98L285 122"/>
+  </g>
+</svg>

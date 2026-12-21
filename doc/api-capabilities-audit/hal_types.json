@@ -1,0 +1,215 @@
+{
+  "key": "hal_types",
+  "url": "https://api.archives-ouvertes.fr/ref/doctype/?wt=json&rows=100",
+  "checked_at_utc": "2026-11-05T07:00:08.299961+00:00",
+  "status": 200,
+  "final_url": "https://api.archives-ouvertes.fr/ref/doctype/?wt=json&rows=100",
+  "content_type": "application/json; charset=utf-8",
+  "data": {
+    "response": {
+      "lst": {
+        "int": ["0", "0"],
+        "lst": {
+          "bool": "true",
+          "str": ["all", "fr", "json"]
+        }
+      },
+      "result": {
+        "doc": [
+          {
+            "str": ["ART", "Article dans une revue"],
+            "arr": {
+              "doc": [
+                {
+                  "str": ["ARTREV", "article de synthèse"]
+                },
+                {
+                  "str": ["DATAPAPER", "data paper"]
+                },
+                {
+                  "str": ["BOOKREVIEW", "compte-rendu de lecture"]
+                }
+              ]
+            }
+          },
+          {
+            "str": ["COMM", "Communication dans un congrès"]
+          },
+          {
+            "str": ["POSTER", "Poster de conférence"]
+          },
+          {
+            "str": ["PROCEEDINGS", "Proceedings/Recueil des communications"]
+          },
+          {
+            "str": ["ISSUE", "N°spécial de revue/special issue"]
+          },
+          {
+            "str": ["OUV", "Ouvrages"],
+            "arr": {
+              "doc": [
+                {
+                  "str": ["CRIT", "édition critique"]
+                },
+                {
+                  "str": ["MANUAL", "manuel"]
+                },
+                {
+                  "str": ["SYNTOUV", "ouvrage de synthèse"]
+                },
+                {
+                  "str": ["DICTIONARY", "dictionnaire, encyclopédie"]
+                }
+              ]
+            }
+          },
+          {
+            "str": ["COUV", "Chapitre d'ouvrage"]
+          },
+          {
+            "str": ["BLOG", "Article de blog scientifique"]
+          },
+          {
+            "str": ["NOTICE", "Notice d’encyclopédie ou de dictionnaire"]
+          },
+          {
+            "str": ["TRAD", "Traduction"]
+          },
+          {
+            "str": ["PATENT", "Brevet"]
+          },
+          {
+            "str": ["OTHER", "Autre publication scientifique"]
+          },
+          {
+            "str": ["UNDEFINED", "Pré-publication, Document de travail"],
+            "arr": {
+              "doc": [
+                {
+                  "str": ["PREPRINT", "preprint/prepublication"]
+                },
+                {
+                  "str": ["WORKINGPAPER", "working paper"]
+                }
+              ]
+            }
+          },
+          {
+            "str": ["REPORT", "Rapport"],
+            "arr": {
+              "doc": [
+                {
+                  "str": ["RESREPORT", "rapport de recherche"]
+                },
+                {
+                  "str": ["TECHREPORT", "rapport technique"]
+                },
+                {
+                  "str": ["FUNDREPORT", "rapport contrat/projet"]
+                },
+                {
+                  "str": ["EXPERTREPORT", "rapport d’expertise collective"]
+                },
+                {
+                  "str": ["DMP", "plan de gestion de données/data management plan"]
+                },
+                {
+                  "str": ["RESPROT", "Protocole de recherche"]
+                }
+              ]
+            }
+          },
+          {
+            "str": ["THESE", "Thèse"]
+          },
+          {
+            "str": ["HDR", "HDR"]
+          },
+          {
+            "str": ["LECTURE", "Cours"]
+          },
+          {
+            "str": ["MEM", "Mémoire d'étudiant"]
+          },
+          {
+            "str": ["IMG", "Image"],
+            "arr": {
+              "doc": [
+                {
+                  "str": ["PHOTOGRAPHY", "photographie"]
+                },
+                {
+                  "str": ["DRAWING", "dessin"]
+                },
+                {
+                  "str": ["ILLUSTRATION", "illustration"]
+                },
+                {
+                  "str": ["GRAVURE", "gravure"]
+                },
+                {
+                  "str": ["GRAPHICS", "image de synthèse"]
+                }
+              ]
+            }
+          },
+          {
+            "str": ["VIDEO", "Vidéo"]
+          },
+          {
+            "str": ["SON", "Son"]
+          },
+          {
+            "str": ["MAP", "Carte"]
+          },
+          {
+            "str": ["SOFTWARE", "Logiciel"]
+          },
+          {
+            "str": ["PRESCONF", "Document associé à des manifestations scientifiques"]
+          },
+          {
+            "str": ["CREPORT", "Chapitre de rapport"],
+            "arr": {
+              "doc": [
+                {
+                  "str": ["RESREPORT", "rapport de recherche"]
+                },
+                {
+                  "str": ["TECHREPORT", "rapport technique"]
+                },
+                {
+                  "str": ["FUNDREPORT", "rapport contrat/projet"]
+                },
+                {
+                  "str": ["EXPERTREPORT", "rapport d’expertise collective"]
+                },
+                {
+                  "str": ["DMP", "plan de gestion de données/data management plan"]
+                }
+              ]
+            }
+          },
+          {
+            "str": ["ETABTHESE", "Thèse d'établissement"]
+          },
+          {
+            "str": ["MEMLIC", "typdoc_MEMLIC"]
+          },
+          {
+            "str": ["NOTE", "Note de lecture"]
+          },
+          {
+            "str": ["OTHERREPORT", "Autre rapport, séminaire, workshop"]
+          },
+          {
+            "str": ["REPACT", "Rapport d'activité"]
+          },
+          {
+            "str": ["SYNTHESE", "Notes de synthèse"]
+          }
+        ]
+      }
+    }
+  }
+}
