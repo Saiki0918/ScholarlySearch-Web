@@ -1,12 +1,12 @@
 . "$(dirname "$0")/notify.sh"
 
-remote_name="$1"
-remote_url=$(git remote get-url "$remote_name")
-target_url="http://47.99.69.72:28419/yyj2025/front-frame.git"
-gitee_url="https://gitee.com/source-goes-cloud-walk/front-frame"
+# Git 将本次实际推送的地址作为第二个参数传入。
+remote_url="$2"
+target_url="https://github.com/Saiki0918/ScholarlySearch-Web.git"
 
-if [ "$remote_url" != "$target_url" ] && [ "$remote_url" != "$gitee_url" ]; then
-  show_erro_msg "Push rejected: not allowed to push to the remote warehouse $remote_url"
-  show_error_notification "Push rejected" "not allowed to push to the remote warehouse $remote_url"
+if [ "$remote_url" != "$target_url" ]; then
+  message="This repository allows pushes to $target_url."
+  show_erro_msg "$message"
+  show_error_notification "Push rejected" "$message"
   exit 1
 fi
