@@ -52,8 +52,12 @@ class Request {
   initInterceptors() {
     this.request.interceptors.request.use(
       (config: InternalAxiosRequestConfig<any>) => {
-        if (config.method === 'post' && !(config.data instanceof FormData)) {
-          // 请求参数字符串化处理
+        // JSON 由 Axios 编码，普通 POST 仍使用项目现有的表单格式。
+        if (
+          config.method === 'post' &&
+          !(config.data instanceof FormData) &&
+          !config.headers.hasContentType(/^application\/json(?:\s*;|$)/i)
+        ) {
           config.data = qs.stringify(config.data, {
             arrayFormat: 'brackets',
           })
@@ -92,12 +96,15 @@ class Request {
         }
       },
       (err: any) => {
+        if (axios.isCancel(err)) return Promise.reject(err)
         // 超出 2xx 范围的状态码都会触发该函数
         if (err.status in this.handleErroStatus) {
           const handle = this.handleErroStatus[err.status as keyof typeof this.handleErroStatus]
           return handle(err)
         }
-        const message: string = err.message
+        const responseMessage = err.response?.data?.msg
+        const message: string =
+          typeof responseMessage === 'string' && responseMessage ? responseMessage : err.message
         if (!getSkipErrorMessage(err.config)) handleMessage(message)
         return Promise.reject(err)
       },
@@ -109,9 +116,10 @@ class Request {
    * you can cooperate with the backend to define special status codes for corresponding processing
    */
   handleErroStatus: Record<number | string, any> = {
-    400: function () {
+    400: function (error: unknown) {
       log.error(`Bad Request. Please check the request parameters`)
-      return Promise.reject()
+      // 保留后端的参数校验信息，调用方可从响应体中读取。
+      return Promise.reject(error)
     },
     '-7': function (_data: any) {
       handleMessage('登录状态已退出，请重新登录')
@@ -119,9 +127,9 @@ class Request {
     '-8': function () {
       handleMessage('登录验证失败，请重新登录')
     },
-    500: function () {
+    500: function (error: unknown) {
       log.error(`Internal Server Error`)
-      return Promise.reject()
+      return Promise.reject(error)
     },
   }
 }
