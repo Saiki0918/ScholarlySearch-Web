@@ -9,12 +9,15 @@
       <header class="dialog-heading">
         <div class="dialog-title-group">
           <button v-if="back" class="dialog-back" type="button" @click="emit('back')">
-            <span aria-hidden="true">‹</span>
+            <IconGlyph name="arrow-left" />
             返回论文
           </button>
           <slot name="overline" />
           <div class="dialog-title-line">
-            <h2 id="search-dialog-title">{{ title }}</h2>
+            <h2 id="search-dialog-title">
+              {{ titleText }}
+              <span v-if="titleYear" class="dialog-title-year">{{ ' ' }}{{ titleYear }}</span>
+            </h2>
             <slot name="title-meta" />
           </div>
           <slot name="subtitle" />
@@ -26,7 +29,7 @@
           aria-label="关闭弹窗"
           autofocus
           @click="close">
-          ×
+          <IconGlyph name="x" />
         </button>
       </header>
       <div ref="body" class="dialog-body">
@@ -41,10 +44,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import IconGlyph from './IconGlyph.vue'
 
 const props = defineProps<{
   title: string
+  year: number | null
   variant: 'library' | 'paper' | 'journal' | 'conference'
   viewKey: string
   back: boolean
@@ -53,6 +58,15 @@ const emit = defineEmits<{ close: []; back: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null)
 const body = ref<HTMLElement | null>(null)
 const closeButton = ref<HTMLButtonElement | null>(null)
+
+// 仅拆分与记录年份一致的标题后缀，保留会议名称里原有的数字。
+const yearSuffix = computed(() => ' ' + props.year)
+const titleYear = computed(() =>
+  props.year && props.title.endsWith(yearSuffix.value) ? props.year : null,
+)
+const titleText = computed(() =>
+  titleYear.value ? props.title.slice(0, -yearSuffix.value.length) : props.title,
+)
 
 // 同一个原生弹窗内切换详情，保留焦点边界和返回原列表的位置。
 onMounted(() => dialog.value?.showModal())

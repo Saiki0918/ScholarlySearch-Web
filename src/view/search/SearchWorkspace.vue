@@ -3,14 +3,16 @@
     <header class="masthead">
       <div class="page-width masthead-inner">
         <a class="brand" href="/" @click.prevent="selectMode('venue')">
-          <span class="brand-mark" aria-hidden="true"><i class="book-icon"></i></span>
+          <span class="brand-mark"><IconGlyph name="library-big" /></span>
           <span>{{ appName }}</span>
         </a>
         <div class="top-actions">
           <button class="quiet-button" type="button" @click="overlay = { type: 'history' }">
+            <IconGlyph name="history" />
             检索历史
           </button>
           <button class="quiet-button" type="button" @click="overlay = { type: 'saved' }">
+            <IconGlyph name="bookmark" />
             我的收藏
             <span v-if="saved.length" class="key-number">{{ saved.length }}</span>
           </button>
@@ -21,7 +23,7 @@
             :aria-pressed="dark"
             :title="dark ? '切换为浅色' : '切换为深色'"
             @click="toggleTheme">
-            <span aria-hidden="true">{{ dark ? '☼' : '☾' }}</span>
+            <IconGlyph :name="dark ? 'sun' : 'moon'" />
           </button>
         </div>
       </div>
@@ -30,9 +32,11 @@
     <main class="page-width workspace">
       <nav class="search-nav" aria-label="检索范围">
         <button type="button" :aria-pressed="mode === 'venue'" @click="selectMode('venue')">
+          <IconGlyph name="library-big" />
           期刊与会议
         </button>
         <button type="button" :aria-pressed="mode === 'paper'" @click="selectMode('paper')">
+          <IconGlyph name="file-text" />
           论文检索
         </button>
       </nav>
@@ -52,16 +56,14 @@
             {{ mode === 'venue' ? '研究方向' : paperFieldSettings[paperField].label }}
           </label>
           <div class="topic-box">
-            <select
-              v-if="mode === 'paper'"
-              v-model="paperField"
-              class="paper-field-select"
-              aria-label="检索字段">
-              <option v-for="(text, field) in paperSearchFields" :key="field" :value="field">
-                {{ text }}
-              </option>
-            </select>
-            <span v-else class="search-icon" aria-hidden="true"></span>
+            <div v-if="mode === 'paper'" class="select-control paper-field-control">
+              <select v-model="paperField" class="paper-field-select" aria-label="检索字段">
+                <option v-for="(text, field) in paperSearchFields" :key="field" :value="field">
+                  {{ text }}
+                </option>
+              </select>
+            </div>
+            <IconGlyph v-else class="topic-search-icon" name="search" />
             <input
               id="research-query"
               v-model="input"
@@ -75,7 +77,7 @@
               @input="clearEmpty" />
             <button class="topic-submit" type="submit">
               {{ mode === 'venue' ? '联合检索' : '搜索论文' }}
-              <span aria-hidden="true">→</span>
+              <IconGlyph name="arrow-right" />
             </button>
           </div>
           <div class="topic-suggestions" aria-label="示例检索词">
@@ -97,10 +99,16 @@
 
       <div v-show="mode === 'venue'">
         <nav class="mobile-index" aria-label="跳转到目录">
-          <button type="button" @click="goToCatalog('journal')">期刊 ↓</button>
-          <button type="button" @click="goToCatalog('conference')">会议 ↓</button>
+          <button type="button" @click="goToCatalog('journal')">
+            期刊
+            <IconGlyph name="arrow-down" />
+          </button>
+          <button type="button" @click="goToCatalog('conference')">
+            会议
+            <IconGlyph name="arrow-down" />
+          </button>
         </nav>
-        <div class="catalogs">
+        <div class="catalogs" :style="{ '--venue-rows': venueRowCount }">
           <JournalPanel
             ref="journalPanel"
             @detail="showJournal"
@@ -126,6 +134,7 @@
     <SearchDialog
       v-if="overlay"
       :title="dialogTitle"
+      :year="dialogYear"
       :variant="dialogVariant"
       :view-key="dialogViewKey"
       :back="Boolean(returnPaper)"
@@ -137,15 +146,20 @@
           class="dialog-overline paper-tags"
           :data-kind="overlay.item.kind">
           <MetadataPill tone="accent">
-            <i class="metadata-dot" />
+            <IconGlyph name="tag" />
             {{ paperKindLabels[overlay.item.kind] }}
           </MetadataPill>
           <MetadataPill v-if="overlay.item.isOpenAccess" tone="success">开放获取</MetadataPill>
         </div>
         <div v-else-if="dialogVariant !== 'library'" class="dialog-overline">
-          <i
-            :class="dialogVariant === 'conference' ? 'calendar-icon' : 'book-icon'"
-            aria-hidden="true"></i>
+          <IconGlyph
+            :name="
+              dialogVariant === 'conference'
+                ? 'calendar-days'
+                : dialogVariant === 'journal'
+                  ? 'book-open-text'
+                  : 'file-text'
+            " />
           {{
             dialogVariant === 'journal'
               ? '期刊资料'
@@ -180,7 +194,10 @@
           class="dialog-authors">
           <span>{{ overlay.item.authors.slice(0, 4).join(' · ') }}</span>
           <details v-if="overlay.item.authors.length > 4" class="author-expander">
-            <summary>全部作者（{{ overlay.item.authors.length }}）</summary>
+            <summary>
+              <IconGlyph name="chevron-down" class="disclosure-icon" />
+              全部作者（{{ overlay.item.authors.length }}）
+            </summary>
             <p>{{ overlay.item.authors.join('、') }}</p>
           </details>
         </div>
@@ -188,7 +205,10 @@
       <div v-if="overlay.type === 'history'" class="detail-content">
         <div v-if="history.length" class="library-bar">
           <span class="muted">最近 {{ history.length }} 条</span>
-          <button class="text-button" type="button" @click="clearHistory">清空历史</button>
+          <button class="text-button" type="button" @click="clearHistory">
+            <IconGlyph name="trash" />
+            清空历史
+          </button>
         </div>
         <ul v-if="history.length" class="history-list">
           <li v-for="entry in history" :key="entry.key">
@@ -199,7 +219,7 @@
               </span>
               <span class="history-time">
                 {{ historyTime.format(entry.at) }}
-                <span aria-hidden="true">↗</span>
+                <IconGlyph name="arrow-right" />
               </span>
             </button>
           </li>
@@ -226,12 +246,15 @@
         :paper="overlay.item"
         @venue="showPaperVenue" />
       <div v-else-if="detailsBusy" class="panel-message" role="status">
-        <i class="loading-dot"></i>
+        <IconGlyph name="loader-circle" class="loading-icon" />
         正在读取资料…
       </div>
       <div v-else-if="detailsError" class="panel-message" role="status">
         <p>{{ detailsError }}</p>
-        <button class="quiet-button" type="button" @click="retryDetails">重试</button>
+        <button class="quiet-button" type="button" @click="retryDetails">
+          <IconGlyph name="refresh-cw" />
+          重试
+        </button>
       </div>
       <JournalDetail v-else-if="journalData" :item="journalData" />
       <ConferenceDetail
@@ -245,7 +268,7 @@
             class="publication-card"
             type="button"
             @click="showRelatedEdition(publicationData.relatedEdition)">
-            <span class="publication-icon" aria-hidden="true"><i class="calendar-icon"></i></span>
+            <span class="publication-icon"><IconGlyph name="calendar-days" /></span>
             <span class="publication-main">
               <span class="publication-label">同系列会议</span>
               <strong>
@@ -253,7 +276,7 @@
                 {{ publicationData.relatedEdition.year }}
               </strong>
             </span>
-            <span class="publication-arrow" aria-hidden="true">↗</span>
+            <IconGlyph name="chevron-right" class="publication-arrow" />
           </button>
         </template>
       </ConferenceDetail>
@@ -261,7 +284,7 @@
         <template v-if="sourceVenue">
           <dl v-if="sourceVenue.publisher" class="source-facts">
             <div>
-              <dt>出版商</dt>
+              <dt>出版商：</dt>
               <dd>{{ sourceVenue.publisher }}</dd>
             </div>
           </dl>
@@ -283,7 +306,7 @@
             target="_blank"
             rel="noopener noreferrer">
             阅读 PDF
-            <span aria-hidden="true">↗</span>
+            <IconGlyph name="external-link" />
           </a>
           <a
             v-if="webUrl(overlay.item.url)"
@@ -292,9 +315,10 @@
             target="_blank"
             rel="noopener noreferrer">
             打开原文
-            <span aria-hidden="true">↗</span>
+            <IconGlyph name="external-link" />
           </a>
           <button class="detail-link" type="button" @click="paperDetail?.exportRis()">
+            <IconGlyph name="download" />
             导出 RIS
           </button>
           <button
@@ -302,6 +326,7 @@
             type="button"
             :aria-pressed="savedIds.has(overlay.item.id)"
             @click="toggleSaved(overlay.item)">
+            <IconGlyph :name="savedIds.has(overlay.item.id) ? 'bookmark-check' : 'bookmark'" />
             {{ savedIds.has(overlay.item.id) ? '取消收藏' : '收藏论文' }}
           </button>
         </template>
@@ -314,7 +339,7 @@
             target="_blank"
             rel="noopener noreferrer">
             {{ link.label }}
-            <span aria-hidden="true">↗</span>
+            <IconGlyph name="external-link" />
           </a>
         </template>
       </template>
@@ -346,6 +371,7 @@ import {
 } from '@/api/interface/paper'
 import ConferenceDetail from './ConferenceDetail.vue'
 import ConferencePanel from './ConferencePanel.vue'
+import IconGlyph from './IconGlyph.vue'
 import JournalDetail from './JournalDetail.vue'
 import JournalPanel from './JournalPanel.vue'
 import MetadataPill from './MetadataPill.vue'
@@ -384,6 +410,10 @@ const { history, saved, status, record, clearHistory, toggleSaved } = useSearchL
 const savedIds = computed(() => new Set(saved.value.map(item => item.id)))
 const journalPanel = ref<InstanceType<typeof JournalPanel> | null>(null)
 const conferencePanel = ref<InstanceType<typeof ConferencePanel> | null>(null)
+// 两列的共享网格只分配实际存在的结果行，空结果也保留一行用于提示。
+const venueRowCount = computed(() =>
+  Math.max(1, journalPanel.value?.itemCount ?? 0, conferencePanel.value?.itemCount ?? 0),
+)
 const paperResults = ref<InstanceType<typeof PaperResults> | null>(null)
 const paperDetail = ref<InstanceType<typeof PaperDetail> | null>(null)
 const mode = ref<Mode>('venue')
@@ -443,6 +473,11 @@ const sourceVenue = computed(
 const conferenceHeader = computed<ConferenceHeading | null>(
   () => conferenceData.value ?? (overlay.value?.type === 'conference' ? overlay.value.item : null),
 )
+const dialogYear = computed(
+  () =>
+    conferenceHeader.value?.year ??
+    (sourceVenue.value?.kind === 'conference' ? (sourceVenue.value.year ?? null) : null),
+)
 const journalShortName = computed(() => {
   const name =
     journalData.value?.shortName ??
@@ -470,8 +505,11 @@ const dialogTitle = computed(() => {
   if (detail.type === 'history') return '检索历史'
   if (detail.type === 'saved') return '我的收藏'
   if (journalData.value) return journalData.value.name
-  if (conferenceHeader.value)
-    return conferenceHeader.value.shortName + ' ' + conferenceHeader.value.year
+  if (conferenceHeader.value) {
+    const name = conferenceHeader.value.shortName.trim() || conferenceHeader.value.name
+    const suffix = ' ' + conferenceHeader.value.year
+    return name.endsWith(suffix) ? name : name + suffix
+  }
   if (detail.type === 'publication')
     return sourceVenue.value ? paperVenueTitle(sourceVenue.value) : '发表来源'
   if (detail.type === 'journal' || detail.type === 'conference') return detail.item.name

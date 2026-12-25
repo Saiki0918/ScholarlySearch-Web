@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>ScholarSearch · 学术检索</title>
-    <link rel="icon" href="./src/assets/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/scholar-search.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="keywords" content="<%= keywords %>" />
     <meta name="description" content="<%= description %>" />
@@ -190,19 +190,8 @@
       }
 
       .loading-book {
-        position: relative;
-        width: 42px;
-        height: 35px;
-        border: 3px solid #635092;
-        border-radius: 5px;
-      }
-
-      .loading-book::before {
-        position: absolute;
-        inset: 0 auto 0 50%;
-        width: 2px;
-        background: #635092;
-        content: '';
+        width: 52px;
+        height: 52px;
       }
 
       .loading-title {
@@ -389,7 +378,7 @@
             <div class="particle-orbit particle-orbit--second"><i class="particle"></i></div>
             <div class="particle-orbit particle-orbit--third"><i class="particle"></i></div>
             <div class="logo-core">
-              <span class="loading-book"></span>
+              <img class="loading-book" src="./src/assets/scholar-search.svg" alt="" />
             </div>
           </div>
 

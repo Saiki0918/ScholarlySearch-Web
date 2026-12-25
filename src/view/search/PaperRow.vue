@@ -3,7 +3,7 @@
     <header class="paper-row-header">
       <div class="paper-tags">
         <MetadataPill tone="accent">
-          <i class="metadata-dot" />
+          <IconGlyph name="tag" />
           {{ paperKindLabels[paper.kind] }}
         </MetadataPill>
         <MetadataPill v-if="paper.isOpenAccess" tone="success">开放获取</MetadataPill>
@@ -16,7 +16,7 @@
         :title="saved ? '取消收藏' : '收藏论文'"
         :aria-pressed="saved"
         @click="emit('save', paper)">
-        <span aria-hidden="true">{{ saved ? '★' : '☆' }}</span>
+        <IconGlyph :name="saved ? 'bookmark-check' : 'bookmark'" />
       </button>
     </header>
     <h3>
@@ -41,20 +41,18 @@
           type="button"
           :title="'查看' + (venue.kind === 'journal' ? '期刊' : '会议') + '详情'"
           @click="emit('venue', paper)">
-          <i
-            :class="venue.kind === 'journal' ? 'book-icon' : 'calendar-icon'"
-            aria-hidden="true"></i>
+          <IconGlyph :name="venue.kind === 'journal' ? 'book-open-text' : 'calendar-days'" />
           <span>{{ paperVenueTitle(venue) }}</span>
-          <span aria-hidden="true">›</span>
+          <IconGlyph name="chevron-right" />
         </button>
         <button
           v-else-if="lookup"
           class="paper-venue-link"
           type="button"
           @click="emit('venue', paper)">
-          <i class="book-icon" aria-hidden="true"></i>
+          <IconGlyph name="library-big" />
           <span>查看发表来源</span>
-          <span aria-hidden="true">›</span>
+          <IconGlyph name="chevron-right" />
         </button>
         <MetadataPill v-if="venue?.issns?.[0]" tone="neutral">
           ISSN {{ venue.issns[0] }}
@@ -72,7 +70,7 @@
           target="_blank"
           rel="noopener noreferrer">
           PDF
-          <span aria-hidden="true">↗</span>
+          <IconGlyph name="external-link" />
         </a>
         <a
           v-if="webUrl(paper.url)"
@@ -81,7 +79,7 @@
           target="_blank"
           rel="noopener noreferrer">
           原文
-          <span aria-hidden="true">↗</span>
+          <IconGlyph name="external-link" />
         </a>
       </div>
     </footer>
@@ -91,6 +89,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { paperPlatforms, type Paper } from '@/api/interface/paper'
+import IconGlyph from './IconGlyph.vue'
 import MetadataPill from './MetadataPill.vue'
 import { paperVenue, paperVenueLookup, paperVenueTitle } from './paperPublication'
 import { paperKindLabels, webUrl } from './presentation'

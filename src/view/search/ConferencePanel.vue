@@ -10,7 +10,7 @@
     @retry="retry"
     @page="find">
     <template #sort>
-      <label class="sort-field">
+      <label class="sort-field select-control">
         <span>排序</span>
         <select v-model="sort" aria-label="会议排序" @change="find()">
           <option value="deadline">
@@ -27,7 +27,7 @@
             <span>会名</span>
             <input v-model="draft.q" type="search" placeholder="会议全名或简称" maxlength="512" />
           </label>
-          <label class="field">
+          <label class="field select-control">
             <span>CCF 等级</span>
             <select v-model="draft.rating">
               <option value="">不限</option>
@@ -36,7 +36,7 @@
               </option>
             </select>
           </label>
-          <label class="field">
+          <label class="field select-control">
             <span>投稿 / 会期</span>
             <select v-model="draft.status">
               <option value="all">全部</option>
@@ -48,9 +48,12 @@
           </label>
         </div>
         <details class="extra-settings">
-          <summary>更多筛选</summary>
+          <summary>
+            <IconGlyph name="chevron-down" class="disclosure-icon" />
+            更多筛选
+          </summary>
           <div class="extra-fields">
-            <label class="field">
+            <label class="field select-control">
               <span>CCF 领域</span>
               <select v-model="draft.field">
                 <option value="">不限</option>
@@ -66,8 +69,14 @@
           </div>
         </details>
         <div class="filter-actions">
-          <button class="quiet-button" type="button" @click="reset">重置</button>
-          <button class="apply-button" type="submit">筛选会议</button>
+          <button class="quiet-button" type="button" @click="reset">
+            <IconGlyph name="rotate-ccw" />
+            重置
+          </button>
+          <button class="apply-button" type="submit">
+            <IconGlyph name="list-filter" />
+            筛选会议
+          </button>
         </div>
       </form>
     </template>
@@ -89,7 +98,7 @@
           @open="emit('detail', item)">
           <template #labels>
             <MetadataPill tone="accent">
-              <i class="metadata-dot" aria-hidden="true"></i>
+              <IconGlyph name="tag" />
               CCF {{ item.rating }}
             </MetadataPill>
             <MetadataPill tone="neutral">{{ fieldNames[item.field] ?? item.field }}</MetadataPill>
@@ -110,13 +119,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import {
   searchConferences,
   type ConferenceListItem,
   type ConferenceRating,
   type ConferenceSearchParams,
 } from '@/api/interface/conference'
+import IconGlyph from './IconGlyph.vue'
 import MetadataPill from './MetadataPill.vue'
 import { beijingTime, deadlineLabels, fieldNames, submissionLabels } from './presentation'
 import { useVenueSearch } from './useVenueSearch'
@@ -185,5 +195,5 @@ function restore(params: ConferenceSearchParams) {
 }
 
 onMounted(() => void find())
-defineExpose({ searchTopic, restore })
+defineExpose({ searchTopic, restore, itemCount: computed(() => result.value?.items.length ?? 0) })
 </script>

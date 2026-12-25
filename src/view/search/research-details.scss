@@ -1,5 +1,7 @@
 .search-workspace {
   .metadata-pill {
+    --icon-size: 12px;
+
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -26,14 +28,6 @@
     color: var(--success);
     border-color: color-mix(in srgb, var(--success) 22%, var(--rule));
     background: color-mix(in srgb, var(--success) 8%, var(--surface));
-  }
-
-  .metadata-dot {
-    flex: none;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: currentcolor;
   }
 
   .result-card-list {
@@ -95,7 +89,7 @@
   .venue-card {
     justify-content: flex-start;
     width: 100%;
-    min-height: 120px;
+    min-height: 144px;
     text-align: start;
     transition:
       transform 0.18s ease,
@@ -153,7 +147,6 @@
     border-radius: 7px;
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 6%, var(--surface));
-    font-size: 13px;
   }
 
   .venue-card:focus-visible {
@@ -196,15 +189,15 @@
   }
 
   .paper-bookmark {
+    display: grid;
     flex: none;
+    place-items: center;
     width: 30px;
     height: 30px;
     border: 1px solid var(--rule);
     border-radius: 7px;
     color: var(--muted);
     background: var(--surface);
-    font-size: 18px;
-    line-height: 1;
   }
 
   .paper-bookmark:where(:hover, [aria-pressed='true']) {
@@ -246,6 +239,8 @@
   }
 
   .paper-venue-link {
+    --icon-size: 14px;
+
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -263,12 +258,6 @@
 
   .paper-venue-link:hover {
     background: color-mix(in srgb, var(--record-accent) 14%, var(--surface));
-  }
-
-  .paper-venue-link i {
-    flex: none;
-    width: 12px;
-    height: 11px;
   }
 
   .paper-venue-link span {
@@ -359,20 +348,31 @@
   }
 
   .dialog-overline {
+    --icon-size: 15px;
+
     color: var(--accent);
     font-size: 12px;
     font-weight: 700;
-  }
-
-  .dialog-overline i:where(:not(.metadata-dot)) {
-    width: 13px;
-    height: 13px;
   }
 
   .dialog-heading h2 {
     overflow-wrap: anywhere;
     font: 700 clamp(22px, 3vw, 36px) / 1.19 var(--serif);
     letter-spacing: -0.025em;
+  }
+
+  .dialog-title-year {
+    display: inline-block;
+    margin-inline-start: 0.35em;
+    padding: 0.16em 0.44em;
+    vertical-align: 0.12em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--rule));
+    border-radius: 7px;
+    background: var(--detail-wash);
+    font: 700 0.58em/1.2 system-ui, sans-serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: 0.02em;
   }
 
   .dialog-close {
@@ -395,6 +395,8 @@
 
   .author-expander summary,
   .dialog-back {
+    display: inline-flex;
+    align-items: center;
     color: var(--accent);
     font-size: 12px;
     font-weight: 700;
@@ -451,6 +453,11 @@
   }
 
   .detail-link {
+    --icon-size: 14px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     min-height: 29px;
     color: var(--accent);
     font-size: 12px;
@@ -508,6 +515,8 @@
   }
 
   .publication-icon {
+    --icon-size: 20px;
+
     display: grid;
     place-items: center;
     width: 38px;
@@ -528,6 +537,10 @@
   .publication-subtitle {
     color: var(--accent);
     font-size: 12px;
+  }
+
+  .publication-arrow {
+    --icon-size: 18px;
   }
 
   .publication-subtitle {
@@ -607,7 +620,6 @@
   .journal-summary dt,
   .journal-metrics dt,
   .journal-basics dt,
-  .journal-subject-group > p,
   .metric-note,
   .schedule-sync {
     color: var(--muted);
@@ -656,6 +668,19 @@
     border-inline-start: 1px solid var(--rule);
   }
 
+  .journal-summary dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .journal-summary dt .ui-icon {
+    color: var(--accent);
+  }
+
   .metric-unit {
     color: var(--accent);
     font-family: var(--mono);
@@ -675,19 +700,55 @@
   }
 
   .journal-indexes {
-    margin-top: 6px;
+    gap: 6px;
+    margin-block: 6px 4px;
+  }
+
+  .journal-indexes > li {
+    max-width: 100%;
+  }
+
+  .journal-index-tag {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 7px;
+  }
+
+  .journal-index-tag strong {
+    font-size: 16px;
   }
 
   .journal-information {
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 14px 28px;
   }
 
   .journal-basics > div {
     display: grid;
-    grid-template-columns: minmax(67px, 23%) minmax(0, 1fr);
+    grid-template-columns: 90px minmax(0, 1fr);
     align-items: baseline;
-    gap: 6px 10px;
-    padding-block: 5px;
+    gap: 9px;
+    min-height: 36px;
+    padding-block: 7px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .journal-basics dt {
+    font-weight: 600;
+  }
+
+  .journal-basic-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+
+  .journal-basic-source {
+    color: var(--muted);
+    font-size: 11px;
   }
 
   .copy-issn:hover {
@@ -695,12 +756,60 @@
     border-color: var(--accent);
   }
 
-  .journal-subject-group {
-    margin-top: 9px;
+  .journal-subjects {
+    display: grid;
+    gap: 8px;
   }
 
-  .journal-subject-group .badge-set {
-    margin-top: 5px;
+  .journal-subjects > div {
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--detail-wash);
+  }
+
+  .journal-subjects dt {
+    --icon-size: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .journal-subjects dd {
+    margin-top: 6px;
+  }
+
+  .journal-subjects .metadata-pill {
+    min-height: 25px;
+    font-size: 12px;
+  }
+
+  .subject-groups {
+    display: grid;
+    gap: 6px;
+  }
+
+  .subject-groups > :where(li + li) {
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .subject-entry {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 6px;
+    min-height: 24px;
+    font-size: 13px;
+  }
+
+  .subject-entry > span {
+    color: var(--muted);
   }
 
   .journal-other-metrics {
@@ -801,14 +910,14 @@
     );
   }
 
-  .schedule-track i,
+  .schedule-mark,
   .schedule-now {
     position: absolute;
     color: var(--accent);
     transform: translateX(-50%);
   }
 
-  .schedule-track i {
+  .schedule-mark {
     top: -2px;
     width: 7px;
     height: 7px;
@@ -846,7 +955,7 @@
 
   .schedule-list > li {
     display: grid;
-    grid-template-columns: 8px minmax(0, 1fr) auto;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
     align-items: start;
     gap: 8px;
     padding: 7px 10px;
@@ -861,15 +970,10 @@
   }
 
   .schedule-dot {
-    width: 7px;
-    height: 7px;
-    margin-top: 7px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-  }
+    --icon-size: 12px;
 
-  [data-state='next'] .schedule-dot {
-    background: var(--accent);
+    margin-top: 4px;
+    color: var(--accent);
   }
 
   @media (width <= 940px) {
@@ -896,6 +1000,20 @@
 
     .journal-metrics {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-summary {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 0;
+    }
+
+    .journal-summary > div {
+      padding: 12px 15px;
+    }
+
+    .journal-summary > :where(div + div) {
+      border-block-start: 1px solid var(--rule);
+      border-inline-start: 0;
     }
 
     .dialog-heading {

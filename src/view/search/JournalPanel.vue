@@ -10,11 +10,11 @@
     @retry="retry"
     @page="find">
     <template #sort>
-      <label class="sort-field">
+      <label class="sort-field select-control">
         <span>排序</span>
         <select v-model="sort" aria-label="期刊排序" @change="find()">
-          <option value="">{{ keyword ? '相关性' : '影响因子 ↓' }}</option>
-          <option v-if="keyword" value="if">影响因子 ↓</option>
+          <option value="">{{ keyword ? '相关性' : '影响因子降序' }}</option>
+          <option v-if="keyword" value="if">影响因子降序</option>
           <option value="name">刊名 A–Z</option>
         </select>
       </label>
@@ -26,7 +26,7 @@
             <span>刊名</span>
             <input v-model="draft.q" type="search" placeholder="期刊全名或简称" maxlength="512" />
           </label>
-          <label class="field">
+          <label class="field select-control">
             <span>JCR 分区</span>
             <select v-model="draft.jcrQuartile">
               <option value="">不限</option>
@@ -36,13 +36,16 @@
           </label>
         </div>
         <details class="extra-settings">
-          <summary>更多筛选</summary>
+          <summary>
+            <IconGlyph name="chevron-down" class="disclosure-icon" />
+            更多筛选
+          </summary>
           <div class="extra-fields">
             <label class="field">
               <span>ISSN</span>
               <input v-model="draft.issn" placeholder="0000-0000" maxlength="32" />
             </label>
-            <label class="field">
+            <label class="field select-control">
               <span>LetPub 大类</span>
               <select v-model="draft.major" @change="changeMajor">
                 <option value="">不限</option>
@@ -51,7 +54,7 @@
                 </option>
               </select>
             </label>
-            <label class="field">
+            <label class="field select-control">
               <span>LetPub 小类</span>
               <select v-model="draft.minor" :disabled="!draft.major || !minors.length">
                 <option value="">{{ draft.major ? '不限' : '先选大类' }}</option>
@@ -71,7 +74,7 @@
                   step=".001"
                   placeholder="最低"
                   aria-label="影响因子下限" />
-                <span aria-hidden="true">–</span>
+                <span aria-hidden="true">至</span>
                 <input
                   v-model="draft.maxIf"
                   type="number"
@@ -91,7 +94,7 @@
                 max="2200"
                 placeholder="最新" />
             </label>
-            <label class="field">
+            <label class="field select-control">
               <span>开放获取</span>
               <select v-model="draft.oaType">
                 <option value="">不限</option>
@@ -100,7 +103,7 @@
                 </option>
               </select>
             </label>
-            <label class="field">
+            <label class="field select-control">
               <span>LetPub 新锐分区</span>
               <select v-model="draft.letpubPartition">
                 <option value="">不限</option>
@@ -114,13 +117,22 @@
           </div>
           <p v-if="directionError" class="filter-error" role="status">
             学科选项加载失败。
-            <button class="text-button" type="button" @click="retryDirections">重试</button>
+            <button class="text-button" type="button" @click="retryDirections">
+              <IconGlyph name="refresh-cw" />
+              重试
+            </button>
           </p>
         </details>
         <p v-if="filterError" class="filter-error" role="alert">{{ filterError }}</p>
         <div class="filter-actions">
-          <button class="quiet-button" type="button" @click="reset">重置</button>
-          <button class="apply-button" type="submit">筛选期刊</button>
+          <button class="quiet-button" type="button" @click="reset">
+            <IconGlyph name="rotate-ccw" />
+            重置
+          </button>
+          <button class="apply-button" type="submit">
+            <IconGlyph name="list-filter" />
+            筛选期刊
+          </button>
         </div>
       </form>
     </template>
@@ -135,7 +147,7 @@
         <VenueResultCard :title="item.name" @open="emit('detail', item, result.jcrYear)">
           <template #labels>
             <MetadataPill v-if="item.subjects?.[0]" tone="accent">
-              <i class="metadata-dot" aria-hidden="true"></i>
+              <IconGlyph name="tag" />
               {{ subjectName(item.subjects[0]) }}
             </MetadataPill>
             <MetadataPill v-for="index in item.indexes" :key="index" tone="success">
@@ -177,6 +189,7 @@ import {
   type JournalSearchParams,
   type JournalSubject,
 } from '@/api/interface/journal'
+import IconGlyph from './IconGlyph.vue'
 import MetadataPill from './MetadataPill.vue'
 import { journalAccessLabels } from './presentation'
 import { useVenueSearch } from './useVenueSearch'
@@ -320,5 +333,5 @@ onMounted(() => {
   void find()
 })
 onBeforeUnmount(() => Object.values(directionRequests).forEach(controller => controller.abort()))
-defineExpose({ searchTopic, restore })
+defineExpose({ searchTopic, restore, itemCount: computed(() => result.value?.items.length ?? 0) })
 </script>

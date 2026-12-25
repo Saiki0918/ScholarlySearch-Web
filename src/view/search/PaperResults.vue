@@ -2,7 +2,7 @@
   <section class="catalog catalog--paper" aria-labelledby="paper-heading">
     <header class="catalog-header">
       <div class="catalog-heading">
-        <span class="catalog-icon" aria-hidden="true"><i class="paper-icon"></i></span>
+        <span class="catalog-icon"><IconGlyph name="file-text" /></span>
         <h2 id="paper-heading" ref="heading" tabindex="-1">论文结果</h2>
         <p v-if="query" class="catalog-count" role="status">
           {{ paperSearchFields[query.field] }}检索 · 本页 {{ visible.length }} 篇
@@ -10,7 +10,7 @@
       </div>
     </header>
     <div class="paper-filters">
-      <label class="field">
+      <label class="field select-control">
         <span>检索平台</span>
         <select :value="platform" @change="selectPlatform">
           <option value="all">全部平台</option>
@@ -19,7 +19,7 @@
           </option>
         </select>
       </label>
-      <label class="field">
+      <label class="field select-control">
         <span>文献类型</span>
         <select v-model="kind" :disabled="busy">
           <option value="all">全部类型</option>
@@ -28,7 +28,7 @@
           </option>
         </select>
       </label>
-      <label class="field">
+      <label class="field select-control">
         <span>访问方式</span>
         <select v-model="access" :disabled="busy">
           <option value="all">全部</option>
@@ -43,6 +43,7 @@
         type="button"
         :disabled="busy"
         @click="clearFilters">
+        <IconGlyph name="x" />
         清除筛选
       </button>
     </div>
@@ -54,6 +55,7 @@
         <div v-if="failedNames.length" class="source-message" role="status">
           <p>{{ failedNames.join('、') }} 暂未返回结果。</p>
           <button class="quiet-button" type="button" :disabled="busy" @click="retrySources">
+            <IconGlyph name="refresh-cw" />
             重试这些平台
           </button>
         </div>
@@ -68,12 +70,15 @@
           </li>
         </ul>
         <p v-if="busy" class="panel-message" role="status">
-          <i class="loading-dot"></i>
+          <IconGlyph name="loader-circle" class="loading-icon" />
           {{ operation === 'next' ? '正在读取下一页…' : '正在查询论文索引…' }}
         </p>
         <div v-else-if="error" class="panel-message" role="status">
           <p>{{ error }}</p>
-          <button class="quiet-button" type="button" @click="retryLast">重试</button>
+          <button class="quiet-button" type="button" @click="retryLast">
+            <IconGlyph name="refresh-cw" />
+            重试
+          </button>
         </div>
         <p v-else-if="!visible.length" class="panel-message" role="status">
           {{ canNext ? '本页暂无符合条件的论文，可查看下一页。' : '暂无符合条件的论文。' }}
@@ -87,7 +92,7 @@
         <span aria-current="page">第 {{ page }} 页</span>
         <button type="button" class="apply-button" :disabled="busy || !canNext" @click="nextPage">
           下一页
-          <span aria-hidden="true">›</span>
+          <IconGlyph name="chevron-right" />
         </button>
       </nav>
     </footer>
@@ -107,6 +112,7 @@ import {
   type PaperSearchField,
   type PaperSource,
 } from '@/api/interface/paper'
+import IconGlyph from './IconGlyph.vue'
 import { paperKindLabels, requestError } from './presentation'
 import PaperRow from './PaperRow.vue'
 import { mergePaperVenues } from './paperPublication'

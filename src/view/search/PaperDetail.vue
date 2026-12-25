@@ -1,8 +1,15 @@
 <template>
   <div class="detail-content paper-detail">
     <button v-if="lookup" class="publication-card" type="button" @click="emit('venue', paper)">
-      <span class="publication-icon" aria-hidden="true">
-        <i :class="venue?.kind === 'conference' ? 'calendar-icon' : 'book-icon'"></i>
+      <span class="publication-icon">
+        <IconGlyph
+          :name="
+            venue?.kind === 'conference'
+              ? 'calendar-days'
+              : venue?.kind === 'journal'
+                ? 'book-open-text'
+                : 'library-big'
+          " />
       </span>
       <span class="publication-main">
         <span class="publication-label">
@@ -26,7 +33,7 @@
           </MetadataPill>
         </span>
       </span>
-      <span class="publication-arrow" aria-hidden="true">↗</span>
+      <IconGlyph name="chevron-right" class="publication-arrow" />
     </button>
     <div
       :class="[
@@ -67,7 +74,12 @@
           <div v-if="paper.doi || paper.publishedDoi">
             <dt>{{ paper.doi ? 'DOI' : '正式发表 DOI' }}</dt>
             <dd class="detail-identifier">{{ paper.doi || paper.publishedDoi }}</dd>
-            <dd><button class="text-button" type="button" @click="copyDoi">复制 DOI</button></dd>
+            <dd>
+              <button class="text-button" type="button" @click="copyDoi">
+                <IconGlyph name="copy" />
+                复制 DOI
+              </button>
+            </dd>
           </div>
         </dl>
         <p v-if="notice" class="muted" role="status">{{ notice }}</p>
@@ -79,6 +91,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { paperPlatforms, type Paper } from '@/api/interface/paper'
+import IconGlyph from './IconGlyph.vue'
 import MetadataPill from './MetadataPill.vue'
 import { paperVenue, paperVenueLookup, paperVenueTitle } from './paperPublication'
 

@@ -2,7 +2,7 @@
   <button class="result-card venue-card" type="button" aria-haspopup="dialog" @click="emit('open')">
     <span class="venue-card-header">
       <span class="badge-set venue-card-labels"><slot name="labels" /></span>
-      <span class="venue-card-arrow" aria-hidden="true">↗</span>
+      <span class="venue-card-arrow"><IconGlyph name="chevron-right" /></span>
     </span>
     <span class="venue-card-heading">
       <strong class="result-card-title">{{ title }}</strong>
@@ -14,6 +14,8 @@
 </template>
 
 <script setup lang="ts">
+import IconGlyph from './IconGlyph.vue'
+
 defineProps<{ title: string; subtitle?: string; year?: number }>()
 const emit = defineEmits<{ open: [] }>()
 </script>

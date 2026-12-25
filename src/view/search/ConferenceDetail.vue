@@ -41,9 +41,10 @@
       </div>
       <div v-if="track" class="schedule-ruler" aria-hidden="true">
         <div class="schedule-track" :style="{ '--elapsed': progress(now) + '%' }">
-          <i
+          <span
             v-for="node in dated"
             :key="node.key"
+            class="schedule-mark"
             :class="{ 'next-mark': next?.key === node.key }"
             :style="{ left: progress(node.time) + '%' }" />
           <span
@@ -60,7 +61,9 @@
       </div>
       <ol v-if="nodes.length" class="schedule-list">
         <li v-for="node in nodes" :key="node.key" :data-state="stateOf(node)">
-          <span class="schedule-dot" aria-hidden="true"></span>
+          <IconGlyph
+            :name="next?.key === node.key ? 'circle-dot' : 'circle'"
+            class="schedule-dot" />
           <div>
             <strong>{{ nodeTitle(node) }}</strong>
             <p v-if="node.at">
@@ -95,6 +98,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { ConferenceDeadlineKind, ConferenceDetail } from '@/api/interface/conference'
 import type { PaperVenue, PublishedConferenceProgram } from '@/api/interface/paper'
+import IconGlyph from './IconGlyph.vue'
 import MetadataPill from './MetadataPill.vue'
 import { beijingTime, deadlineLabels } from './presentation'
 
