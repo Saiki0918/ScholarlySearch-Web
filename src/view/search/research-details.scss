@@ -725,14 +725,25 @@
     gap: 14px 28px;
   }
 
+  .journal-info-card {
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--detail-wash);
+  }
+
   .journal-basics > div {
     display: grid;
     grid-template-columns: 90px minmax(0, 1fr);
     align-items: baseline;
     gap: 9px;
     min-height: 36px;
-    padding-block: 7px;
-    border-bottom: 1px solid var(--rule);
+    padding-block: 6px;
+  }
+
+  .journal-basics > :where(div + div) {
+    border-block-start: 1px solid var(--rule);
   }
 
   .journal-basics dt {
@@ -756,17 +767,14 @@
     border-color: var(--accent);
   }
 
+  .copy-status {
+    padding-top: 4px;
+    font-size: 12px;
+  }
+
   .journal-subjects {
     display: grid;
     gap: 8px;
-  }
-
-  .journal-subjects > div {
-    min-width: 0;
-    padding: 9px 12px;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    background: var(--detail-wash);
   }
 
   .journal-subjects dt {

@@ -48,7 +48,7 @@
       <section class="detail-section">
         <h3>学科领域</h3>
         <dl v-if="subjects.size || item.scimagoAreas?.length" class="journal-subjects">
-          <div v-if="subjects.size">
+          <div v-if="subjects.size" class="journal-info-card">
             <dt>
               <IconGlyph name="tag" />
               LetPub 学科分类
@@ -72,7 +72,7 @@
               </ul>
             </dd>
           </div>
-          <div v-if="item.scimagoAreas?.length">
+          <div v-if="item.scimagoAreas?.length" class="journal-info-card">
             <dt>
               <IconGlyph name="tag" />
               SCImago 学科大类
@@ -90,47 +90,49 @@
       </section>
       <section class="detail-section">
         <h3>基本信息</h3>
-        <dl
-          v-if="item.issns?.length || item.publisher || item.country || item.oaType"
-          class="journal-basics">
-          <div v-if="item.issns?.length">
-            <dt>ISSN：</dt>
-            <dd class="badge-set">
-              <button
-                v-for="issn in item.issns"
-                :key="issn"
-                class="metadata-pill copy-issn"
-                type="button"
-                :aria-label="'复制 ISSN ' + issn"
-                @click="copyIssn(issn)">
-                {{ issn }}
-                <IconGlyph :name="copied === issn ? 'check' : 'copy'" />
-              </button>
-            </dd>
-          </div>
-          <div v-if="item.publisher">
-            <dt>出版商：</dt>
-            <dd class="journal-basic-value">
-              {{ item.publisher }}
-              <span v-if="item.scimagoSourceId" class="journal-basic-source">SCImago</span>
-            </dd>
-          </div>
-          <div v-if="item.country">
-            <dt>国家 / 地区：</dt>
-            <dd class="journal-basic-value">
-              {{ item.country }}
-              <span v-if="item.scimagoSourceId" class="journal-basic-source">SCImago</span>
-            </dd>
-          </div>
-          <div v-if="item.oaType">
-            <dt>开放获取：</dt>
-            <dd>
-              <MetadataPill tone="neutral">{{ journalAccessLabels[item.oaType] }}</MetadataPill>
-            </dd>
-          </div>
-        </dl>
-        <p v-else class="muted">暂无基本信息。</p>
-        <p v-if="copyStatus" class="muted" role="status">{{ copyStatus }}</p>
+        <div class="journal-info-card">
+          <dl
+            v-if="item.issns?.length || item.publisher || item.country || item.oaType"
+            class="journal-basics">
+            <div v-if="item.issns?.length">
+              <dt>ISSN：</dt>
+              <dd class="badge-set">
+                <button
+                  v-for="issn in item.issns"
+                  :key="issn"
+                  class="metadata-pill copy-issn"
+                  type="button"
+                  :aria-label="'复制 ISSN ' + issn"
+                  @click="copyIssn(issn)">
+                  {{ issn }}
+                  <IconGlyph :name="copied === issn ? 'check' : 'copy'" />
+                </button>
+              </dd>
+            </div>
+            <div v-if="item.publisher">
+              <dt>出版商：</dt>
+              <dd class="journal-basic-value">
+                {{ item.publisher }}
+                <span v-if="item.scimagoSourceId" class="journal-basic-source">SCImago</span>
+              </dd>
+            </div>
+            <div v-if="item.country">
+              <dt>国家 / 地区：</dt>
+              <dd class="journal-basic-value">
+                {{ item.country }}
+                <span v-if="item.scimagoSourceId" class="journal-basic-source">SCImago</span>
+              </dd>
+            </div>
+            <div v-if="item.oaType">
+              <dt>开放获取：</dt>
+              <dd>
+                <MetadataPill tone="neutral">{{ journalAccessLabels[item.oaType] }}</MetadataPill>
+              </dd>
+            </div>
+          </dl>
+          <p v-else class="muted">暂无基本信息。</p>
+          <p v-if="copyStatus" class="copy-status muted" role="status">{{ copyStatus }}</p>
+        </div>
       </section>
     </div>
 
