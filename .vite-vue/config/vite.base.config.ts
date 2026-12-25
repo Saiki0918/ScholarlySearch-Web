@@ -6,7 +6,7 @@ import crypto from 'crypto'
 
 import type { UserConfig } from 'vite'
 
-const projectName: string = 'front-frame'
+const projectName: string = 'scholar-search'
 export const ENVPREFIX = ['NODE_', 'VITE_']
 
 // 显式标注导出类型，避免声明依赖本机的 pnpm 包路径。

@@ -67,6 +67,27 @@ export interface JournalSearchResult extends PageResult<JournalListItem> {
   matchMode: 'semantic' | 'exact' | null
 }
 
+export interface JournalDetail extends JournalListItem {
+  publisher: string | null
+  country: string | null
+  sourceUrl: string | null
+  detailUrl: string | null
+  scimagoSourceId: string | null
+  scimagoYear: number | null
+  scimagoAreas: string[] | null
+  scimagoCategories: { name: string; quartile: string }[] | null
+  citeScore: number | null
+  sjr: number | null
+  jcrYear: number | null
+  ccf: { rating: string; field: string; version: string; sourceUrl: string | null }[]
+  jcrPartitions: {
+    jcrYear: number
+    category: string
+    quartile: string | null
+    sourceUrl: string | null
+  }[]
+}
+
 export interface JournalDirectionsResult {
   items: { name: string; count: number }[]
 }
@@ -92,5 +113,18 @@ export function getJournalDirections(major?: string, options: ManageRequestOptio
     url: '/api/journals/directions',
     method: 'get',
     params: { major },
+  })
+}
+
+export function getJournalDetail(
+  id: number,
+  jcrYear: number | null,
+  options: ManageRequestOptions = {},
+) {
+  return requestManage<JournalDetail>({
+    ...options,
+    url: '/api/journals/detail',
+    method: 'get',
+    params: { id, jcrYear },
   })
 }

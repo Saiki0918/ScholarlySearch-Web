@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title><%= title %></title>
+    <title>ScholarSearch · 学术检索</title>
     <link rel="icon" href="./src/assets/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="keywords" content="<%= keywords %>" />
@@ -189,10 +189,20 @@
         content: '';
       }
 
-      .logo-core img {
-        width: 62px;
-        height: 62px;
-        filter: drop-shadow(0 8px 14px rgb(242 184 27 / 18%));
+      .loading-book {
+        position: relative;
+        width: 42px;
+        height: 35px;
+        border: 3px solid #635092;
+        border-radius: 5px;
+      }
+
+      .loading-book::before {
+        position: absolute;
+        inset: 0 auto 0 50%;
+        width: 2px;
+        background: #635092;
+        content: '';
       }
 
       .loading-title {
@@ -264,11 +274,22 @@
         animation: progress-scan 1.65s ease-in-out infinite;
       }
 
-      .loading-label {
-        margin-top: 13px;
-        color: #a0a8b5;
-        font-size: 10px;
-        letter-spacing: 1.8px;
+      .loading-failed :is(.loader-orbit, .loading-status, .loading-progress) {
+        display: none;
+      }
+
+      .loading-help {
+        margin: 10px 16px 0;
+        color: #53576a;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .loading-help a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #635092;
+        text-underline-offset: 3px;
       }
 
       @keyframes scan-rotate {
@@ -368,13 +389,13 @@
             <div class="particle-orbit particle-orbit--second"><i class="particle"></i></div>
             <div class="particle-orbit particle-orbit--third"><i class="particle"></i></div>
             <div class="logo-core">
-              <img src="./src/assets/svg/logo.svg" alt="" />
+              <span class="loading-book"></span>
             </div>
           </div>
 
-          <h1 class="loading-title"><%= title %></h1>
+          <h1 class="loading-title">ScholarSearch</h1>
           <div class="loading-status">
-            <span>&#31995;&#32479;&#36164;&#28304;&#21152;&#36733;&#20013;</span>
+            <span>正在加载检索页面</span>
             <span class="loading-dots">
               <i></i>
               <i></i>
@@ -382,10 +403,46 @@
             </span>
           </div>
           <div class="loading-progress"></div>
-          <div class="loading-label">INITIALIZING APPLICATION</div>
+          <div class="loading-help" hidden>
+            检索页面未能加载。
+            <br />
+            <a href="http://127.0.0.1:8080/">打开本地 ScholarSearch</a>
+          </div>
         </section>
       </div>
     </div>
     <script type="module" src="./src/main.ts"></script>
+    <script>
+      // 源码预览指向开发服务，网页加载失败时提供重新加载入口。
+      const sourcePreview =
+        location.protocol === 'file:' ||
+        (document.querySelector('script[src="./src/main.ts"]') &&
+          !document.querySelector('script[src$="/@vite/client"]'))
+
+      function showStartupHelp() {
+        const screen = document.querySelector('.loading-screen')
+        if (!screen) return
+        const help = screen.querySelector('.loading-help')
+        if (!sourcePreview) {
+          const link = help.querySelector('a')
+          link.href = location.href
+          link.textContent = '重新加载 ScholarSearch'
+        }
+        screen.classList.add('loading-failed')
+        help.hidden = false
+      }
+
+      if (sourcePreview) showStartupHelp()
+      window.addEventListener(
+        'error',
+        event => {
+          if (event instanceof ErrorEvent || event.target instanceof HTMLScriptElement) {
+            showStartupHelp()
+          }
+        },
+        true,
+      )
+      window.setTimeout(showStartupHelp, 20000)
+    </script>
   </body>
 </html>
