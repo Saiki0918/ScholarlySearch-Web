@@ -7,13 +7,21 @@
           <span>{{ appName }}</span>
         </a>
         <div class="top-actions">
-          <button class="quiet-button" type="button" @click="overlay = { type: 'history' }">
+          <button
+            class="quiet-button"
+            type="button"
+            aria-label="检索历史"
+            @click="overlay = { type: 'history' }">
             <IconGlyph name="history" />
-            检索历史
+            <span class="top-action-text">检索历史</span>
           </button>
-          <button class="quiet-button" type="button" @click="overlay = { type: 'saved' }">
+          <button
+            class="quiet-button"
+            type="button"
+            :aria-label="saved.length ? '我的收藏，' + saved.length + ' 条' : '我的收藏'"
+            @click="overlay = { type: 'saved' }">
             <IconGlyph name="bookmark" />
-            我的收藏
+            <span class="top-action-text">我的收藏</span>
             <span v-if="saved.length" class="key-number">{{ saved.length }}</span>
           </button>
           <button
@@ -29,7 +37,7 @@
       </div>
     </header>
 
-    <main class="page-width workspace">
+    <main class="page-width workspace" :class="{ 'workspace--venue': mode === 'venue' }">
       <nav class="search-nav" aria-label="检索范围">
         <button type="button" :aria-pressed="mode === 'venue'" @click="selectMode('venue')">
           <IconGlyph name="library-big" />
@@ -98,23 +106,20 @@
       </section>
 
       <div v-show="mode === 'venue'">
-        <nav class="mobile-index" aria-label="跳转到目录">
-          <button type="button" @click="goToCatalog('journal')">
-            期刊
-            <IconGlyph name="arrow-down" />
-          </button>
-          <button type="button" @click="goToCatalog('conference')">
-            会议
-            <IconGlyph name="arrow-down" />
-          </button>
-        </nav>
-        <div class="catalogs" :style="{ '--venue-rows': venueRowCount }">
+        <div
+          class="catalogs"
+          :data-expanded="expandedVenue"
+          :style="{ '--venue-rows': venueRowCount }">
           <JournalPanel
             ref="journalPanel"
+            :expanded="expandedVenue === 'journal'"
+            @toggle-expanded="toggleVenueCatalog('journal')"
             @detail="showJournal"
             @searched="record({ type: 'journal', params: $event })" />
           <ConferencePanel
             ref="conferencePanel"
+            :expanded="expandedVenue === 'conference'"
+            @toggle-expanded="toggleVenueCatalog('conference')"
             @detail="showConference"
             @searched="record({ type: 'conference', params: $event })" />
         </div>
@@ -417,6 +422,7 @@ const venueRowCount = computed(() =>
 const paperResults = ref<InstanceType<typeof PaperResults> | null>(null)
 const paperDetail = ref<InstanceType<typeof PaperDetail> | null>(null)
 const mode = ref<Mode>('venue')
+const expandedVenue = ref<'journal' | 'conference'>()
 const venueInput = ref('')
 const paperInput = ref('')
 const venueKeyword = ref('')
@@ -572,11 +578,13 @@ function toggleTheme() {
   writeSearchSetting('search-theme', dark.value ? 'dark' : 'light')
 }
 
-function goToCatalog(kind: 'journal' | 'conference') {
-  document.getElementById(kind + '-heading')?.scrollIntoView({ block: 'start' })
+function toggleVenueCatalog(kind: 'journal' | 'conference') {
+  expandedVenue.value = expandedVenue.value === kind ? undefined : kind
 }
 
 function runTopic(keyword: string): SearchEvent {
+  // 联合检索展示两类结果，各目录保留原本应用的筛选条件。
+  expandedVenue.value = undefined
   venueInput.value = keyword
   venueKeyword.value = keyword
   const journal = journalPanel.value?.searchTopic(keyword)
@@ -645,6 +653,7 @@ function replay(search: SearchEvent) {
     return
   }
   selectMode('venue')
+  expandedVenue.value = undefined
   if (search.type === 'topic') {
     venueInput.value = search.q
     venueKeyword.value = search.q

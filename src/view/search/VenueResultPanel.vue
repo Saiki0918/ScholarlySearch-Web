@@ -1,23 +1,65 @@
 <template>
   <section
     :class="['catalog catalog--venue', 'catalog--' + kind]"
-    :aria-labelledby="kind + '-heading'">
+    :data-expanded="expanded ? '' : undefined"
+    :aria-label="title">
+    <button
+      v-if="!expanded"
+      ref="entryButton"
+      class="catalog-entry"
+      type="button"
+      :aria-label="'查看全部' + title"
+      :aria-describedby="kind + '-entry-count'"
+      :aria-controls="kind + '-results'"
+      aria-expanded="false"
+      @click="toggleExpanded">
+      <span class="catalog-entry-copy">
+        <span class="catalog-entry-title">{{ title }}</span>
+        <span :id="kind + '-entry-count'" class="catalog-entry-count">
+          <span v-if="busy || error" class="catalog-entry-status">
+            <IconGlyph v-if="busy" name="loader-circle" class="loading-icon" />
+            {{ busy ? '正在查询…' : '查询失败' }}
+          </span>
+          <template v-else>
+            <strong>{{ formattedTotal }}</strong>
+            <span>{{ unit }}</span>
+          </template>
+        </span>
+        <span class="catalog-entry-action">
+          查看全部
+          <IconGlyph name="arrow-right" />
+        </span>
+      </span>
+      <span class="catalog-entry-art" aria-hidden="true">
+        <span class="catalog-entry-cover"><IconGlyph :name="catalogIcon" /></span>
+      </span>
+    </button>
     <header class="catalog-header">
       <div class="catalog-heading">
         <span class="catalog-icon">
-          <IconGlyph :name="kind === 'journal' ? 'book-open-text' : 'calendar-days'" />
+          <IconGlyph :name="catalogIcon" />
         </span>
         <h2 :id="kind + '-heading'">{{ title }}</h2>
         <p class="catalog-count" role="status">
-          <strong>{{ busy ? '…' : (total?.toLocaleString('zh-CN') ?? '—') }}</strong>
-          {{ kind === 'journal' ? '本' : '场' }}
+          <strong>{{ busy ? '…' : formattedTotal }}</strong>
+          {{ unit }}
         </p>
       </div>
       <slot name="sort" />
+      <button
+        v-if="expanded"
+        ref="backButton"
+        class="quiet-button catalog-view-toggle"
+        type="button"
+        aria-label="返回期刊与会议总览"
+        @click="toggleExpanded">
+        <IconGlyph name="arrow-left" />
+        返回总览
+      </button>
     </header>
     <slot name="filters" />
     <slot name="matched" />
-    <div class="result-list" :aria-busy="busy">
+    <div :id="kind + '-results'" class="result-list" :aria-busy="busy">
       <p v-if="busy" class="panel-message" role="status">
         <IconGlyph name="loader-circle" class="loading-icon" />
         正在查询…
@@ -58,11 +100,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import IconGlyph from './IconGlyph.vue'
 
 const props = defineProps<{
   kind: 'journal' | 'conference'
+  expanded: boolean
   busy: boolean
   error: string
   total: number | null
@@ -70,7 +113,21 @@ const props = defineProps<{
   pages: number
   note: string
 }>()
-const emit = defineEmits<{ retry: []; page: [page: number] }>()
+const emit = defineEmits<{ retry: []; page: [page: number]; toggleExpanded: [] }>()
 
-const title = computed(() => (props.kind === 'journal' ? '期刊' : '会议'))
+const isJournal = computed(() => props.kind === 'journal')
+const title = computed(() => (isJournal.value ? '期刊' : '会议'))
+const unit = computed(() => (isJournal.value ? '本' : '场'))
+const catalogIcon = computed(() => (isJournal.value ? 'book-open-text' : 'calendar-days'))
+const formattedTotal = computed(() => props.total?.toLocaleString('zh-CN') ?? '—')
+const entryButton = ref<HTMLButtonElement | null>(null)
+const backButton = ref<HTMLButtonElement | null>(null)
+
+async function toggleExpanded() {
+  emit('toggleExpanded')
+  // 窄屏入口和返回按钮互相替换，切换后把焦点交给当前按钮。
+  await nextTick()
+  const nextButton = props.expanded ? backButton.value : entryButton.value
+  nextButton?.focus()
+}
 </script>

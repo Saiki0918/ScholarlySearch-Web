@@ -1,6 +1,7 @@
 <template>
   <VenueResultPanel
     kind="conference"
+    :expanded="expanded"
     :busy="busy"
     :error="error"
     :total="result?.total ?? null"
@@ -8,6 +9,7 @@
     :pages="result ? Math.ceil(result.total / result.pageSize) : 0"
     :note="result ? '投稿时间为北京时间' : ''"
     @retry="retry"
+    @toggle-expanded="emit('toggleExpanded')"
     @page="find">
     <template #sort>
       <label class="sort-field select-control">
@@ -133,9 +135,11 @@ import { useVenueSearch } from './useVenueSearch'
 import VenueResultCard from './VenueResultCard.vue'
 import VenueResultPanel from './VenueResultPanel.vue'
 
+defineProps<{ expanded: boolean }>()
 const emit = defineEmits<{
   detail: [item: ConferenceListItem]
   searched: [params: ConferenceSearchParams]
+  toggleExpanded: []
 }>()
 
 const ratings: ConferenceRating[] = ['A', 'B', 'C']

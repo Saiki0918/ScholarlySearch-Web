@@ -1,6 +1,7 @@
 <template>
   <VenueResultPanel
     kind="journal"
+    :expanded="expanded"
     :busy="busy"
     :error="error"
     :total="result?.total ?? null"
@@ -8,6 +9,7 @@
     :pages="result ? Math.ceil(result.total / result.pageSize) : 0"
     :note="result?.jcrYear ? 'JCR ' + result.jcrYear + ' 年度' : ''"
     @retry="retry"
+    @toggle-expanded="emit('toggleExpanded')"
     @page="find">
     <template #sort>
       <label class="sort-field select-control">
@@ -196,9 +198,11 @@ import { useVenueSearch } from './useVenueSearch'
 import VenueResultCard from './VenueResultCard.vue'
 import VenueResultPanel from './VenueResultPanel.vue'
 
+defineProps<{ expanded: boolean }>()
 const emit = defineEmits<{
   detail: [item: JournalListItem, jcrYear: number | null]
   searched: [params: JournalSearchParams]
+  toggleExpanded: []
 }>()
 
 const quartiles: JcrQuartile[] = ['Q1', 'Q2', 'Q3', 'Q4']
