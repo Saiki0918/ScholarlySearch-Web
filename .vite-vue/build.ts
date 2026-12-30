@@ -9,25 +9,23 @@ import myConfig from '../vite.my.config.ts'
 import { mergeObject } from '../src/utils//mergeOptions.ts'
 
 import viteCompression from 'vite-plugin-compression'
-type Algorithm = 'gzip' | 'brotliCompress' | 'deflate' | 'deflateRaw'
-// https://github.com/vbenjs/vite-plugin-compression
-const COMPRESSEXT = {
-  gzip: '.gz',
-  brotli: '.br',
-}
+// 环境变量使用 brotli，压缩插件需要 Node zlib 的方法名。
+const compressOptions = {
+  gzip: { algorithm: 'gzip', ext: '.gz' },
+  brotli: { algorithm: 'brotliCompress', ext: '.br' },
+} as const
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), ENVPREFIX)
 function compressPlugin() {
   const algorithm = env?.VITE_BUILD_COMPRESS?.split(',') ?? ['gzip', 'brotli']
   const compressPlugins: any[] = []
   algorithm.forEach(algorithm => {
-    if (Object.hasOwn(COMPRESSEXT, algorithm)) {
+    if (algorithm === 'gzip' || algorithm === 'brotli') {
       const option = {
         verbose: true,
         filter: /\.(js|mjs|json|css|html)$/i,
         disable: false,
         threshold: 10240, // 对大于 10KB 的文件压缩
-        algorithm: algorithm as Algorithm, // @ts-ignore
-        ext: COMPRESSEXT[algorithm],
+        ...compressOptions[algorithm],
         deleteOriginFile: false,
       }
       compressPlugins.push(viteCompression(option))

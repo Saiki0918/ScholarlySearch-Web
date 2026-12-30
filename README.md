@@ -1,10 +1,6 @@
-# Front-frame
+# ScholarSearch 前端
 
-`front-frame` 是一个基于 Vue 3、Vite、TypeScript 和 Element Plus 的前端基础框架。项目内置了路由、状态管理、请求封装、样式体系、代码规范、提交校验和构建预览等基础能力，适合作为中后台、前台门户或桌面端 Web 应用的启动模板。
-目前还未有页面布局，未来将基于此框架，衍生出中后台架构、前台架构、桌面应用架构。
-现在已支持：
-
-- 浏览器插件模板[extensions-frame](http://47.99.69.72:28419/yyj2025/extensions-frame)
+首页支持期刊与会议联合检索、分栏筛选和分页、期刊指标与学科分区、会议投稿日程和检索历史。
 
 ## 技术栈
 
@@ -45,6 +41,8 @@ pnpm i --registry=https://registry.npmmirror.com
 ```bash
 npm run dev
 ```
+
+本地前端默认使用 [8080 端口](http://127.0.0.1:8080/)，通过 `/proxy` 访问运行在 5001 端口的 Flask 后端。
 
 ## 常用命令
 
