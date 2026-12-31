@@ -6,36 +6,41 @@
           <IconGlyph name="chart-column-increasing" />
           期刊影响因子
           <span class="metric-unit">IF</span>
+          <JournalMetricHelp
+            label="期刊影响因子"
+            description="某一年中，该刊前两年发表的内容获得的引用次数，除以这两年发表的可引用文献数。" />
         </dt>
         <dd class="metric-value">{{ item.impactFactor ?? '—' }}</dd>
-        <dd class="metric-note">LetPub</dd>
       </div>
       <div>
         <dt>
           <IconGlyph name="database" />
           收录信息
+          <JournalMetricHelp
+            label="收录信息"
+            description="显示收录该期刊的文献索引。SCI、SCIE 等标签分别对应不同的收录类别。" />
         </dt>
-        <template v-if="item.indexes?.length">
-          <dd>
-            <ul class="badge-set journal-indexes">
-              <li v-for="index in item.indexes" :key="index">
-                <MetadataPill tone="success" class="journal-index-tag">
-                  <strong>{{ index }}</strong>
-                  <span v-if="indexLabels[index.toUpperCase()]">
-                    {{ indexLabels[index.toUpperCase()] }}
-                  </span>
-                </MetadataPill>
-              </li>
-            </ul>
-          </dd>
-          <dd class="metric-note">来源：LetPub</dd>
-        </template>
+        <dd v-if="item.indexes?.length">
+          <ul class="badge-set journal-indexes">
+            <li v-for="index in item.indexes" :key="index">
+              <MetadataPill tone="success" class="journal-index-tag">
+                <strong>{{ index }}</strong>
+                <span v-if="indexLabels[index.toUpperCase()]">
+                  {{ indexLabels[index.toUpperCase()] }}
+                </span>
+              </MetadataPill>
+            </li>
+          </ul>
+        </dd>
         <dd v-else class="metric-note journal-indexes">暂无收录数据</dd>
       </div>
       <div v-if="item.ccf.length">
         <dt>
           <IconGlyph name="tag" />
           CCF 推荐期刊
+          <JournalMetricHelp
+            label="CCF 推荐期刊"
+            description="计算机领域的期刊推荐等级，分为 A、B、C。等级对应所列的专业领域与目录版本。" />
         </dt>
         <dd class="metric-value journal-ccf">{{ ccfRatings }}</dd>
         <dd v-for="entry in item.ccf" :key="entry.field + entry.rating" class="metric-note">
@@ -44,105 +49,99 @@
       </div>
     </dl>
 
-    <div class="journal-information">
-      <section class="detail-section">
-        <h3>学科领域</h3>
-        <dl v-if="subjects.size || item.scimagoAreas?.length" class="journal-subjects">
-          <div v-if="subjects.size" class="journal-info-card">
-            <dt>
-              <IconGlyph name="tag" />
-              LetPub 学科分类
+    <section class="detail-section">
+      <h3>基本信息</h3>
+      <div class="journal-info-card">
+        <dl
+          v-if="item.issns?.length || item.publisher || item.country || item.oaType"
+          class="journal-basics">
+          <div v-if="item.issns?.length">
+            <dt class="journal-info-label">
+              <IconGlyph name="hash" />
+              ISSN：
             </dt>
-            <dd>
-              <ul class="subject-groups">
-                <li v-for="[major, minors] in subjects" :key="major">
-                  <div v-if="major" class="subject-entry">
-                    <span>大类：</span>
-                    <strong>{{ major }}</strong>
-                  </div>
-                  <div v-if="minors.size" class="subject-entry">
-                    <span>小类：</span>
-                    <ul class="badge-set">
-                      <li v-for="minor in minors" :key="minor">
-                        <MetadataPill tone="accent">{{ minor }}</MetadataPill>
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
+            <dd class="badge-set">
+              <button
+                v-for="issn in item.issns"
+                :key="issn"
+                class="metadata-pill copy-issn"
+                type="button"
+                :aria-label="'复制 ISSN ' + issn"
+                @click="copyIssn(issn)">
+                {{ issn }}
+                <IconGlyph :name="copied === issn ? 'check' : 'copy'" />
+              </button>
             </dd>
           </div>
-          <div v-if="item.scimagoAreas?.length" class="journal-info-card">
-            <dt>
-              <IconGlyph name="tag" />
-              SCImago 学科大类
+          <div v-if="item.publisher">
+            <dt class="journal-info-label">
+              <IconGlyph name="building" />
+              出版商：
+            </dt>
+            <dd>{{ item.publisher }}</dd>
+          </div>
+          <div v-if="item.country">
+            <dt class="journal-info-label">
+              <IconGlyph name="globe" />
+              国家 / 地区：
+            </dt>
+            <dd>{{ item.country }}</dd>
+          </div>
+          <div v-if="item.oaType">
+            <dt class="journal-info-label">
+              <IconGlyph name="lock-open" />
+              开放获取：
             </dt>
             <dd>
-              <ul class="badge-set">
-                <li v-for="area in item.scimagoAreas" :key="area">
-                  <MetadataPill tone="neutral">{{ area }}</MetadataPill>
-                </li>
-              </ul>
+              <MetadataPill tone="neutral">{{ journalAccessLabels[item.oaType] }}</MetadataPill>
             </dd>
           </div>
         </dl>
-        <p v-else class="muted">暂无学科分类。</p>
-      </section>
-      <section class="detail-section">
-        <h3>基本信息</h3>
-        <div class="journal-info-card">
-          <dl
-            v-if="item.issns?.length || item.publisher || item.country || item.oaType"
-            class="journal-basics">
-            <div v-if="item.issns?.length">
-              <dt>ISSN：</dt>
-              <dd class="badge-set">
-                <button
-                  v-for="issn in item.issns"
-                  :key="issn"
-                  class="metadata-pill copy-issn"
-                  type="button"
-                  :aria-label="'复制 ISSN ' + issn"
-                  @click="copyIssn(issn)">
-                  {{ issn }}
-                  <IconGlyph :name="copied === issn ? 'check' : 'copy'" />
-                </button>
-              </dd>
-            </div>
-            <div v-if="item.publisher">
-              <dt>出版商：</dt>
-              <dd class="journal-basic-value">
-                {{ item.publisher }}
-                <span v-if="item.scimagoSourceId" class="journal-basic-source">SCImago</span>
-              </dd>
-            </div>
-            <div v-if="item.country">
-              <dt>国家 / 地区：</dt>
-              <dd class="journal-basic-value">
-                {{ item.country }}
-                <span v-if="item.scimagoSourceId" class="journal-basic-source">SCImago</span>
-              </dd>
-            </div>
-            <div v-if="item.oaType">
-              <dt>开放获取：</dt>
-              <dd>
-                <MetadataPill tone="neutral">{{ journalAccessLabels[item.oaType] }}</MetadataPill>
-              </dd>
-            </div>
-          </dl>
-          <p v-else class="muted">暂无基本信息。</p>
-          <p v-if="copyStatus" class="copy-status muted" role="status">{{ copyStatus }}</p>
-        </div>
-      </section>
-    </div>
+        <p v-if="copyStatus" class="copy-status muted" role="status">{{ copyStatus }}</p>
+        <dl class="journal-classification">
+          <dt class="journal-info-label">
+            <IconGlyph name="tag" />
+            学科领域
+          </dt>
+          <dd>
+            <ul v-if="subjects.size" class="journal-subjects">
+              <li v-for="[major, minors] in subjects" :key="major">
+                <dl class="journal-subject-group">
+                  <div v-if="major" class="journal-subject-field">
+                    <dt>大类</dt>
+                    <dd>
+                      <MetadataPill tone="accent">{{ major }}</MetadataPill>
+                    </dd>
+                  </div>
+                  <div v-if="minors.size" class="journal-subject-field">
+                    <dt>小类</dt>
+                    <dd>
+                      <ul class="badge-set journal-subject-minors">
+                        <li v-for="minor in minors" :key="minor">
+                          <MetadataPill tone="accent">{{ minor }}</MetadataPill>
+                        </li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            </ul>
+            <p v-else class="journal-subject-empty muted">暂无学科分类。</p>
+          </dd>
+        </dl>
+      </div>
+    </section>
 
     <section v-if="metrics.length" class="detail-section journal-other-metrics">
       <h3>其他期刊指标</h3>
       <dl class="journal-metrics">
         <div v-for="metric in metrics" :key="metric.label">
-          <dt>{{ metric.label }}</dt>
+          <dt>
+            {{ metric.label }}
+            <JournalMetricHelp :label="metric.label" :description="metric.description" />
+          </dt>
           <dd class="metric-value">{{ metric.value }}</dd>
-          <dd class="metric-note">{{ metric.note }}</dd>
+          <dd v-if="metric.year" class="metric-note">{{ metric.year }} 年度</dd>
         </div>
       </dl>
     </section>
@@ -202,6 +201,7 @@
 import { computed, ref } from 'vue'
 import type { JournalDetail } from '@/api/interface/journal'
 import IconGlyph from './IconGlyph.vue'
+import JournalMetricHelp from './JournalMetricHelp.vue'
 import MetadataPill from './MetadataPill.vue'
 import { journalAccessLabels } from './presentation'
 
@@ -237,21 +237,28 @@ const subjects = computed(() => {
 const metrics = computed(() => {
   const item = props.item
   return [
-    { label: 'CiteScore', value: item.citeScore, note: 'LetPub' },
+    {
+      label: 'CiteScore',
+      value: item.citeScore,
+      description: '该刊四年内发表的纳入统计文献，在同一四年间平均获得的引用次数。',
+    },
     {
       label: 'SJR',
       value: item.sjr,
-      note: item.scimagoYear ? 'SCImago · ' + item.scimagoYear : 'SCImago',
+      year: item.scimagoYear,
+      description: '衡量期刊的引用影响力。计算时会根据引用来源期刊的影响力，为引用赋予不同权重。',
     },
     {
       label: 'JCR 分区',
       value: item.jcrQuartiles.join(' / '),
-      note: item.jcrYear ? item.jcrYear + ' 年度' : 'JCR',
+      year: item.jcrYear,
+      description:
+        '按期刊影响因子在学科内的排名划分为 Q1 至 Q4，Q1 为最高分区。同一期刊在不同学科中可能有不同分区。',
     },
     {
-      label: 'LetPub 新锐分区',
+      label: '新锐分区',
       value: item.letpubPartition ? item.letpubPartition + ' 区' : null,
-      note: '新锐期刊分区表',
+      description: '新锐期刊分区体系中的期刊等级，从 1 区到 4 区，1 区为最高分区。',
     },
   ].filter(metric => metric.value !== null && metric.value !== '')
 })

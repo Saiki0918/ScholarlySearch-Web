@@ -6,6 +6,7 @@
 import ArrowLeft from '~icons/lucide/arrow-left'
 import ArrowRight from '~icons/lucide/arrow-right'
 import BookOpenText from '~icons/lucide/book-open-text'
+import Building from '~icons/lucide/building'
 import CalendarDays from '~icons/lucide/calendar-days'
 import ChartColumnIncreasing from '~icons/lucide/chart-column-increasing'
 import Check from '~icons/lucide/check'
@@ -17,10 +18,14 @@ import CircleDot from '~icons/lucide/circle-dot'
 import Copy from '~icons/lucide/copy'
 import Database from '~icons/lucide/database'
 import ExternalLink from '~icons/lucide/external-link'
+import Globe from '~icons/lucide/globe'
+import Hash from '~icons/lucide/hash'
 import History from '~icons/lucide/history'
+import Info from '~icons/lucide/info'
 import LibraryBig from '~icons/lucide/library-big'
 import ListFilter from '~icons/lucide/list-filter'
 import LoaderCircle from '~icons/lucide/loader-circle'
+import LockOpen from '~icons/lucide/lock-open'
 import Moon from '~icons/lucide/moon'
 import RefreshCw from '~icons/lucide/refresh-cw'
 import RotateCcw from '~icons/lucide/rotate-ccw'
@@ -35,6 +40,7 @@ const icons = {
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
   'book-open-text': BookOpenText,
+  building: Building,
   'calendar-days': CalendarDays,
   'chart-column-increasing': ChartColumnIncreasing,
   check: Check,
@@ -46,10 +52,14 @@ const icons = {
   copy: Copy,
   database: Database,
   'external-link': ExternalLink,
+  globe: Globe,
+  hash: Hash,
   history: History,
+  info: Info,
   'library-big': LibraryBig,
   'list-filter': ListFilter,
   'loader-circle': LoaderCircle,
+  'lock-open': LockOpen,
   moon: Moon,
   'refresh-cw': RefreshCw,
   'rotate-ccw': RotateCcw,

@@ -327,7 +327,6 @@
   .conference-facts dt,
   .journal-summary dt,
   .journal-metrics dt,
-  .journal-basics dt,
   .metric-note,
   .schedule-sync {
     color: var(--muted);
@@ -335,7 +334,6 @@
   }
 
   .journal-summary,
-  .journal-information,
   .journal-metrics,
   .conference-facts {
     display: grid;
@@ -365,22 +363,70 @@
     border-inline-start: 1px solid var(--rule);
   }
 
-  .journal-summary dt {
+  .journal-summary dt,
+  .journal-metrics dt {
     display: flex;
     align-items: center;
     gap: 6px;
+  }
+
+  .journal-summary dt {
     color: var(--ink);
     font-size: 13px;
     font-weight: 600;
   }
 
-  .journal-summary dt .ui-icon {
+  .journal-info-label > .ui-icon,
+  .journal-summary dt > .ui-icon {
     color: var(--accent);
   }
 
   .metric-unit {
     color: var(--accent);
     font-family: var(--mono);
+  }
+
+  .journal-metric-help {
+    --icon-size: 15px;
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--accent);
+    background: transparent;
+    cursor: help;
+  }
+
+  .journal-metric-help:where(:hover, :focus-visible, [aria-describedby]) {
+    border-color: color-mix(in srgb, var(--accent) 24%, var(--rule));
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  }
+
+  .journal-metric-tooltip {
+    --el-bg-color-overlay: var(--surface);
+    --el-border-color-light: color-mix(in srgb, var(--accent) 28%, var(--rule));
+    --el-popper-border-radius: 8px;
+
+    width: max-content;
+    max-width: min(270px, calc(100vw - 48px));
+    padding: 8px 11px;
+    color: var(--ink);
+    box-shadow: 0 6px 20px var(--shadow);
+    font-size: 13px;
+    line-height: 1.55;
+    word-break: normal;
+  }
+
+  // 卡片滚出弹窗正文时，隐藏仍附着在卡片上的提示。
+  .journal-metric-tooltip[data-popper-reference-hidden='true'] {
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .metric-value {
@@ -417,24 +463,28 @@
     font-size: 16px;
   }
 
-  .journal-information {
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-    gap: 14px 28px;
-  }
-
   .journal-info-card {
     min-width: 0;
-    padding: 9px 12px;
+    padding: 8px 12px;
     border: 1px solid var(--rule);
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--detail-wash);
   }
 
-  .journal-basics > div {
+  .journal-basics {
     display: grid;
-    grid-template-columns: 90px minmax(0, 1fr);
-    align-items: baseline;
-    gap: 9px;
+    column-gap: 24px;
+  }
+
+  .journal-basics > div,
+  .journal-classification {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .journal-basics > div {
+    align-items: center;
     min-height: 36px;
     padding-block: 6px;
   }
@@ -443,20 +493,15 @@
     border-block-start: 1px solid var(--rule);
   }
 
-  .journal-basics dt {
-    font-weight: 600;
-  }
+  .journal-info-label {
+    --icon-size: 15px;
 
-  .journal-basic-value {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 8px;
-  }
-
-  .journal-basic-source {
+    align-items: center;
+    gap: 6px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .copy-issn:hover {
@@ -465,8 +510,22 @@
   }
 
   .copy-status {
-    padding-top: 4px;
+    padding-bottom: 8px;
     font-size: 12px;
+  }
+
+  .journal-classification {
+    align-items: start;
+    padding-block: 6px;
+  }
+
+  // 只有上方存在基本字段时，才在学科领域之前显示分隔线。
+  .journal-basics ~ .journal-classification {
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .journal-classification > .journal-info-label {
+    min-height: 30px;
   }
 
   .journal-subjects {
@@ -474,47 +533,46 @@
     gap: 8px;
   }
 
-  .journal-subjects dt {
-    --icon-size: 14px;
-
+  // 每个大类及其小类放在同一组，窄屏时小类标签可在组内换行。
+  .journal-subject-group {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 700;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 7px 14px;
   }
 
-  .journal-subjects dd {
-    margin-top: 6px;
+  .journal-subject-field {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .journal-subject-field > dt {
+    padding-block: 4px;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  .journal-subject-minors {
+    gap: 5px;
   }
 
   .journal-subjects .metadata-pill {
-    min-height: 25px;
-    font-size: 12px;
+    min-height: 30px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--surface);
+    font-size: 14px;
   }
 
-  .subject-groups {
-    display: grid;
-    gap: 6px;
-  }
-
-  .subject-groups > :where(li + li) {
-    padding-top: 6px;
-    border-top: 1px solid var(--rule);
-  }
-
-  .subject-entry {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: baseline;
-    gap: 6px;
-    min-height: 24px;
+  .journal-subject-empty {
+    padding-block: 4px;
     font-size: 13px;
-  }
-
-  .subject-entry > span {
-    color: var(--muted);
   }
 
   .journal-other-metrics {
@@ -682,14 +740,26 @@
     color: var(--accent);
   }
 
+  @media (width > 620px) {
+    .journal-basics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    // 第二个字段在首行，分隔线从第二行开始。
+    .journal-basics > :where(div:nth-child(2)) {
+      border-block-start: 0;
+    }
+  }
+
   @media (width <= 620px) {
     .result-card-list {
       gap: 8px;
       padding: 8px;
     }
 
-    .journal-information {
+    .journal-classification {
       grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
     }
 
     .journal-metrics {

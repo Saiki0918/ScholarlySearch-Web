@@ -48,7 +48,7 @@
               <input v-model="draft.issn" placeholder="0000-0000" maxlength="32" />
             </label>
             <label class="field select-control">
-              <span>LetPub 大类</span>
+              <span>大类</span>
               <select v-model="draft.major" @change="changeMajor">
                 <option value="">不限</option>
                 <option v-for="item in majors" :key="item.name" :value="item.name">
@@ -57,7 +57,7 @@
               </select>
             </label>
             <label class="field select-control">
-              <span>LetPub 小类</span>
+              <span>小类</span>
               <select v-model="draft.minor" :disabled="!draft.major || !minors.length">
                 <option value="">{{ draft.major ? '不限' : '先选大类' }}</option>
                 <option v-for="item in minors" :key="item.name" :value="item.name">
@@ -106,7 +106,7 @@
               </select>
             </label>
             <label class="field select-control">
-              <span>LetPub 新锐分区</span>
+              <span>新锐分区</span>
               <select v-model="draft.letpubPartition">
                 <option value="">不限</option>
                 <option v-for="value in 4" :key="value" :value="value">{{ value }} 区</option>
