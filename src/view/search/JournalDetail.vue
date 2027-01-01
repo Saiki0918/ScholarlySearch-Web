@@ -61,16 +61,17 @@
               ISSN：
             </dt>
             <dd class="badge-set">
-              <button
+              <MetadataPill
                 v-for="issn in item.issns"
                 :key="issn"
-                class="metadata-pill copy-issn"
+                as="button"
+                class="copy-issn"
                 type="button"
                 :aria-label="'复制 ISSN ' + issn"
                 @click="copyIssn(issn)">
                 {{ issn }}
                 <IconGlyph :name="copied === issn ? 'check' : 'copy'" />
-              </button>
+              </MetadataPill>
             </dd>
           </div>
           <div v-if="item.publisher">
@@ -200,9 +201,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { JournalDetail } from '@/api/interface/journal'
+import MetadataPill from '@/components/MetadataPill/index.vue'
 import IconGlyph from './IconGlyph.vue'
 import JournalMetricHelp from './JournalMetricHelp.vue'
-import MetadataPill from './MetadataPill.vue'
 import { journalAccessLabels } from './presentation'
 
 const props = defineProps<{ item: JournalDetail }>()

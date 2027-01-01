@@ -12,75 +12,65 @@
     @toggle-expanded="emit('toggleExpanded')"
     @page="find">
     <template #sort>
-      <label class="sort-field select-control">
+      <div class="sort-field">
         <span>排序</span>
-        <select v-model="sort" aria-label="会议排序" @change="find()">
-          <option value="deadline">
-            {{ keyword && !appliedField ? '相关性 / 日程' : '日程优先' }}
-          </option>
-          <option value="name">简称 A–Z</option>
-        </select>
-      </label>
+        <VenueSelect v-model="sort" label="会议排序" tone="conference" @change="find()">
+          <ElOption
+            value="deadline"
+            :label="keyword && !appliedField ? '相关性 / 日程' : '日程优先'" />
+          <ElOption value="name" label="简称 A–Z" />
+        </VenueSelect>
+      </div>
     </template>
     <template #filters>
-      <form class="catalog-form" aria-label="会议筛选" @submit.prevent="apply">
+      <VenueFilterForm kind="会议" @apply="apply" @reset="reset">
         <div class="filter-row">
           <label class="field field--grow">
             <span>会名</span>
             <input v-model="draft.q" type="search" placeholder="会议全名或简称" maxlength="512" />
           </label>
-          <label class="field select-control">
+          <div class="field field--select">
             <span>CCF 等级</span>
-            <select v-model="draft.rating">
-              <option value="">不限</option>
-              <option v-for="rating in ratings" :key="rating" :value="rating">
-                {{ rating }} 类
-              </option>
-            </select>
-          </label>
-          <label class="field select-control">
+            <VenueSelect v-model="draft.rating" label="CCF 等级" tone="conference">
+              <ElOption value="" label="不限" />
+              <ElOption
+                v-for="rating in ratings"
+                :key="rating"
+                :value="rating"
+                :label="rating + ' 类'" />
+            </VenueSelect>
+          </div>
+          <div class="field field--select">
             <span>投稿 / 会期</span>
-            <select v-model="draft.status">
-              <option value="all">全部</option>
-              <option value="upcoming">未截止</option>
-              <option value="opening">待开会</option>
-              <option value="pending">待公布</option>
-              <option value="closed">已截止</option>
-            </select>
-          </label>
+            <VenueSelect v-model="draft.status" label="投稿 / 会期" tone="conference">
+              <ElOption value="all" label="全部" />
+              <ElOption value="upcoming" label="未截止" />
+              <ElOption value="opening" label="待开会" />
+              <ElOption value="pending" label="待公布" />
+              <ElOption value="closed" label="已截止" />
+            </VenueSelect>
+          </div>
         </div>
-        <details class="extra-settings">
-          <summary>
-            <IconGlyph name="chevron-down" class="disclosure-icon" />
-            更多筛选
-          </summary>
+        <template #advanced>
           <div class="extra-fields">
-            <label class="field select-control">
+            <div class="field field--select">
               <span>CCF 领域</span>
-              <select v-model="draft.field">
-                <option value="">不限</option>
-                <option v-for="(text, code) in fieldNames" :key="code" :value="code">
-                  {{ text }}
-                </option>
-              </select>
-            </label>
+              <VenueSelect v-model="draft.field" label="CCF 领域" tone="conference">
+                <ElOption value="" label="不限" />
+                <ElOption
+                  v-for="(text, code) in fieldNames"
+                  :key="code"
+                  :value="code"
+                  :label="text" />
+              </VenueSelect>
+            </div>
             <label class="field">
               <span>届次年份</span>
               <input v-model="draft.year" type="number" min="1900" max="9999" placeholder="不限" />
             </label>
           </div>
-        </details>
-        <div class="filter-actions">
-          <button class="quiet-button" type="button" @click="reset">
-            <IconGlyph name="rotate-ccw" />
-            重置
-          </button>
-          <button class="apply-button" type="submit">
-            <IconGlyph name="list-filter" />
-            筛选会议
-          </button>
-        </div>
-      </form>
+        </template>
+      </VenueFilterForm>
     </template>
     <template #matched>
       <div v-if="result?.directions.length" class="matched">
@@ -106,12 +96,16 @@
             <MetadataPill tone="neutral">{{ fieldNames[item.field] ?? item.field }}</MetadataPill>
           </template>
           <MetadataPill :tone="item.submissionStatus === 'upcoming' ? 'success' : 'neutral'">
-            {{ submissionLabels[item.submissionStatus] }}
+            {{
+              item.nextSubmission
+                ? upcomingSubmissionLabels[item.nextSubmission.kind]
+                : submissionLabels[item.submissionStatus]
+            }}
           </MetadataPill>
           <MetadataPill v-if="item.nextSubmission" tone="neutral">
-            {{ deadlineLabels[item.nextSubmission.kind] }}
+            截止时间
             <time :datetime="item.nextSubmission.deadlineAtUtc">
-              {{ beijingTime(item.nextSubmission.deadlineAtUtc).slice(0, 10) }}
+              {{ beijingTime(item.nextSubmission.deadlineAtUtc) }}
             </time>
           </MetadataPill>
         </VenueResultCard>
@@ -121,19 +115,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { ElOption } from 'element-plus'
+import { onMounted, ref } from 'vue'
 import {
   searchConferences,
   type ConferenceListItem,
   type ConferenceRating,
   type ConferenceSearchParams,
 } from '@/api/interface/conference'
+import MetadataPill from '@/components/MetadataPill/index.vue'
 import IconGlyph from './IconGlyph.vue'
-import MetadataPill from './MetadataPill.vue'
-import { beijingTime, deadlineLabels, fieldNames, submissionLabels } from './presentation'
+import { beijingTime, fieldNames, submissionLabels, upcomingSubmissionLabels } from './presentation'
 import { useVenueSearch } from './useVenueSearch'
+import VenueFilterForm from './VenueFilterForm.vue'
 import VenueResultCard from './VenueResultCard.vue'
 import VenueResultPanel from './VenueResultPanel.vue'
+import VenueSelect from './VenueSelect.vue'
 
 defineProps<{ expanded: boolean }>()
 const emit = defineEmits<{
@@ -199,5 +196,5 @@ function restore(params: ConferenceSearchParams) {
 }
 
 onMounted(() => void find())
-defineExpose({ searchTopic, restore, itemCount: computed(() => result.value?.items.length ?? 0) })
+defineExpose({ searchTopic, restore })
 </script>

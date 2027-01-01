@@ -69,10 +69,7 @@
         </form>
       </section>
 
-      <div
-        class="catalogs"
-        :data-expanded="expandedVenue"
-        :style="{ '--venue-rows': venueRowCount }">
+      <div class="catalogs" :data-expanded="expandedVenue">
         <JournalPanel
           ref="journalPanel"
           :expanded="expandedVenue === 'journal'"
@@ -183,12 +180,12 @@ import {
   type JournalDetail as JournalRecord,
   type JournalListItem,
 } from '@/api/interface/journal'
+import MetadataPill from '@/components/MetadataPill/index.vue'
 import ConferenceDetail from './ConferenceDetail.vue'
 import ConferencePanel from './ConferencePanel.vue'
 import IconGlyph from './IconGlyph.vue'
 import JournalDetail from './JournalDetail.vue'
 import JournalPanel from './JournalPanel.vue'
-import MetadataPill from './MetadataPill.vue'
 import SearchDialog from './SearchDialog.vue'
 import { fieldNames, requestError, webUrl } from './presentation'
 import {
@@ -210,10 +207,6 @@ const appName = import.meta.env.VITE_APP_TITLE || 'ScholarSearch'
 const { history, status, record, clearHistory } = useSearchHistory()
 const journalPanel = ref<InstanceType<typeof JournalPanel> | null>(null)
 const conferencePanel = ref<InstanceType<typeof ConferencePanel> | null>(null)
-// 桌面两列共享结果行，空结果也保留一行用于提示。
-const venueRowCount = computed(() =>
-  Math.max(1, journalPanel.value?.itemCount ?? 0, conferencePanel.value?.itemCount ?? 0),
-)
 const expandedVenue = ref<VenueKind>()
 const input = ref('')
 const activeKeyword = ref('')

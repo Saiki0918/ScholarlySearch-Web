@@ -1,35 +1,4 @@
 .search-workspace {
-  .metadata-pill {
-    --icon-size: 12px;
-
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    max-width: 100%;
-    min-height: 23px;
-    padding: 2px 9px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    color: var(--muted);
-    background: color-mix(in srgb, var(--wash) 65%, var(--surface));
-    overflow-wrap: anywhere;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .metadata-pill--accent {
-    color: var(--record-accent, var(--accent));
-    border-color: color-mix(in srgb, var(--record-accent, var(--accent)) 22%, var(--rule));
-    background: color-mix(in srgb, var(--record-accent, var(--accent)) 10%, var(--surface));
-  }
-
-  .metadata-pill--success {
-    color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 22%, var(--rule));
-    background: color-mix(in srgb, var(--success) 8%, var(--surface));
-  }
-
   .result-card-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -187,6 +156,11 @@
   .dialog-body {
     overflow: auto;
     overscroll-behavior: contain;
+  }
+
+  .search-dialog--conference .dialog-body:has(> .conference-detail) {
+    display: flex;
+    flex-direction: column;
   }
 
   .dialog-heading {
@@ -622,6 +596,31 @@
     text-align: center;
   }
 
+  .search-dialog .conference-detail {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .conference-overview,
+  .schedule-heading {
+    display: grid;
+    flex: none;
+    min-width: 0;
+  }
+
+  .conference-overview {
+    gap: 21px;
+  }
+
+  .conference-schedule {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
   .conference-facts dd {
     margin-top: 3px;
     font-weight: 700;
@@ -660,7 +659,14 @@
   }
 
   .schedule-ruler {
-    padding: 24px 8px 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 20px 15px 5px;
+  }
+
+  .schedule-scale {
+    // 与节点的最小间距配合，让密集日程也能逐个点击。
+    min-width: var(--mark-span);
   }
 
   .schedule-track {
@@ -682,39 +688,79 @@
   }
 
   .schedule-mark {
-    top: -2px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    transform: translate(-50%, -50%);
+  }
+
+  .schedule-mark::before {
     width: 7px;
     height: 7px;
     border: 1.5px solid currentcolor;
     border-radius: 50%;
     background: var(--surface);
+    content: '';
   }
 
-  .schedule-track .next-mark {
-    top: -3px;
+  .schedule-mark.next-mark::before {
     width: 9px;
     height: 9px;
     background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  }
+
+  .schedule-mark:is(:hover, :focus-visible, [aria-pressed='true'])::before {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    background: var(--accent);
+  }
+
+  .schedule-mark:focus-visible {
+    outline-offset: -2px;
   }
 
   .schedule-now {
     bottom: 5px;
     font-size: 11px;
     line-height: 1.5;
+    pointer-events: none;
   }
 
   .schedule-range {
     display: flex;
     justify-content: space-between;
-    padding-top: 6px;
+    padding-top: 12px;
     color: var(--muted);
     font: 11px/1.4 var(--mono);
+  }
+
+  .schedule-viewport {
+    // 极矮的视口仍给日程留出可滚动的区域。
+    overflow: auto;
+    min-height: min(74px, 17dvh);
+    overscroll-behavior: contain;
+    padding-block: 7px 18px;
+    scrollbar-gutter: stable;
+  }
+
+  .schedule-viewport:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .schedule-sync {
+    margin-top: 10px;
   }
 
   .schedule-list {
     display: grid;
     gap: 6px;
-    margin-top: 7px;
   }
 
   .schedule-list > li {
@@ -731,6 +777,12 @@
   .schedule-list > li[data-state='next'] {
     border-color: color-mix(in srgb, var(--accent) 44%, var(--rule));
     background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  }
+
+  .schedule-list > li[aria-current='true'] {
+    border-color: var(--accent);
+    border-inline-start-width: 3px;
+    background: color-mix(in srgb, var(--accent) 17%, var(--surface));
   }
 
   .schedule-dot {
@@ -792,6 +844,42 @@
 
     .dialog-footer-actions {
       gap: 3px 9px;
+    }
+
+    .search-dialog .conference-detail,
+    .conference-overview {
+      gap: 10px;
+    }
+
+    .search-dialog .conference-detail {
+      padding-top: 13px;
+    }
+
+    .conference-facts {
+      gap: 8px;
+    }
+
+    .conference-facts:has(> :nth-child(3)) {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .next-event {
+      gap: 6px 14px;
+      padding: 8px 11px;
+    }
+
+    .search-dialog--conference .dialog-footer {
+      padding-block: 7px;
+    }
+
+    .search-dialog--conference .dialog-footer .detail-link {
+      min-height: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .schedule-viewport {
+      scroll-behavior: smooth;
     }
   }
 

@@ -60,9 +60,10 @@
     <slot name="filters" />
     <slot name="matched" />
     <div :id="kind + '-results'" class="result-list" :aria-busy="busy">
-      <p v-if="busy" class="panel-message" role="status">
-        <IconGlyph name="loader-circle" class="loading-icon" />
-        正在查询…
+      <!-- 两个目录分别按自己的请求状态显示加载插图。 -->
+      <p v-if="busy" class="panel-message panel-loading" role="status">
+        <img :src="loadingImage" width="132" height="108" alt="" />
+        <span>正在查询…</span>
       </p>
       <div v-else-if="error" class="panel-message" role="status">
         <p>{{ error }}</p>
@@ -101,6 +102,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import loadingImage from '@/assets/svg/empty/space.svg'
 import IconGlyph from './IconGlyph.vue'
 
 const props = defineProps<{

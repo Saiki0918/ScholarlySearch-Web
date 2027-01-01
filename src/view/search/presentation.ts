@@ -19,6 +19,8 @@ export const journalAccessLabels = {
 }
 
 export const submissionLabels = { upcoming: '未截止', closed: '已截止', pending: '待公布' }
+// 日程只提供截稿时间，用“未截止”描述下一节点的状态。
+export const upcomingSubmissionLabels = { abstract: '摘要提交未截止', paper: '全文投稿未截止' }
 export const deadlineLabels = {
   abstract: '摘要截止',
   paper: '全文截止',

@@ -12,59 +12,62 @@
     @toggle-expanded="emit('toggleExpanded')"
     @page="find">
     <template #sort>
-      <label class="sort-field select-control">
+      <div class="sort-field">
         <span>排序</span>
-        <select v-model="sort" aria-label="期刊排序" @change="find()">
-          <option value="">{{ keyword ? '相关性' : '影响因子降序' }}</option>
-          <option v-if="keyword" value="if">影响因子降序</option>
-          <option value="name">刊名 A–Z</option>
-        </select>
-      </label>
+        <VenueSelect v-model="sort" label="期刊排序" @change="find()">
+          <ElOption value="" :label="keyword ? '相关性' : '影响因子降序'" />
+          <ElOption v-if="keyword" value="if" label="影响因子降序" />
+          <ElOption value="name" label="刊名 A–Z" />
+        </VenueSelect>
+      </div>
     </template>
     <template #filters>
-      <form class="catalog-form" aria-label="期刊筛选" @submit.prevent="apply">
+      <VenueFilterForm kind="期刊" @apply="apply" @reset="reset">
         <div class="filter-row">
           <label class="field field--grow">
             <span>刊名</span>
             <input v-model="draft.q" type="search" placeholder="期刊全名或简称" maxlength="512" />
           </label>
-          <label class="field select-control">
+          <div class="field field--select">
             <span>JCR 分区</span>
-            <select v-model="draft.jcrQuartile">
-              <option value="">不限</option>
-              <option v-for="value in quartiles" :key="value" :value="value">{{ value }}</option>
-              <option value="missing">暂无分区</option>
-            </select>
-          </label>
+            <VenueSelect v-model="draft.jcrQuartile" label="JCR 分区">
+              <ElOption value="" label="不限" />
+              <ElOption v-for="value in quartiles" :key="value" :value="value" :label="value" />
+              <ElOption value="missing" label="暂无分区" />
+            </VenueSelect>
+          </div>
         </div>
-        <details class="extra-settings">
-          <summary>
-            <IconGlyph name="chevron-down" class="disclosure-icon" />
-            更多筛选
-          </summary>
+        <template #advanced>
           <div class="extra-fields">
             <label class="field">
               <span>ISSN</span>
               <input v-model="draft.issn" placeholder="0000-0000" maxlength="32" />
             </label>
-            <label class="field select-control">
+            <div class="field field--select">
               <span>大类</span>
-              <select v-model="draft.major" @change="changeMajor">
-                <option value="">不限</option>
-                <option v-for="item in majors" :key="item.name" :value="item.name">
-                  {{ item.name }}（{{ item.count }}）
-                </option>
-              </select>
-            </label>
-            <label class="field select-control">
+              <VenueSelect v-model="draft.major" label="大类" @change="changeMajor">
+                <ElOption value="" label="不限" />
+                <ElOption
+                  v-for="item in majors"
+                  :key="item.name"
+                  :value="item.name"
+                  :label="item.name + '（' + item.count + '）'" />
+              </VenueSelect>
+            </div>
+            <div class="field field--select">
               <span>小类</span>
-              <select v-model="draft.minor" :disabled="!draft.major || !minors.length">
-                <option value="">{{ draft.major ? '不限' : '先选大类' }}</option>
-                <option v-for="item in minors" :key="item.name" :value="item.name">
-                  {{ item.name }}（{{ item.count }}）
-                </option>
-              </select>
-            </label>
+              <VenueSelect
+                v-model="draft.minor"
+                label="小类"
+                :disabled="!draft.major || !minors.length">
+                <ElOption value="" :label="draft.major ? '不限' : '先选大类'" />
+                <ElOption
+                  v-for="item in minors"
+                  :key="item.name"
+                  :value="item.name"
+                  :label="item.name + '（' + item.count + '）'" />
+              </VenueSelect>
+            </div>
             <fieldset class="field field--range">
               <legend>影响因子范围</legend>
               <div>
@@ -96,22 +99,24 @@
                 max="2200"
                 placeholder="最新" />
             </label>
-            <label class="field select-control">
+            <div class="field field--select">
               <span>开放获取</span>
-              <select v-model="draft.oaType">
-                <option value="">不限</option>
-                <option v-for="(text, value) in journalAccessLabels" :key="value" :value="value">
-                  {{ text }}
-                </option>
-              </select>
-            </label>
-            <label class="field select-control">
+              <VenueSelect v-model="draft.oaType" label="开放获取">
+                <ElOption value="" label="不限" />
+                <ElOption
+                  v-for="(text, value) in journalAccessLabels"
+                  :key="value"
+                  :value="value"
+                  :label="text" />
+              </VenueSelect>
+            </div>
+            <div class="field field--select">
               <span>新锐分区</span>
-              <select v-model="draft.letpubPartition">
-                <option value="">不限</option>
-                <option v-for="value in 4" :key="value" :value="value">{{ value }} 区</option>
-              </select>
-            </label>
+              <VenueSelect v-model="draft.letpubPartition" label="新锐分区">
+                <ElOption value="" label="不限" />
+                <ElOption v-for="value in 4" :key="value" :value="value" :label="value + ' 区'" />
+              </VenueSelect>
+            </div>
             <label class="checkbox-field">
               <input v-model="draft.sciOnly" type="checkbox" />
               仅 SCI / SCIE
@@ -124,19 +129,11 @@
               重试
             </button>
           </p>
-        </details>
-        <p v-if="filterError" class="filter-error" role="alert">{{ filterError }}</p>
-        <div class="filter-actions">
-          <button class="quiet-button" type="button" @click="reset">
-            <IconGlyph name="rotate-ccw" />
-            重置
-          </button>
-          <button class="apply-button" type="submit">
-            <IconGlyph name="list-filter" />
-            筛选期刊
-          </button>
-        </div>
-      </form>
+        </template>
+        <template #feedback>
+          <p v-if="filterError" class="filter-error" role="alert">{{ filterError }}</p>
+        </template>
+      </VenueFilterForm>
     </template>
     <template #matched>
       <div v-if="matches.length" class="matched">
@@ -180,6 +177,7 @@
 </template>
 
 <script setup lang="ts">
+import { ElOption } from 'element-plus'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
   getJournalDirections,
@@ -191,12 +189,14 @@ import {
   type JournalSearchParams,
   type JournalSubject,
 } from '@/api/interface/journal'
+import MetadataPill from '@/components/MetadataPill/index.vue'
 import IconGlyph from './IconGlyph.vue'
-import MetadataPill from './MetadataPill.vue'
 import { journalAccessLabels } from './presentation'
 import { useVenueSearch } from './useVenueSearch'
+import VenueFilterForm from './VenueFilterForm.vue'
 import VenueResultCard from './VenueResultCard.vue'
 import VenueResultPanel from './VenueResultPanel.vue'
+import VenueSelect from './VenueSelect.vue'
 
 defineProps<{ expanded: boolean }>()
 const emit = defineEmits<{
@@ -337,5 +337,5 @@ onMounted(() => {
   void find()
 })
 onBeforeUnmount(() => Object.values(directionRequests).forEach(controller => controller.abort()))
-defineExpose({ searchTopic, restore, itemCount: computed(() => result.value?.items.length ?? 0) })
+defineExpose({ searchTopic, restore })
 </script>
